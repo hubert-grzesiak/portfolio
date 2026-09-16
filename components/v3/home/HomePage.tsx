@@ -11,6 +11,7 @@ import {
   Instagram,
   Linkedin,
 } from "lucide-react";
+import GithubContributionCalendar from "@components/github/GithubContributionCalendar";
 import V3Navbar from "@components/v3/shared/V3Navbar";
 import { Instrument_Serif } from "next/font/google";
 import Image, { StaticImageData } from "next/image";
@@ -406,6 +407,10 @@ const HomePage = () => {
                 </div>
               </article>
             ))}
+          </div>
+
+          <div className="mt-6">
+            <GithubContributionCalendar />
           </div>
         </Reveal>
       </section>

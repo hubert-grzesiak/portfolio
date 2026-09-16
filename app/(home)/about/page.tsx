@@ -2,6 +2,7 @@ import React from "react";
 import type { Metadata } from "next";
 import Typography from "@components/shared/Typography";
 import Link from "next/link";
+import GithubContributionCalendar from "@components/github/GithubContributionCalendar";
 
 export const metadata: Metadata = {
   title: "About Hubert Grzesiak - Frontend Developer & Web Optimization",
@@ -105,6 +106,11 @@ export default function AboutPage() {
               </p>
             </div>
           </div>
+        </section>
+
+        <section className="not-prose my-8">
+          <h2 className="text-2xl font-semibold text-foreground mb-4">Code in the Open & GitHub Activity</h2>
+          <GithubContributionCalendar />
         </section>
 
         <section>
