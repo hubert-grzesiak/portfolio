@@ -159,7 +159,7 @@ function isKnownRoute(pathname: string): boolean {
   return false;
 }
 
-export function middleware(request: NextRequest) {
+export function proxy(request: NextRequest) {
   const { pathname } = request.nextUrl;
   const accept = request.headers.get("accept") || "";
   const wantsMarkdown = accept.includes("text/markdown");
@@ -234,6 +234,8 @@ export function middleware(request: NextRequest) {
 
   return response;
 }
+
+export const middleware = proxy;
 
 export const config = {
   matcher: [
