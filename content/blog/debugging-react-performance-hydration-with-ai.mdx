@@ -1,0 +1,130 @@
+---
+title: "Using LLMs to Debug React Hydration and Performance Bottlenecks"
+description: "How to provide effective context when debugging Next.js hydration errors and render bottlenecks with AI models, without getting generic advice."
+date: 2026-09-17
+tags: ["react", "nextjs", "performance", "debugging", "ai"]
+published: true
+---
+
+<Callout>
+  Pasting a raw React minified exception into a chatbot prompt almost always produces generic suggestions. Getting an actionable diagnosis requires feeding the model the exact discrepancy between server and client trees.
+</Callout>
+
+Hydration errors in Next.js and React are among the most frustrating issues in modern web development. You see an error like `Hydration failed because the server-rendered HTML didn't match the client`, followed by a minified tag diff and a cryptic component stack.
+
+Many developers copy that stack trace, paste it into ChatGPT or Claude, and ask "how do I fix this?"
+
+The answer they get back is usually a generic list of suspects: check your date pickers, check `typeof window !== 'undefined'`, disable SSR on the component, or wrap everything in `useEffect`.
+
+While those can be relevant clues, they do not pinpoint your actual bug. The model cannot read your mind; it needs the exact structural difference between what the server produced and what the client rendered.
+
+Here is how to frame debugging prompts to get accurate root-cause answers for hydration mismatches and performance bottlenecks.
+
+## Constructing the context for hydration mismatches
+
+When a hydration mismatch occurs, the browser console shows the conflicting elements. Instead of sending only the error text, extract three specific pieces of information:
+
+1. The exact server HTML string for the failing section (visible in page source or Network tab response).
+2. The client DOM tree at the moment hydration failed (inspectable in Chrome Elements panel).
+3. The component code rendering that markup.
+
+Here is an example prompt structure:
+
+```text
+I have a hydration mismatch error in a Next.js App Router component.
+
+Server rendered markup:
+<div class="user-status">
+  <span>Welcome back</span>
+  <span class="badge">Guest</span>
+</div>
+
+Client rendered DOM:
+<div class="user-status">
+  <span>Welcome back</span>
+  <span class="badge">Hubert</span>
+</div>
+
+Component code:
+function UserGreeting() {
+  const [name, setName] = useState(
+    typeof window !== "undefined" ? localStorage.getItem("userName") || "Guest" : "Guest"
+  );
+  return (
+    <div className="user-status">
+      <span>Welcome back</span>
+      <span className="badge">{name}</span>
+    </div>
+  );
+}
+
+Explain the exact sequence causing the mismatch and provide the idiomatic Next.js solution.
+```
+
+With this context, the model does not guess. It immediately explains that during initial client render, `window` is defined, so `useState` initializes with `localStorage.getItem("userName")` ("Hubert"), which differs from the server markup ("Guest").
+
+It can then output the clean fix: deferring client-only state reads until after mount, or using a cookie accessed on the server.
+
+```tsx
+// Idiomatic fix: synchronous server state with client synchronization after mount
+import { useState, useEffect } from "react";
+
+export function UserGreeting({ initialName = "Guest" }: { initialName?: string }) {
+  const [name, setName] = useState(initialName);
+
+  useEffect(() => {
+    const saved = localStorage.getItem("userName");
+    if (saved) {
+      setName(saved);
+    }
+  }, []);
+
+  return (
+    <div className="user-status">
+      <span>Welcome back</span>
+      <span className="badge">{name}</span>
+    </div>
+  );
+}
+```
+
+## Diagnosing unnecessary re-renders with flame chart profiles
+
+The same principle applies to web performance audits and Core Web Vitals optimizations.
+
+If you suspect a component is causing interaction latency (poor Interaction to Next Paint, or INP), asking an LLM "why is my React app slow?" is useless.
+
+Instead, use Chrome DevTools or the React Profiler to capture a concrete profile:
+
+1. Record a user interaction (such as typing into a search input or clicking a filter button).
+2. Export the profile or note the component names and their render durations.
+3. Pass the component tree along with the state change triggering the render.
+
+Here is how to prompt the model with profiling data:
+
+```text
+In Chrome DevTools, clicking the "Filter" button causes a 180ms main thread block.
+The React Profiler indicates that <PropertyListingsingsGrid> re-renders 48 child <ListingCard> components, even though the filter change only affected the sort order of 3 items.
+
+Here is the parent component and the card component:
+[Paste parent component with state handling]
+[Paste card component]
+
+Analyze why React is re-rendering unchanged cards and recommend memoization or state restructuring.
+```
+
+With specific profiling data, the model can spot subtle reference instability:
+
+- Inline arrow functions passed as props that defeat `React.memo`.
+- Context providers passing unmemoized value objects that force all consumers to re-render on every tick.
+- Large state objects where unrelated properties are updated together.
+
+## Verifying the solution before committing
+
+Once the model suggests a change, do not assume it worked just because your code compiles. Run verification steps locally:
+
+1. **Run a production build**: Hydration errors often behave differently in development mode compared to production builds. Test with `bun run build && bun run start`.
+2. **Re-run the Chrome DevTools profiler**: Repeat the exact same interaction you recorded earlier. Confirm that the main thread blocking time actually dropped.
+3. **Check Core Web Vitals metrics**: Use the Web Vitals Chrome extension or Lighthouse to ensure Cumulative Layout Shift (CLS) and INP remain in the green threshold.
+
+Using AI models as diagnostic assistants works when you treat them like senior colleagues: give them precise evidence, ask targeted technical questions, and independently verify the results.
