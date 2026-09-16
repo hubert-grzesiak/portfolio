@@ -13,6 +13,25 @@ const nextConfig = {
   typescript: {
     ignoreBuildErrors: true,
   },
+  async redirects() {
+    return [
+      {
+        source: "/docs",
+        destination: "/developers",
+        permanent: false,
+      },
+      {
+        source: "/api",
+        destination: "/developers",
+        permanent: false,
+      },
+      {
+        source: "/swagger",
+        destination: "/developers",
+        permanent: false,
+      },
+    ];
+  },
   images: {
     remotePatterns: [
       {
@@ -86,6 +105,10 @@ const securityHeaders = [
   {
     key: "Permissions-Policy",
     value: "camera=(), microphone=(), geolocation=()",
+  },
+  {
+    key: "Vary",
+    value: "Accept",
   },
 ];
 

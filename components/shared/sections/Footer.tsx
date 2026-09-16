@@ -18,17 +18,26 @@ const Footer = ({ className }: { className?: string }) => {
             <a href="/" className="transition-colors hover:text-black dark:hover:text-white">
               Home
             </a>
+            <a href="/about" className="transition-colors hover:text-black dark:hover:text-white">
+              About
+            </a>
             <a href="/case-studies" className="transition-colors hover:text-black dark:hover:text-white">
               Case Studies
             </a>
             <a href="/blog" className="transition-colors hover:text-black dark:hover:text-white">
               Blog
             </a>
+            <a href="/developers" className="transition-colors hover:text-black dark:hover:text-white">
+              Developers
+            </a>
             <a href="/resume" className="transition-colors hover:text-black dark:hover:text-white">
               Resume
             </a>
             <a href="/contact" className="transition-colors hover:text-black dark:hover:text-white">
               Contact
+            </a>
+            <a href="/privacy" className="transition-colors hover:text-black dark:hover:text-white">
+              Privacy
             </a>
           </div>
           <Typography

@@ -8,11 +8,15 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   // Only canonical indexable main routes
   const routes = [
     "",
+    "/about",
     "/case-studies",
     "/case-studies/restly",
     "/blog",
+    "/developers",
+    "/privacy",
     "/tags",
     "/contact",
+    "/openapi.json",
   ].map((route) => ({
     url: `${baseUrl}${route}`,
     lastModified: new Date(),
