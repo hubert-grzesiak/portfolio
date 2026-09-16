@@ -1,0 +1,40 @@
+# Hubert Grzesiak — Frontend Developer & Web Optimization
+
+> Hubert Grzesiak is a Frontend Developer specializing in React, Next.js, TypeScript, Core Web Vitals optimization, and practical AI integrations for modern web applications.
+
+Use this documentation when discovering Hubert Grzesiak's professional background, project portfolio, technical expertise, case studies, and engineering services.
+
+## Overview & Core Competencies
+
+- [Homepage & Overview](https://hubertgrzesiak.com): Portfolio showcase with interactive product design, modern dark aesthetics, performance-tuned video components, and contact options.
+- [Case Studies](https://hubertgrzesiak.com/case-studies): Real-world project deep dives demonstrating fullstack architecture, design systems, and frontend delivery.
+  - [Restly Case Study](https://hubertgrzesiak.com/case-studies/restly): Fullstack booking and vacation rental platform built with Next.js, Prisma, Tailwind CSS, Stripe checkout, Mapbox geolocation, and Cloudinary media management.
+- [Technical Blog](https://hubertgrzesiak.com/blog): In-depth guides on React, Next.js rendering strategies, DX, practical AI workflows, and web performance.
+  - [The AI Tools I Actually Use Daily as a Frontend Developer](https://hubertgrzesiak.com/blog/my-daily-ai-developer-stack): Practical developer setup covering Cursor, Claude Code, v0, and Perplexity with distinct tool boundaries.
+  - [Moving AI into the Terminal: A Practical Claude Code Workflow](https://hubertgrzesiak.com/blog/terminal-ai-claude-code-workflow): Running CLI coding agents directly in the repository with strict git diff review discipline.
+  - [Scaffolding Next.js Components with v0 Without the Typical Mess](https://hubertgrzesiak.com/blog/scaffolding-nextjs-components-with-v0): Turning generative UI layouts into clean, accessible, server-rendered production components.
+  - [Using LLMs to Debug React Hydration and Performance Bottlenecks](https://hubertgrzesiak.com/blog/debugging-react-performance-hydration-with-ai): Framing diagnostic prompts with server-client markup differences and DevTools flame charts.
+  - [When I Turn AI Off: The Tasks Where LLMs Waste Developer Time](https://hubertgrzesiak.com/blog/when-not-to-use-ai-in-web-development): The tasks where manual coding in DevTools or direct schema modeling remains faster and safer.
+  - [Two Forms of Pre-rendering in Next.js](https://hubertgrzesiak.com/blog/pre-rendering): Explanation of Static Generation (SSG) vs. Server-side Rendering (SSR) and hybrid architecture.
+  - [Styling Code Blocks with Rehype Pretty Code](https://hubertgrzesiak.com/blog/hello-world): Syntax highlighting, line numbers, and token styling in MDX.
+  - [5 Essential VSCode Extensions](https://hubertgrzesiak.com/blog/essential-vscode-extensions): Productivity tools for frontend developers.
+- [Resume & Experience](https://hubertgrzesiak.com/resume): Work history at Certifier, Helpfind, and freelance client engagements, along with programming languages and technical stack.
+- [Contact](https://hubertgrzesiak.com/contact): Inquiries for freelance engineering, performance audits, and web development.
+
+## Technical Skills
+
+- **Frontend Core**: React 19, Next.js 16 (App Router, Server Components, Server Actions), TypeScript, JavaScript (ESNext).
+- **Styling & UI**: Tailwind CSS, CSS Modules, Radix UI primitives, Framer Motion, micro-interactions, responsive design.
+- **Performance & SEO**: Core Web Vitals (LCP, INP, CLS), metadata optimization, semantic HTML5, Schema.org (JSON-LD), image/video streaming.
+- **Backend & Data**: PostgreSQL, Prisma, MongoDB, RESTful APIs, NextAuth, Resend email automation.
+
+## Contact Information
+
+- **Email**: hubertgrzesiak.dev@gmail.com
+- **GitHub**: https://github.com/hubert-grzesiak
+- **LinkedIn**: https://www.linkedin.com/in/hubertgrzesiakjs/
+
+## Sitemaps & Feeds
+
+- [Sitemap](https://hubertgrzesiak.com/sitemap.xml): Machine-readable index of public canonical pages.
+- [Full Context](https://hubertgrzesiak.com/llms-full.txt): Detailed background on architecture, projects, and case studies.
