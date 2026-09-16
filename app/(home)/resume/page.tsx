@@ -3,6 +3,16 @@ import "@styles/resume.css";
 import Image from "next/image";
 import Post from "@components/resume/post/Post";
 import Divider from "@components/shared/Divider";
+import type { Metadata } from "next";
+
+export const metadata: Metadata = {
+  title: "Hubert Grzesiak - Resume & Experience",
+  description:
+    "Explore Hubert Grzesiak's resume, frontend development experience, technical skills in React, Next.js, and TypeScript, and education history.",
+  alternates: {
+    canonical: "/resume",
+  },
+};
 
 const Resume = () => {
   return (
@@ -119,29 +129,6 @@ const Resume = () => {
             </div>
             <Divider />
             <div className="contact text-sm lg:text-base">
-              <a
-                target="_blank"
-                rel="noopener noreferrer"
-                href="https://www.google.pl/maps/place/62-800+Kalisz/@51.74729,17.9936581,12z/data=!3m1!4b1!4m6!3m5!1s0x471ac5913393e6a7:0x719f8f40ae38aad3!8m2!3d51.7672799!4d18.0853462!16zL20vMGp4NnY?entry=ttu"
-                className="city hidden lg:flex"
-              >
-                <Image
-                  src="https://res.cloudinary.com/dev6yhoh3/image/upload/v1690401584/image_2_xkpupn.png"
-                  width={38}
-                  height={37}
-                  alt="pointer"
-                />
-                <span>Kalisz</span>
-              </a>
-              <div className="phone hidden lg:flex">
-                <Image
-                  src="https://res.cloudinary.com/dev6yhoh3/image/upload/v1690401584/smartphone_hutrxc.png"
-                  width={29}
-                  height={29}
-                  alt="phone"
-                />
-                <span>734 667 ***</span>
-              </div>
               <a href="mailto: hubertgrzesiak.dev@gmail.com" className="email">
                 <Image
                   src="https://res.cloudinary.com/dev6yhoh3/image/upload/v1690401584/email_1_xycgv6.png"
@@ -155,8 +142,7 @@ const Resume = () => {
             </div>
           </div>
           <Post
-            company="Helpfind Odszkodowania"
-            location="Ostrów Wlkp."
+            company="Helpfind"
             jobTitle="Junior Frontend Developer"
             date="2024 - now"
             description="I am responsible for creating websites and web applications. I work with technologies such as React.js, Next.js, and Tailwind CSS. I am also responsible for creating the company's website and implementing new functionalities."
@@ -164,8 +150,7 @@ const Resume = () => {
             imageClassName="rounded-full"
           />
           <Post
-            company="Helpfind Odszkodowania"
-            location="Ostrów Wlkp."
+            company="Helpfind"
             jobTitle="Intern Frontend Developer"
             date="2023 - 2024"
             description="I was responsible for creating websites and web applications. I worked with technologies such as React.js, Next.js, and Tailwind CSS. I was also responsible for creating the company's website and implementing new functionalities."
@@ -175,9 +160,9 @@ const Resume = () => {
           <div className="education">
             <p className="education-title">Education</p>
             <div className="education-data">
-              <p>Akademia Kaliska im. Prezydenta Stanisława Wojciechowskiego</p>
-              <p>Computer science, polytechnic faculty, engineering studies</p>
-              <p>2021 - now</p>
+              <p>University Degree in Computer Science</p>
+              <p>Faculty of Computer Science & Engineering</p>
+              <p>2021 - 2025</p>
             </div>
           </div>
           <div className="education">

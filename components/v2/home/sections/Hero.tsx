@@ -28,8 +28,7 @@ const Hero = ({ className }: { className?: string }) => {
             className="mb-[14px] w-full text-[42px] !font-bold leading-[48px] dark:text-black-200 md:mb-[10px] md:max-w-[455px] md:text-[56px] md:leading-[64px] lg:max-w-[534px] lg:text-[64px] lg:!leading-[84px]"
           >
             Seasoned <br />
-            <span className="highlighted-text">Web Developer</span> <br />
-            based in Poland
+            <span className="highlighted-text">Web Developer</span>
           </Typography>
           <Typography className="mb-5 max-w-[510px] text-[12px] leading-[19px] text-white-500 md:mb-[30px] md:text-[18px] md:leading-[29px] lg:mb-[36px]">
             Transforming the web one line of code at a time: Crafting

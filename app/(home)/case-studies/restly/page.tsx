@@ -11,6 +11,38 @@ import ProjectChallangesLearnings from "@components/case-studies/sections/Projec
 import { challenges } from "./data";
 import { learnings } from "./data";
 import ProjectOtherCaseStudies from "@components/case-studies/sections/ProjectOtherCaseStudies";
+import type { Metadata } from "next";
+
+export const metadata: Metadata = {
+  title: "Restly Case Study - Vacation Rental Platform | Hubert Grzesiak",
+  description:
+    "Explore the Restly case study: an end-to-end booking and vacation rental platform built with React, Next.js, Prisma, Tailwind CSS, Stripe, and Mapbox.",
+  alternates: {
+    canonical: "/case-studies/restly",
+  },
+  openGraph: {
+    title: "Restly Case Study - Vacation Rental Platform | Hubert Grzesiak",
+    description:
+      "Explore the Restly case study: an end-to-end booking and vacation rental platform built with React, Next.js, Prisma, Tailwind CSS, Stripe, and Mapbox.",
+    type: "article",
+    url: "https://hubertgrzesiak.com/case-studies/restly",
+    images: [
+      {
+        url: "/images/projects/restly.png",
+        width: 1200,
+        height: 630,
+        alt: "Restly Case Study",
+      },
+    ],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Restly Case Study - Vacation Rental Platform | Hubert Grzesiak",
+    description:
+      "Explore the Restly case study: an end-to-end booking and vacation rental platform built with React, Next.js, Prisma, Tailwind CSS, Stripe, and Mapbox.",
+    images: ["/images/projects/restly.png"],
+  },
+};
 
 function Page() {
   return (

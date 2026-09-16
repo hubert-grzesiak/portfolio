@@ -67,13 +67,15 @@ const V3Navbar = ({ className, inHero = false }: V3NavbarProps) => {
           {navLinks.map((link) => {
             const isActive =
               link.href === pathname ||
-              (link.href.startsWith("/#") && pathname === "/");
+              (link.href.startsWith("/#") && pathname === "/") ||
+              (link.href === "/blog" &&
+                (pathname.startsWith("/blog") || pathname.startsWith("/tags")));
 
             return (
               <Link
                 className={cn(
                   "transition-colors hover:text-white",
-                  isActive && link.href === pathname && "text-white",
+                  isActive && "text-white font-semibold",
                 )}
                 href={link.href}
                 key={link.href}

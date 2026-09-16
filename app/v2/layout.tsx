@@ -25,15 +25,8 @@ export const metadata: Metadata = {
     "web development portfolio",
   ],
   robots: {
-    index: true,
+    index: false,
     follow: true,
-    googleBot: {
-      index: true,
-      follow: true,
-      "max-video-preview": -1,
-      "max-image-preview": "large",
-      "max-snippet": -1,
-    },
   },
   twitter: {
     card: "summary_large_image",

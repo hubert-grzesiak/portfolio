@@ -12,7 +12,7 @@ export default function robots(): MetadataRoute.Robots {
         disallow: ["/admin"],
       },
     ],
-    host: process.env.NEXT_PUBLIC_BASE_URL,
+    host: baseUrl,
     sitemap: `${baseUrl}/sitemap.xml`,
   };
 }

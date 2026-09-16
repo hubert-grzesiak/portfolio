@@ -35,17 +35,25 @@ export async function generateMetadata({
 
   const ogSearchParams = new URLSearchParams();
   ogSearchParams.set("title", post.title);
+  const canonicalUrl = `/${post.slug}`;
+  const title = `${post.title} | Hubert Grzesiak`;
+  const description =
+    post.description ||
+    `Read ${post.title} by frontend developer Hubert Grzesiak. Exploring React, Next.js, and web performance.`;
 
   return {
-    title: post.title,
-    description: post.description,
-    authors: { name: siteConfig.author },
+    title,
+    description,
+    authors: [{ name: siteConfig.author, url: siteConfig.url }],
+    alternates: {
+      canonical: canonicalUrl,
+    },
     openGraph: {
-      title: post.title,
-      description: post.description,
+      title,
+      description,
       type: "article",
       publishedTime: post.date,
-      url: post.slug,
+      url: `https://hubertgrzesiak.com${canonicalUrl}`,
       images: [
         {
           url: `/api/og?${ogSearchParams.toString()}`,
@@ -57,8 +65,8 @@ export async function generateMetadata({
     },
     twitter: {
       card: "summary_large_image",
-      title: post.title,
-      description: post.description,
+      title,
+      description,
       images: [`/api/og?${ogSearchParams.toString()}`],
     },
   };
@@ -75,8 +83,63 @@ export default async function PostPage({ params }: PostPageProps) {
   }
   const readingTime = calculateReadingTime(post.body);
 
+  const postUrl = `https://hubertgrzesiak.com/${post.slug}`;
+  const jsonLd = {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "BlogPosting",
+        "@id": `${postUrl}#article`,
+        url: postUrl,
+        headline: post.title,
+        description: post.description,
+        datePublished: post.date,
+        author: {
+          "@type": "Person",
+          name: siteConfig.author,
+          url: siteConfig.url,
+        },
+        publisher: {
+          "@type": "Person",
+          name: siteConfig.author,
+          url: siteConfig.url,
+        },
+        keywords: post.tags?.join(", "),
+        inLanguage: "en-US",
+      },
+      {
+        "@type": "BreadcrumbList",
+        "@id": `${postUrl}#breadcrumb`,
+        itemListElement: [
+          {
+            "@type": "ListItem",
+            position: 1,
+            name: "Home",
+            item: "https://hubertgrzesiak.com",
+          },
+          {
+            "@type": "ListItem",
+            position: 2,
+            name: "Blog",
+            item: "https://hubertgrzesiak.com/blog",
+          },
+          {
+            "@type": "ListItem",
+            position: 3,
+            name: post.title,
+            item: postUrl,
+          },
+        ],
+      },
+    ],
+  };
+
   return (
     <main className="container relative mx-auto mt-[100px] w-full flex-1 justify-center gap-[50px] py-6 md:mt-[150px] md:flex lg:gap-10 lg:pb-10">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+      />
       <article className="prose max-w-3xl pb-6 dark:prose-invert">
         <h1 className="mb-2">{post.title}</h1>
         <div className="mb-2 flex gap-2">

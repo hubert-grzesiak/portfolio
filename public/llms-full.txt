@@ -1,0 +1,46 @@
+# Hubert Grzesiak — Full Technical Profile & Architecture Context
+
+## Background & Philosophy
+
+Hubert Grzesiak is a Frontend Developer with a focus on building resilient, accessible, and fast web products. He combines engineering rigor (TypeScript, automated testing, Core Web Vitals optimization) with high-end visual design (fluid micro-animations, glassmorphism, refined dark themes).
+
+### Professional Roles & Experience
+
+- **Certifier (Frontend Developer)**: August 2025 - Present
+  - Developing scalable web applications with focus on frontend architecture, UI performance, and design systems.
+- **Freelance Web Developer**: January 2025 - July 2025
+  - Built custom web solutions, SEO-optimized business websites, and SaaS frontends with React, Next.js, and Tailwind CSS.
+- **Helpfind (Frontend Developer & Intern)**: 2023 - January 2025
+  - Created responsive customer-facing web interfaces, optimized checkout funnels, and maintained reusable UI components.
+- **University Degree (Computer Science)**: 2021 - 2025
+  - Degree focusing on algorithms, database management, software design, and engineering methodologies.
+
+## Featured Projects
+
+### Restly (Vacation Rental & Accommodation Platform)
+- **Concept**: A platform connecting property hosts and guests worldwide with instant booking, interactive map search, and custom listings.
+- **Stack**: Next.js (App Router), React, Prisma ORM, PostgreSQL/MongoDB, Tailwind CSS, Stripe Payments, Mapbox, Cloudinary.
+- **Key Features**:
+  - Interactive property search with dynamic geolocation filters.
+  - Comprehensive listing manager with image upload and calendar scheduling.
+  - Secure end-to-end payment processing with Stripe.
+  - Messaging system between guests and owners.
+
+## Technical Capabilities
+
+1. **Modern Frameworks & Runtimes**: React 19, Next.js 16, Node.js, Bun.
+2. **State & Data**: Zustand, React Hook Form, Prisma, Postgres, SWR/TanStack Query.
+3. **Animations & Graphics**: Framer Motion, GSAP, CSS Keyframes, SVG manipulation.
+4. **DevOps & Quality**: Git, GitHub Actions, Vercel Analytics, Speed Insights, ESLint, Prettier.
+5. **SEO & Accessibility**: Semantic HTML5, WCAG 2.1 compliance, Schema.org (JSON-LD), robots.txt, dynamic XML sitemaps, OpenGraph image generation (`next/og`).
+
+## Public Endpoints & Canonical URLs
+
+- Homepage: https://hubertgrzesiak.com
+- Case Studies: https://hubertgrzesiak.com/case-studies
+- Restly Case Study: https://hubertgrzesiak.com/case-studies/restly
+- Blog: https://hubertgrzesiak.com/blog
+- Tags Index: https://hubertgrzesiak.com/tags
+- Resume: https://hubertgrzesiak.com/resume
+- Contact: https://hubertgrzesiak.com/contact
+- Sitemap: https://hubertgrzesiak.com/sitemap.xml

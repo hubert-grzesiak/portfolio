@@ -35,7 +35,7 @@ const cloudinaryVideo = (
   `https://res.cloudinary.com/dibzgjsiw/video/upload/f_auto,q_auto:${quality},vc_auto,w_${width}/${path}.mp4`;
 
 const videos = {
-  heroMobile: cloudinaryVideo("v1780432001/Heroo_hodcr", 1600, "best"),
+  heroMobile: cloudinaryVideo("v1780432001/Heroo_hodcrs", 1600, "best"),
   heroDesktop: cloudinaryVideo("v1780432001/Heroo_hodcrs", 2560, "best"),
   journey: cloudinaryVideo("v1780251698/journey_tcbbsr", 1600),
   reading: cloudinaryVideo("v1780251695/reading_btzyaz", 1100),
@@ -96,7 +96,7 @@ const experience = [
       "Worked on user-facing web experiences, reusable UI, and frontend delivery in a collaborative product environment.",
   },
   {
-    company: "University of Kalisz",
+    company: "University",
     role: "IT Student",
     period: "September 2021 - March 2025",
     description:
@@ -177,7 +177,7 @@ const HomePage = () => {
 
         <Reveal className="relative z-10 mx-auto flex w-full max-w-[1120px] flex-1 -translate-y-[4svh] flex-col items-center justify-center px-5 py-10 text-center sm:-translate-y-[5svh] sm:py-14 lg:-translate-y-[6svh]">
           <p className="mb-5 text-[12px] leading-none font-semibold tracking-[0.22em] text-white/55 uppercase">
-            Frontend developer based in Poland
+            Frontend developer
           </p>
           <h1
             className={`${instrumentSerif.className} max-w-[900px] text-[56px] leading-[0.92] font-normal text-white sm:text-[82px] lg:text-[118px]`}

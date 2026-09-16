@@ -44,8 +44,8 @@ const WorkExperience = () => {
               <ExperienceDescriptionCard
                 value="3"
                 title="IT Student"
-                description="I am currently studying Information Technology at the University of Kalisz. I am learning about web development and computer science."
-                shortDescription="I am studying Information Technology at the University of Kalisz."
+                description="Studied Information Technology, focusing on web development, computer science, and software design."
+                shortDescription="Studied Information Technology and computer science."
               />
             </TabsContent>
           </div>
@@ -68,7 +68,7 @@ const WorkExperience = () => {
             />
             <JobCard
               value={"3"}
-              title="University of Kalisz"
+              title="University"
               description="IT Student— September 2021 - March 2025"
               iconUrl="https://res.cloudinary.com/dev6yhoh3/image/upload/v1724132734/portfolio/uniwersytet-kaliski-logo_fuzldo.png"
             />

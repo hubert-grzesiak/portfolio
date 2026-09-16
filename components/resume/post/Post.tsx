@@ -4,6 +4,16 @@ import Divider from "@components/shared/Divider";
 import Interactions from "./Interactions";
 import { cn } from "@lib/utils";
 
+interface PostProps {
+  company: string;
+  location?: string;
+  jobTitle: string;
+  date: string;
+  description: string;
+  image: string;
+  imageClassName?: string;
+}
+
 const Post = ({
   company,
   location,
@@ -12,15 +22,7 @@ const Post = ({
   description,
   image,
   imageClassName,
-}: {
-  company: string;
-  location: string;
-  jobTitle: string;
-  date: string;
-  description: string;
-  image: string;
-  imageClassName?: string;
-}) => {
+}: PostProps) => {
   return (
     <>
       <div className="post text-sm lg:text-base">
@@ -37,7 +39,7 @@ const Post = ({
           <div className="post-top-data">
             <p className="experience">Experience</p>
             <div className="job-data">
-              {company} ∙ {location} ∙ {jobTitle} ∙ {date}{" "}
+              {company} {location ? `∙ ${location} ` : ""}∙ {jobTitle} ∙ {date}{" "}
               <Image
                 src="https://res.cloudinary.com/dev6yhoh3/image/upload/v1690402626/2231957_earth_globe_notification_icon_mqqrx7.png"
                 width={32}

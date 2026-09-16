@@ -7,7 +7,7 @@ import {
   DialogDescription,
   DialogTitle,
 } from "@components/ui/dialog";
-import { Mail, Phone } from "lucide-react";
+import { Mail } from "lucide-react";
 
 interface ContactModalProps {
   open: boolean;
@@ -32,15 +32,6 @@ const ContactModal = ({ open, onOpenChange }: ContactModalProps) => {
             </DialogDescription>
 
             <div className="mt-8 space-y-4 text-[14px] text-white/72">
-              <a
-                className="flex items-center gap-3 transition-colors hover:text-white"
-                href="tel:+48734667582"
-              >
-                <span className="grid h-10 w-10 shrink-0 place-items-center rounded-full border border-white/15 bg-white/4">
-                  <Phone className="h-4 w-4" aria-hidden="true" />
-                </span>
-                +48 734 667 582
-              </a>
               <a
                 className="flex items-center gap-3 break-all transition-colors hover:text-white"
                 href="mailto:hubertgrzesiak.dev@gmail.com"

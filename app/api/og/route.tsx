@@ -1,21 +1,33 @@
 import { ImageResponse } from "next/og";
 import { NextRequest } from "next/server";
+import fs from "node:fs/promises";
+import path from "node:path";
 
-export const runtime = "edge";
+export const runtime = "nodejs";
 
-const font = fetch(
-  new URL("../../../public/fonts/kaisei-tokumin-bold.ttf", import.meta.url),
-).then((res) => res.arrayBuffer());
+let cachedFont: ArrayBuffer | null = null;
+
+async function getFontData() {
+  if (!cachedFont) {
+    const filePath = path.join(
+      process.cwd(),
+      "public/fonts/kaisei-tokumin-bold.ttf",
+    );
+    const buffer = await fs.readFile(filePath);
+    cachedFont = buffer.buffer.slice(
+      buffer.byteOffset,
+      buffer.byteOffset + buffer.byteLength,
+    );
+  }
+  return cachedFont;
+}
 
 export async function GET(req: NextRequest) {
   try {
-    const fontData = await font;
+    const fontData = await getFontData();
     const { searchParams } = req.nextUrl;
-    const postTitle = searchParams.get("title");
-
-    if (!postTitle) {
-      return new Response("No title provided", { status: 500 });
-    }
+    const postTitle =
+      searchParams.get("title") || "Hubert Grzesiak - Frontend Developer";
 
     const heading =
       postTitle.length > 140 ? `${postTitle.substring(0, 140)}...` : postTitle;
