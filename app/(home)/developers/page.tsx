@@ -35,6 +35,7 @@ export default function DevelopersPage() {
         </p>
       </header>
 
+
       <div className="space-y-12">
         {/* Quickstart section */}
         <section className="rounded-xl border border-border bg-card p-6">
