@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { ArrowLeft } from "lucide-react";
 import { DevilFruit, GlassOrb } from "@components/v3/shared/Decor";
+import { DecryptOnLoad } from "@components/v3/shared/DecryptOnLoad";
 
 // Replaces the root "index, follow" robots so the 404 carries only noindex.
 export const metadata: Metadata = {
@@ -26,7 +27,7 @@ const NotFound = () => {
             Error
           </p>
           <h1 className="mt-4 font-display text-[120px] leading-[0.85] text-white sm:text-[168px]">
-            404
+            <DecryptOnLoad text="404" />
           </h1>
           <p className="mt-6 text-[22px] font-semibold tracking-[-0.02em] text-white">
             Page not found

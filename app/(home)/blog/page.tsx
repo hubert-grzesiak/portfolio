@@ -1,6 +1,7 @@
 import { posts } from "#site/content";
 import { BlogHero } from "@components/blog/BlogHero";
 import { PostItem } from "@components/blog/post-item";
+import { RotatingTopics } from "@components/blog/RotatingTopics";
 import { TagCloud } from "@components/blog/Tag";
 import { getAllTags, sortPosts } from "@/lib/utils";
 import { ArrowRight } from "lucide-react";
@@ -24,6 +25,10 @@ export const metadata: Metadata = {
   },
 };
 
+// Real topics from the posts' tags.
+// Kept to three so the one-pass rotation ends within 5 s (WCAG 2.2.2).
+const TOPICS = ["React", "GTA VI", "web performance"];
+
 export default async function BlogPage() {
   const sortedPosts = sortPosts(posts.filter((post) => post.published));
   const [featured, ...rest] = sortedPosts;
@@ -38,7 +43,16 @@ export default async function BlogPage() {
             Welcome to my <em className="text-white/70">blog</em>
           </>
         }
-        intro="Technical articles, tutorials and practical notes on React, Next.js, web performance and AI in everyday frontend work."
+        intro={
+          <>
+            <span className="mb-2 block text-[22px] leading-8 font-semibold tracking-[-0.02em] text-white">
+              <span className="text-white/60">Notes on </span>
+              <RotatingTopics topics={TOPICS} />
+            </span>
+            Technical articles, tutorials and practical notes on React,
+            Next.js, web performance and AI in everyday frontend work.
+          </>
+        }
       >
         <p className="text-[13px] text-white/60">
           {sortedPosts.length} articles · {Object.keys(tags).length} topics

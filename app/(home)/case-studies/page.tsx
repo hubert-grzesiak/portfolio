@@ -1,9 +1,19 @@
-import { eyebrow } from "@components/case-studies/CaseStudySection";
+import CaseStudySection, {
+  eyebrow,
+} from "@components/case-studies/CaseStudySection";
 import ProjectCard from "@components/case-studies/ProjectCard";
+import ScreensGallery, {
+  type Screen,
+} from "@components/case-studies/ScreensGallery";
 import CallToAction from "@components/v3/shared/CallToAction";
 import { GlassOrb, OrbitRings } from "@components/v3/shared/Decor";
 import { projects } from "@config/projects";
 import type { Metadata } from "next";
+import palletsDesktop from "../../../public/images/projects/pallets-new-desktop.png";
+import palletsInner from "../../../public/images/projects/pallets-new-inner.png";
+import parafiaDesktop from "../../../public/images/projects/parafia-desktop.png";
+import parafiaInner from "../../../public/images/projects/parafia-inner.png";
+import restly from "../../../public/images/projects/restly-bg-project.png";
 
 export const metadata: Metadata = {
   title: "Frontend Case Studies & Projects | Hubert Grzesiak",
@@ -21,6 +31,34 @@ export const metadata: Metadata = {
     images: "/opengraph-image.png",
   },
 };
+
+const screens: Screen[] = [
+  {
+    src: parafiaDesktop,
+    title: "Parafia Latowice",
+    alt: "The Parafia Latowice home page: the parish name over a photo of the church altar with a crucifix, with buttons for announcements and mass times",
+  },
+  {
+    src: parafiaInner,
+    title: "Parafia Latowice · announcements",
+    alt: "The parish announcements page: the heading Ogłoszenia parafialne and a card with the latest weekly announcement next to an icon of the Virgin Mary",
+  },
+  {
+    src: palletsDesktop,
+    title: "Pallets Service",
+    alt: "The Pallets Service home page: a dark green hero with the headline Palety drewniane dla przemysłu and a photo of pallets stacked in a warehouse",
+  },
+  {
+    src: palletsInner,
+    title: "Pallets Service · product page",
+    alt: "The DHP half-pallet product page: a large heading, an image of the pallet and a row of specifications such as dimensions, load capacity and weight",
+  },
+  {
+    src: restly,
+    title: "Restly",
+    alt: "Restly search results: a search bar with address and dates, a grid of stay listings with prices and a map with a selected listing",
+  },
+];
 
 const Page = () => (
   <main>
@@ -69,6 +107,17 @@ const Page = () => (
         </div>
       </div>
     </section>
+
+    <CaseStudySection
+      className="pt-0 lg:pt-0"
+      label="Gallery"
+      title="Screens from recent work"
+    >
+      <ScreensGallery screens={screens} />
+      <p className="mt-4 text-[14px] leading-6 text-white/60">
+        Drag, swipe or use the arrow keys to browse.
+      </p>
+    </CaseStudySection>
 
     <CallToAction />
   </main>

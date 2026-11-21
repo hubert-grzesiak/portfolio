@@ -1,10 +1,13 @@
+import ScreenTilt from "@components/case-studies/ScreenTilt";
 import type { Project } from "@config/projects";
 import { ArrowRight, ArrowUpRight } from "lucide-react";
-import Image from "next/image";
+import Image, { type StaticImageData } from "next/image";
 import Link from "next/link";
 
 const focusRing =
   "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white/70";
+
+const ratio = ({ width, height }: StaticImageData) => width / height;
 
 // Glass card for one entry of config/projects.ts (used on /case-studies and under each case study).
 const ProjectCard = ({ project }: { project: Project }) => (
@@ -67,19 +70,30 @@ const ProjectCard = ({ project }: { project: Project }) => (
     </div>
 
     <div className="flex items-end justify-center px-6 pb-8 sm:px-10 lg:py-10">
-      {/* drop-shadow (not a ring) follows the transparent edges of device mockups too */}
-      <Image
-        src={project.image}
-        alt={`${project.name} on a desktop screen`}
-        sizes="(min-width: 1024px) 440px, 75vw"
-        className="h-auto w-[78%] rounded-[12px] drop-shadow-[0_24px_40px_rgb(0_0_0/0.55)]"
-      />
-      <Image
-        src={project.mobileImage}
-        alt={`${project.name} on a phone`}
-        sizes="(min-width: 1024px) 130px, 22vw"
-        className="relative -ml-[9%] h-auto w-[23%] rounded-[18px] drop-shadow-[0_24px_40px_rgb(0_0_0/0.6)]"
-      />
+      {/* desktop = 78% of the row, phone = 23% overlapping it by 9%; the margins reserve the phone's overhang */}
+      <ScreenTilt
+        className="mr-[14%] w-[78%]"
+        style={{
+          aspectRatio: `${project.image.width} / ${project.image.height}`,
+          marginTop: `${Math.max(0, 23 / ratio(project.mobileImage) - 78 / ratio(project.image))}%`,
+        }}
+        overlay={
+          // drop-shadow (not a ring) follows the transparent edges of device mockups too
+          <Image
+            src={project.mobileImage}
+            alt={`${project.name} on a phone`}
+            sizes="(min-width: 1024px) 130px, 22vw"
+            className="absolute bottom-0 left-[88.5%] h-auto w-[29.5%] rounded-[18px] drop-shadow-[0_24px_40px_rgb(0_0_0/0.6)]"
+          />
+        }
+      >
+        <Image
+          src={project.image}
+          alt={`${project.name} on a desktop screen`}
+          sizes="(min-width: 1024px) 440px, 75vw"
+          className="h-full w-full"
+        />
+      </ScreenTilt>
     </div>
   </article>
 );

@@ -1,7 +1,10 @@
 import ContactPrompt from "@components/v3/home/ContactPrompt";
 import LazyVideo from "@components/v3/home/LazyVideo";
 import Reveal from "@components/v3/home/Reveal";
+import ScrollWords from "@components/v3/home/ScrollWords";
 import { AiArt, FrontendArt, SeoArt } from "@components/v3/home/ServiceArt";
+import TiltStage from "@components/v3/home/TiltStage";
+import ShinyText from "@components/reactbits/ShinyText";
 import {
   ArrowUpRight,
   Bot,
@@ -269,7 +272,23 @@ const HomePage = () => {
         >
           <p className={cn(eyebrow, "mb-5")}>Frontend developer</p>
           <h1 className="font-display max-w-[900px] text-[52px] leading-[0.95] font-normal text-white sm:text-[76px] lg:text-[96px]">
-            Web products that feel <em className="text-white/70">fast</em>.
+            {/* one text node incl. the space: a separate " " node before the inline-block drops the space from the heading's accessible name */}
+            {"Web products that feel "}
+            <em className="text-white/70">
+              {/* p + matching -m: room for the italic overhang background-clip:text would cut, no layout change */}
+              <ShinyText
+                className="-m-[0.15em] p-[0.15em]"
+                color="rgba(255, 255, 255, 0.7)"
+                delay={7}
+                direction="right"
+                shineColor="#ffffff"
+                softness={1}
+                speed={2.8}
+              >
+                fast
+              </ShinyText>
+            </em>
+            .
           </h1>
           <ContactPrompt />
           <p className="mt-5 max-w-[610px] text-[14px] leading-7 text-white/75 sm:text-[16px]">
@@ -316,9 +335,14 @@ const HomePage = () => {
         <Reveal className="liquid-glass mx-auto max-w-[1120px] rounded-[32px] px-6 py-10 sm:px-12 sm:py-14 lg:px-16 lg:py-16">
           <p className={cn(eyebrow, "mb-6")}>About</p>
           <h2 className="font-display max-w-[920px] text-[34px] leading-[1.08] font-normal text-white sm:text-[44px] lg:text-[56px]">
-            I turn ideas into focused web experiences that are easy to use,
-            simple to maintain, and built with the{" "}
-            <em className="text-white/70">details users actually feel</em>.
+            <ScrollWords
+              emClassName="text-white/70"
+              parts={[
+                "I turn ideas into focused web experiences that are easy to use, simple to maintain, and built with the ",
+                { em: "details users actually feel" },
+                ".",
+              ]}
+            />
           </h2>
         </Reveal>
       </section>
@@ -576,30 +600,34 @@ const HomePage = () => {
                   >
                     <div
                       className={cn(
-                        "relative aspect-[16/10] overflow-hidden rounded-[24px] bg-[radial-gradient(90%_80%_at_85%_100%,rgb(86_120_255/0.32),transparent_70%),radial-gradient(70%_60%_at_10%_0%,rgb(255_255_255/0.1),transparent_70%)] ring-1 ring-white/10 ring-inset",
+                        "relative aspect-[16/10] [--tc-rim-color:rgb(255_255_255/0.1)]",
                         wide && "md:w-[56%] md:shrink-0",
                       )}
                     >
-                      <Image
-                        src={project.image}
-                        alt={`${project.name} desktop interface`}
-                        sizes={
-                          wide
-                            ? "(min-width: 768px) 440px, 72vw"
-                            : "(min-width: 768px) 380px, 72vw"
-                        }
-                        className="absolute top-[12%] left-[7%] h-auto w-[72%] rounded-[1.5%_/_2.8%] drop-shadow-[0_24px_32px_rgb(0_0_0/0.5)] transition-transform duration-500 motion-safe:group-hover:-translate-y-1"
-                      />
-                      <Image
-                        src={project.mobileImage}
-                        alt={`${project.name} mobile interface`}
-                        sizes={
-                          wide
-                            ? "(min-width: 768px) 130px, 22vw"
-                            : "(min-width: 768px) 120px, 22vw"
-                        }
-                        className="absolute right-[7%] bottom-[7%] h-auto w-[21%] rounded-[13%_/_6%] drop-shadow-[0_24px_32px_rgb(0_0_0/0.55)] transition-transform duration-500 motion-safe:group-hover:-translate-y-2"
-                      />
+                      <TiltStage>
+                        <div className="absolute inset-0 bg-[radial-gradient(90%_80%_at_85%_100%,rgb(86_120_255/0.32),transparent_70%),radial-gradient(70%_60%_at_10%_0%,rgb(255_255_255/0.1),transparent_70%)]">
+                          <Image
+                            src={project.image}
+                            alt={`${project.name} desktop interface`}
+                            sizes={
+                              wide
+                                ? "(min-width: 768px) 440px, 72vw"
+                                : "(min-width: 768px) 380px, 72vw"
+                            }
+                            className="absolute top-[12%] left-[7%] h-auto w-[72%] rounded-[1.5%_/_2.8%] drop-shadow-[0_24px_32px_rgb(0_0_0/0.5)] transition-transform duration-500 motion-safe:group-hover:-translate-y-1"
+                          />
+                          <Image
+                            src={project.mobileImage}
+                            alt={`${project.name} mobile interface`}
+                            sizes={
+                              wide
+                                ? "(min-width: 768px) 130px, 22vw"
+                                : "(min-width: 768px) 120px, 22vw"
+                            }
+                            className="absolute right-[7%] bottom-[7%] h-auto w-[21%] rounded-[13%_/_6%] drop-shadow-[0_24px_32px_rgb(0_0_0/0.55)] transition-transform duration-500 motion-safe:group-hover:-translate-y-2"
+                          />
+                        </div>
+                      </TiltStage>
                     </div>
                     <div
                       className={cn(

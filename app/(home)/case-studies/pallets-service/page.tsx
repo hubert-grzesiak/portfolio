@@ -9,6 +9,7 @@ import ProjectOtherCaseStudies from "@components/case-studies/sections/ProjectOt
 import ProjectProblemStatement from "@components/case-studies/sections/ProjectProblemStatement";
 import ProjectProcess from "@components/case-studies/sections/ProjectProcess";
 import ProjectTechStack from "@components/case-studies/sections/ProjectTechStack";
+import StatCount from "@components/case-studies/StatCount";
 import CallToAction from "@components/v3/shared/CallToAction";
 import { ArrowUpRight, FlaskConical, Layers } from "lucide-react";
 import type { Metadata } from "next";
@@ -66,19 +67,23 @@ export const metadata: Metadata = {
 const focusRing =
   "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white/70";
 
+// value is the text crawlers, screen readers and reduced motion get; count only drives the visual count-up
 const stats = [
   {
     value: "−86%",
+    count: { to: 86, prefix: "−", suffix: "%" },
     label: "Homepage transfer on desktop",
     detail: "3022 KB → 419 KB (−88% on mobile)",
   },
   {
     value: "2.7×",
+    count: { from: 1, to: 2.7, suffix: "×" },
     label: "Faster LCP, throttled mobile",
     detail: "about 3.9 s → about 1.4 s",
   },
   {
     value: "0",
+    count: { from: 5, to: 0 },
     label: "Console errors and third-party hosts",
     detail: "down from 5 and 5",
   },
@@ -226,10 +231,10 @@ function Page() {
         </p>
 
         <ul className="mt-6 grid gap-4 sm:grid-cols-3 lg:gap-5">
-          {stats.map(({ value, label, detail }) => (
+          {stats.map(({ value, count, label, detail }) => (
             <li className="liquid-glass rounded-[24px] p-6" key={label}>
               <p className="font-display text-[56px] leading-none text-white">
-                {value}
+                <StatCount value={value} {...count} />
               </p>
               <p className="mt-4 text-[15px] font-semibold text-white">
                 {label}

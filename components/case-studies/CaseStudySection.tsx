@@ -28,7 +28,10 @@ const CaseStudySection = ({
         className,
       )}
     >
-      <Reveal className="mx-auto max-w-[1120px]">
+      <Reveal
+        className="mx-auto max-w-[1120px]"
+        viewport={{ once: true, amount: 0, margin: "0px 0px -90px 0px" }}
+      >
         <p className={eyebrow}>{label}</p>
         <h2
           id={headingId}
