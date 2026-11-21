@@ -1,70 +1,87 @@
-import { ChallengeArrow, TickIcon } from "@components/icons";
-import Typography from "@components/shared/Typography";
+import CaseStudySection from "@components/case-studies/CaseStudySection";
 import { cn } from "@lib/utils";
+import { ArrowRight, Check, Lightbulb, Mountain } from "lucide-react";
 
-const ProjectChallangesLearnings = ({
-  challenges = [],
+const ProjectChallengesLearnings = ({
+  challenges,
   learnings = [],
-  className,
 }: {
-  className?: string;
   challenges: string[];
-  learnings: string[];
+  learnings?: string[];
 }) => {
+  const panels = [
+    {
+      title: "Challenges",
+      items: challenges,
+      icon: Mountain,
+      bullet: ArrowRight,
+      accent: "text-red-300",
+      rim: "shadow-[inset_0_0_0_1px_rgb(248_113_113/0.24)] bg-[radial-gradient(90%_55%_at_0%_0%,rgb(248_113_113/0.13),transparent_70%)]",
+    },
+    {
+      title: "Learnings",
+      items: learnings,
+      icon: Lightbulb,
+      bullet: Check,
+      accent: "text-emerald-300",
+      rim: "shadow-[inset_0_0_0_1px_rgb(52_211_153/0.24)] bg-[radial-gradient(90%_55%_at_0%_0%,rgb(52_211_153/0.11),transparent_70%)]",
+    },
+  ].filter((panel) => panel.items.length > 0);
+  const single = panels.length === 1;
+
   return (
-    <section
-      className={cn(
-        "w-full overflow-hidden bg-white-900 px-6 py-9 dark:bg-black-200 md:p-[72px]",
-        className,
-      )}
+    <CaseStudySection
+      label="Retrospective"
+      title={single ? "The hard parts" : "Challenges & learnings"}
     >
-      <div className="mx-auto flex w-full max-w-[880px] flex-col gap-6 md:gap-[30px]">
-        <div>
-          <Typography className="text-[12px] font-semibold leading-[17px] text-primary-light dark:text-primary-dark md:text-[14px] md:leading-[20px]">
-            Problem
-          </Typography>
-          <Typography
-            as="h3"
-            className="md:leading-33px] mt-2.5 text-[28px] !font-semibold leading-[29px] tracking-[-0.14px] text-black-200 dark:text-white-900 md:text-[32px]"
-          >
-            Challenges & Learnings
-          </Typography>
-        </div>
-        <div className="flex flex-col gap-6 rounded-[10px] bg-white-800 px-[14px] py-6 dark:bg-black-300 md:gap-[30px] md:px-10 md:py-9">
-          <Typography className="text-[18px] !font-semibold leading-[29px] text-[#E15A46] md:text-[20px] md:leading-[26px]">
-            CHALLENGES
-          </Typography>
-          <Typography
-            as="div"
-            className="flex flex-col justify-center gap-6 text-white-500 dark:text-white-800 md:gap-5 md:text-[18px] md:leading-[29px]"
-          >
-            {challenges.map((challenge) => (
-              <p key={challenge} className="flex gap-[11px]">
-                <ChallengeArrow className="mt-[6px] shrink-0" />
-                <span>{challenge}</span>
-              </p>
-            ))}
-          </Typography>
-        </div>
-        <div className="flex flex-col gap-6 rounded-[10px] bg-white-800 px-[14px] py-6 dark:bg-black-300 md:gap-[30px] md:px-10 md:py-9">
-          <Typography className="text-[18px] !font-semibold leading-[29px] text-[#02BC7D] md:text-[20px] md:leading-[26px]">
-            LEARNINGS
-          </Typography>
-          <Typography
-            as="div"
-            className="flex flex-col justify-center gap-6 text-white-500 dark:text-white-800 md:gap-5 md:text-[18px] md:leading-[29px]"
-          >
-            {learnings.map((learning) => (
-              <p key={learning} className="flex gap-[11px]">
-                <TickIcon className="mt-[6px] shrink-0" />
-                <span>{learning}</span>
-              </p>
-            ))}
-          </Typography>
-        </div>
+      <div className={cn("grid gap-5", !single && "lg:grid-cols-2")}>
+        {panels.map(({ title, items, icon: Icon, bullet: Bullet, accent, rim }) => (
+          <div className="liquid-glass rounded-[28px] p-6 sm:p-8" key={title}>
+            {/* tinted rim + corner glow, under the content and the specular rim */}
+            <span
+              aria-hidden="true"
+              className={cn(
+                "pointer-events-none absolute inset-0 -z-10 rounded-[inherit]",
+                rim,
+              )}
+            />
+            <div className="flex items-center gap-3">
+              <span
+                className={cn(
+                  "liquid-glass grid h-10 w-10 place-items-center rounded-full",
+                  accent,
+                )}
+              >
+                <Icon className="h-5 w-5" aria-hidden="true" />
+              </span>
+              <h3 className="text-[22px] font-semibold tracking-[-0.02em] text-white">
+                {title}
+              </h3>
+            </div>
+            <ul
+              className={cn(
+                "mt-6 grid gap-4",
+                single && "lg:grid-cols-2 lg:gap-x-10",
+              )}
+            >
+              {items.map((item) => (
+                <li
+                  className="flex gap-3 text-[15px] leading-7 text-white/70"
+                  key={item}
+                >
+                  <Bullet
+                    className={cn("mt-1.5 h-4 w-4 shrink-0", accent)}
+                    aria-hidden="true"
+                  />
+                  <span>{item}</span>
+                </li>
+              ))}
+            </ul>
+          </div>
+        ))}
       </div>
-    </section>
+    </CaseStudySection>
   );
 };
 
-export default ProjectChallangesLearnings;
+export default ProjectChallengesLearnings;

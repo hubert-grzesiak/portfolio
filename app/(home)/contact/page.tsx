@@ -1,9 +1,8 @@
 import React from "react";
-import ContactForm from "./ContactForm";
 import type { Metadata } from "next";
-import Hero from "@components/contact/sections/Hero";
-import Typography from "@components/shared/Typography";
-import { MessageIcon } from "@components/icons";
+import { Mail } from "lucide-react";
+import ContactForm from "@components/contact/ContactForm";
+import { GlassOrb } from "@components/v3/shared/Decor";
 
 export const metadata: Metadata = {
   title: "Contact Hubert Grzesiak - Frontend Developer",
@@ -36,31 +35,69 @@ export const metadata: Metadata = {
 
 const Contact = () => {
   return (
-    <main>
-      <Hero />
-      <section className="w-full bg-white-900 px-6 py-9 dark:bg-black-200 md:p-[72px]">
-        <div className="mx-auto flex max-w-[1240px] flex-col-reverse lg:flex-row lg:justify-between lg:gap-4">
-          <div className="flex max-w-full flex-col gap-[40px] lg:w-[434px]">
-            <div className="flex flex-col gap-[30px]">
-              <Typography className="text-[20px] leading-[30px] text-black-300 dark:text-white-900 md:text-[24px] md:leading-[31px]">
-                Email Address
-              </Typography>
-              <div className="flex items-center gap-[13px]">
-                <MessageIcon className="shrink-0 [&>path]:fill-black-400 dark:[&>path]:fill-white-800" />
+    <main className="overflow-x-clip px-5 pt-32 pb-16 sm:px-6 sm:pt-40 lg:pb-24">
+      <div className="mx-auto max-w-[1120px]">
+        <header className="mb-12 max-w-[760px] lg:mb-16">
+          <p className="mb-5 text-[12px] leading-none font-semibold tracking-[0.2em] text-white/60 uppercase">
+            Contact
+          </p>
+          <h1 className="font-display text-[52px] leading-[0.95] text-white sm:text-[76px] lg:text-[96px]">
+            Get in <em className="text-white/70">Touch</em>
+          </h1>
+          <p className="mt-6 max-w-[560px] text-[17px] leading-8 text-white/70">
+            Let&apos;s Collaborate on Your Next Project
+          </p>
+        </header>
+
+        <div className="relative isolate">
+          {/* Orbs peek out from behind the panel corners (off the text) so the glass refracts them. */}
+          <GlassOrb
+            hue="violet"
+            className="pointer-events-none absolute -top-28 -right-20 -z-10 hidden h-64 w-64 sm:block"
+          />
+          <GlassOrb
+            hue="blue"
+            className="pointer-events-none absolute -bottom-20 -left-20 -z-10 h-44 w-44 sm:-bottom-24 sm:-left-32 sm:h-56 sm:w-56"
+          />
+          <div className="liquid-glass grid rounded-[32px] lg:grid-cols-[0.86fr_1.14fr]">
+            <aside className="flex flex-col border-b border-white/10 p-6 sm:p-10 lg:border-r lg:border-b-0 lg:p-12">
+              <p className="mb-5 text-[12px] leading-none font-semibold tracking-[0.2em] text-white/60 uppercase">
+                Project inquiry
+              </p>
+              <h2 className="font-display text-[38px] leading-[1] text-white sm:text-[48px]">
+                Tell me what you are trying to build.
+              </h2>
+              <p className="mt-5 max-w-[400px] text-[15px] leading-7 text-white/70">
+                Share the goal, timeline, and the best way to reach you. I will
+                reply with the next practical step.
+              </p>
+
+              <div className="mt-10 lg:mt-auto lg:pt-10">
+                <h3 className="mb-3 text-[13px] font-medium text-white/60">
+                  Email Address
+                </h3>
                 <a
                   href="mailto:hubertgrzesiak.dev@gmail.com"
-                  className="font-poppins text-[18px] !font-semibold leading-[26px] text-black-400 dark:text-white-800 md:text-[24px] md:leading-[31px]"
+                  className="group inline-flex items-center gap-3 rounded-full text-[16px] font-semibold text-white transition-colors hover:text-white/80 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white/70 sm:text-[18px]"
                 >
-                  hubertgrzesiak.dev@gmail.com
+                  <span className="grid h-11 w-11 shrink-0 place-items-center rounded-full bg-white/10 shadow-[inset_0_1px_0_rgb(255_255_255/0.18)] transition-colors group-hover:bg-white/15">
+                    <Mail className="h-[18px] w-[18px]" aria-hidden="true" />
+                  </span>
+                  <span>
+                    hubertgrzesiak.dev
+                    <wbr />
+                    @gmail.com
+                  </span>
                 </a>
               </div>
+            </aside>
+
+            <div className="p-6 sm:p-10 lg:p-12">
+              <ContactForm />
             </div>
           </div>
-          <div className="w-full pb-[48px] md:pb-[70px] lg:max-w-[700px] lg:pb-0">
-            <ContactForm />
-          </div>
         </div>
-      </section>
+      </div>
     </main>
   );
 };

@@ -1,4 +1,5 @@
 import Image from "next/image";
+import type { ComponentProps } from "react";
 import * as runtime from "react/jsx-runtime";
 import { Callout } from "./Callout";
 import { CompareDemo } from "./CompareDemoLazy";
@@ -9,6 +10,11 @@ const useMDXComponent = (code: string) => {
 };
 
 const components = {
+  table: (props: ComponentProps<"table">) => (
+    <div className="overflow-x-auto">
+      <table {...props} />
+    </div>
+  ),
   Image,
   Callout,
   CompareDemo

@@ -1,54 +1,84 @@
-import { Calendar, TimerIcon } from "lucide-react";
+import type { Post } from "#site/content";
 import Link from "next/link";
-import { cn, formatDate } from "@/lib/utils";
+import { calculateReadingTime, cn, formatDate } from "@/lib/utils";
+import { PostCover } from "./PostCover";
 import { Tag } from "./Tag";
 
 interface PostItemProps {
-  slug: string;
-  title: string;
-  description?: string;
-  date: string;
-  tags?: Array<string>;
-  readingTime?: number;
+  post: Post;
+  /** large two-column card for the newest post */
+  featured?: boolean;
 }
 
-export function PostItem({
-  slug,
-  title,
-  description,
-  date,
-  tags,
-  readingTime,
-}: PostItemProps) {
-  return (
-    <article className="flex flex-col gap-2 border-b border-border py-3">
-      <div className="flex justify-between">
-        <h2 className="text-2xl font-bold">
-          <Link href={"/" + slug}>{title}</Link>
-        </h2>
-      </div>
-      <div className="flex justify-between">
-        <div className="flex gap-2">
-          {tags?.map((tag) => <Tag tag={tag} key={tag} />)}
-        </div>
-        <div className="flex items-center gap-1 text-sm text-muted-foreground">
-          <TimerIcon className="h-[16px] w-[16px] shrink-0" />
-          <p>{readingTime} min read</p>
-        </div>
-      </div>
+export function PostItem({ post, featured = false }: PostItemProps) {
+  const { slug, title, description, date, tags } = post;
 
-      <div className="max-w-none text-muted-foreground">{description}</div>
-      <div className="flex items-center justify-between">
-        <dl>
-          <dt className="sr-only">Published On</dt>
-          <dd className="flex items-center gap-1 text-sm font-medium sm:text-base">
-            <Calendar className="h-4 w-4" />
-            <time dateTime={date}>{formatDate(date)}</time>
-          </dd>
-        </dl>
-        <Link href={"/" + slug} className={cn("py-0")}>
-          Read more →
-        </Link>
+  return (
+    <article
+      className={cn(
+        "liquid-glass group flex h-full flex-col rounded-[28px] p-2 transition-transform duration-300 hover:[--glass-fill:rgb(255_255_255/0.08)] motion-safe:hover:-translate-y-1",
+        featured && "md:grid md:grid-cols-[1.1fr_1fr] md:items-stretch",
+      )}
+    >
+      <PostCover
+        slug={slug}
+        tags={tags}
+        className={cn(
+          "aspect-[16/10] w-full rounded-[22px]",
+          featured && "md:aspect-auto md:min-h-[340px]",
+        )}
+      />
+      <div
+        className={cn(
+          "flex flex-1 flex-col px-3 pt-5 pb-3 sm:px-4",
+          featured && "md:justify-center md:px-8 md:py-8 lg:px-10",
+        )}
+      >
+        <p className="flex flex-wrap items-center gap-x-2 text-[13px] leading-5 text-white/60">
+          <time dateTime={date}>{formatDate(date)}</time>
+          <span aria-hidden="true">·</span>
+          <span>{calculateReadingTime(post.body)} min read</span>
+        </p>
+        <h3
+          className={cn(
+            "mt-2 text-white",
+            featured
+              ? "font-display text-[34px] leading-[1.05] sm:text-[44px]"
+              : "text-[20px] leading-[1.25] font-semibold tracking-[-0.02em]",
+          )}
+        >
+          {/* the ::after stretches the link over the whole card; tag chips sit above it */}
+          <Link
+            href={"/" + slug}
+            className="after:absolute after:inset-0 after:z-[1] after:rounded-[28px] focus-visible:outline-none focus-visible:after:outline-2 focus-visible:after:-outline-offset-2 focus-visible:after:outline-white/70"
+          >
+            {title}
+          </Link>
+        </h3>
+        {description ? (
+          <p
+            className={cn(
+              "mt-3 text-[15px] leading-6 text-white/70",
+              featured ? "sm:text-[17px] sm:leading-7" : "line-clamp-3",
+            )}
+          >
+            {description}
+          </p>
+        ) : null}
+        {tags?.length ? (
+          <ul
+            className={cn(
+              "relative z-[3] flex flex-wrap gap-1.5",
+              featured ? "mt-7" : "mt-auto pt-5",
+            )}
+          >
+            {tags.slice(0, 3).map((tag) => (
+              <li key={tag}>
+                <Tag tag={tag} />
+              </li>
+            ))}
+          </ul>
+        ) : null}
       </div>
     </article>
   );

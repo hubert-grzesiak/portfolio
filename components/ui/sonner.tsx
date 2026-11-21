@@ -1,26 +1,28 @@
 "use client"
 
-import { useTheme } from "next-themes"
 import { Toaster as Sonner } from "sonner"
 
 type ToasterProps = React.ComponentProps<typeof Sonner>
 
+// unstyled: Sonner's own CSS is unlayered and would beat the glass classes.
 const Toaster = ({ ...props }: ToasterProps) => {
-  const { theme = "system" } = useTheme()
-
   return (
     <Sonner
-      theme={theme as ToasterProps["theme"]}
+      theme="dark"
       className="toaster group"
       toastOptions={{
+        unstyled: true,
         classNames: {
           toast:
-            "group toast group-[.toaster]:bg-background group-[.toaster]:text-foreground group-[.toaster]:border-border group-[.toaster]:shadow-lg",
-          description: "group-[.toast]:text-muted-foreground",
+            "liquid-glass-strong flex w-full items-center gap-3 rounded-[20px] px-4 py-3.5 font-sans text-[14px] text-white",
+          content: "flex min-w-0 flex-1 flex-col gap-0.5",
+          title: "font-semibold",
+          description: "text-[13px] leading-5",
+          icon: "flex shrink-0 text-white/80",
           actionButton:
-            "group-[.toast]:bg-primary group-[.toast]:text-primary-foreground",
+            "shrink-0 rounded-full bg-white px-3 py-1.5 text-[12px] font-semibold text-black",
           cancelButton:
-            "group-[.toast]:bg-muted group-[.toast]:text-muted-foreground",
+            "shrink-0 rounded-full px-3 py-1.5 text-[12px] font-medium text-white/70 hover:text-white",
         },
       }}
       {...props}

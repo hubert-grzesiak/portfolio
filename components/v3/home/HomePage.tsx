@@ -1,69 +1,77 @@
 import ContactPrompt from "@components/v3/home/ContactPrompt";
 import LazyVideo from "@components/v3/home/LazyVideo";
 import Reveal from "@components/v3/home/Reveal";
-import { skillsIcons } from "@components/icons";
+import { AiArt, FrontendArt, SeoArt } from "@components/v3/home/ServiceArt";
 import {
   ArrowUpRight,
   Bot,
+  ChartLine,
   Code2,
   Gauge,
   Github,
   Instagram,
   Linkedin,
+  RefreshCw,
+  Rocket,
+  Search,
 } from "lucide-react";
 import GithubContributionCalendar from "@components/github/GithubContributionCalendar";
+import CallToAction from "@components/v3/shared/CallToAction";
+import { GlassOrb, GlowGrid, OrbitRings } from "@components/v3/shared/Decor";
 import V3Navbar from "@components/v3/shared/V3Navbar";
-import { Instrument_Serif } from "next/font/google";
+import { projects } from "@config/projects";
+import { cn } from "@lib/utils";
 import Image, { StaticImageData } from "next/image";
 import Link from "next/link";
-import restlyImage from "../../../public/images/projects/restly.png";
-import restlyMobileImage from "../../../public/images/projects/restly-mobile.png";
+import type { ReactNode } from "react";
+import {
+  SiCss,
+  SiFigma,
+  SiFramer,
+  SiGit,
+  SiGithub,
+  SiHtml5,
+  SiJavascript,
+  SiLaravel,
+  SiMongodb,
+  SiNextdotjs,
+  SiOpenjdk,
+  SiReact,
+  SiTailwindcss,
+  SiTypescript,
+} from "react-icons/si";
 import emilyPhoto from "../../../public/images/opinions/emily.webp";
 import kacperPhoto from "../../../public/images/opinions/kacper.webp";
 import szymonPhoto from "../../../public/images/opinions/szymon.webp";
 
-const instrumentSerif = Instrument_Serif({
-  subsets: ["latin"],
-  weight: "400",
-  style: ["normal", "italic"],
-});
-
-const cloudinaryVideo = (
-  path: string,
-  width = 1400,
-  quality: "eco" | "good" | "best" = "eco",
-) =>
-  `https://res.cloudinary.com/dibzgjsiw/video/upload/f_auto,q_auto:${quality},vc_auto,w_${width}/${path}.mp4`;
-
-const cloudinaryPoster = (path: string, width = 1100) =>
-  `https://res.cloudinary.com/dibzgjsiw/video/upload/so_0,f_auto,q_auto,w_${width}/${path}.jpg`;
-
-const clips = {
-  journey: "v1780251698/journey_tcbbsr",
-  reading: "v1780251695/reading_btzyaz",
-  work: "v1780251693/work_udoefh",
-  flowers: "v1780251687/flowers_iib85i",
-};
+const cloudinaryVideo = (path: string, width: number) =>
+  `https://res.cloudinary.com/dibzgjsiw/video/upload/f_auto,q_auto:good,vc_auto,w_${width}/${path}.mp4`;
 
 const videos = {
-  heroMobile: cloudinaryVideo("v1780432001/Heroo_hodcrs", 1080, "good"),
-  heroDesktop: cloudinaryVideo("v1780432001/Heroo_hodcrs", 1920, "good"),
-  journey: cloudinaryVideo(clips.journey, 1600),
-  reading: cloudinaryVideo(clips.reading, 1100),
-  work: cloudinaryVideo(clips.work, 1100),
-  flowers: cloudinaryVideo(clips.flowers, 1100),
-};
-
-// First frames: shown while a clip loads or stays paused for reduced motion.
-const posters = {
-  journey: cloudinaryPoster(clips.journey, 1600),
-  reading: cloudinaryPoster(clips.reading),
-  work: cloudinaryPoster(clips.work),
-  flowers: cloudinaryPoster(clips.flowers),
+  heroMobile: cloudinaryVideo("v1780432001/Heroo_hodcrs", 1080),
+  heroDesktop: cloudinaryVideo("v1780432001/Heroo_hodcrs", 1920),
 };
 
 const heroVideoPlaceholder =
   "https://res.cloudinary.com/dibzgjsiw/image/upload/f_auto,q_auto/v1780432806/placeholder_1_1_h24mum.png";
+
+const socials = [
+  {
+    label: "LinkedIn",
+    href: "https://www.linkedin.com/in/hubertgrzesiakjs/",
+    icon: Linkedin,
+  },
+  {
+    label: "GitHub",
+    href: "https://github.com/hubert-grzesiak",
+    icon: Github,
+  },
+  {
+    label: "Instagram",
+    href: "https://www.instagram.com/habincjusz/",
+    icon: Instagram,
+  },
+];
 
 const services = [
   {
@@ -72,8 +80,7 @@ const services = [
     description:
       "Responsive React and Next.js applications with polished interfaces, practical backend integrations, and clean production architecture.",
     icon: Code2,
-    video: videos.work,
-    poster: posters.work,
+    art: FrontendArt,
   },
   {
     title: "SEO and Web Optimization",
@@ -81,8 +88,7 @@ const services = [
     description:
       "Core Web Vitals, technical SEO, loading strategy, analytics, and content structure improvements that help websites rank and convert.",
     icon: Gauge,
-    video: videos.reading,
-    poster: posters.reading,
+    art: SeoArt,
   },
   {
     title: "AI Automations",
@@ -90,9 +96,48 @@ const services = [
     description:
       "Useful AI workflows for websites and teams: auto-generated blog systems, chatbots, intelligent search, and custom content tools.",
     icon: Bot,
-    video: videos.flowers,
-    poster: posters.flowers,
+    art: AiArt,
   },
+];
+
+const approachSteps = [
+  {
+    title: "Understand",
+    description: "Get clear on the problem before writing code.",
+    icon: Search,
+  },
+  {
+    title: "Ship",
+    description: "Put a clean first version in front of people.",
+    icon: Rocket,
+  },
+  {
+    title: "Measure",
+    description: "Track the signals that actually matter.",
+    icon: ChartLine,
+  },
+  {
+    title: "Improve",
+    description: "Keep refining the experience, one pass at a time.",
+    icon: RefreshCw,
+  },
+];
+
+const skills = [
+  { name: "JavaScript", icon: SiJavascript },
+  { name: "React", icon: SiReact },
+  { name: "Next.js", icon: SiNextdotjs },
+  { name: "TypeScript", icon: SiTypescript },
+  { name: "HTML", icon: SiHtml5 },
+  { name: "CSS", icon: SiCss },
+  { name: "Java", icon: SiOpenjdk },
+  { name: "Laravel", icon: SiLaravel },
+  { name: "MongoDB", icon: SiMongodb },
+  { name: "Tailwind CSS", icon: SiTailwindcss },
+  { name: "Git", icon: SiGit },
+  { name: "GitHub", icon: SiGithub },
+  { name: "Framer Motion", icon: SiFramer },
+  { name: "Figma", icon: SiFigma },
 ];
 
 const experience = [
@@ -155,33 +200,50 @@ const opinions: Array<{
   },
 ];
 
-const GlassVideo = ({
-  src,
-  poster,
-  className,
+const eyebrow =
+  "text-[12px] leading-none font-semibold tracking-[0.2em] text-white/60 uppercase";
+
+const focusRing =
+  "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white/70";
+
+// Reveal without the opacity fade, for blocks that contain glass: opacity < 1 on an ancestor switches off the blur.
+const slideIn = { initial: { y: 28 }, whileInView: { y: 0 } };
+
+const SectionHeader = ({
+  label,
+  title,
+  id,
+  children,
 }: {
-  src: string;
-  poster?: string;
-  className?: string;
+  label: string;
+  title: string;
+  id?: string;
+  children?: ReactNode;
 }) => (
-  <div
-    className={`relative overflow-hidden rounded-[28px] border border-white/10 bg-white/[0.04] ${className ?? ""}`}
+  <Reveal
+    className="mb-10 flex flex-col justify-between gap-5 sm:flex-row sm:items-end lg:mb-12"
+    {...slideIn}
   >
-    <LazyVideo
-      className="h-full w-full object-cover"
-      src={src}
-      poster={poster}
-      preload="none"
-    />
-  </div>
+    <div>
+      <p className={cn(eyebrow, "mb-4")}>{label}</p>
+      <h2
+        className="text-[34px] leading-[1.05] font-semibold tracking-[-0.03em] text-white sm:text-[48px]"
+        id={id}
+      >
+        {title}
+      </h2>
+    </div>
+    {children}
+  </Reveal>
 );
 
 const HomePage = () => {
   return (
     <main className="min-h-screen overflow-hidden text-white">
       <section className="relative flex min-h-[100svh] flex-col overflow-hidden">
+        {/* the mask fades the clip into the ambient backdrop instead of ending on a hard edge */}
         <LazyVideo
-          className="absolute -top-[4svh] left-0 h-[110%] w-full translate-y-[5svh] object-cover object-bottom opacity-100 sm:-top-[6svh] sm:h-[114%] sm:translate-y-[4svh]"
+          className="absolute -top-[4svh] left-0 h-[110%] w-full translate-y-[5svh] [mask-image:linear-gradient(to_bottom,#000_72%,transparent_90%)] object-cover object-bottom sm:-top-[6svh] sm:h-[114%] sm:translate-y-[4svh]"
           src={videos.heroDesktop}
           sources={[
             {
@@ -205,16 +267,12 @@ const HomePage = () => {
           initial={false}
           className="relative z-10 mx-auto flex w-full max-w-[1120px] flex-1 -translate-y-[4svh] flex-col items-center justify-center px-5 py-10 text-center sm:-translate-y-[5svh] sm:py-14 lg:-translate-y-[6svh]"
         >
-          <p className="mb-5 text-[12px] leading-none font-semibold tracking-[0.22em] text-white/60 uppercase">
-            Frontend developer
-          </p>
-          <h1
-            className={`${instrumentSerif.className} max-w-[900px] text-[56px] leading-[0.92] font-normal text-white sm:text-[82px] lg:text-[118px]`}
-          >
-            Web products that feel <em className="text-white/62">fast</em>.
+          <p className={cn(eyebrow, "mb-5")}>Frontend developer</p>
+          <h1 className="font-display max-w-[900px] text-[52px] leading-[0.95] font-normal text-white sm:text-[76px] lg:text-[96px]">
+            Web products that feel <em className="text-white/70">fast</em>.
           </h1>
           <ContactPrompt />
-          <p className="mt-5 max-w-[610px] text-[14px] leading-7 text-white/76 sm:text-[16px]">
+          <p className="mt-5 max-w-[610px] text-[14px] leading-7 text-white/75 sm:text-[16px]">
             I design and build clean, production-ready websites and applications
             with React, Next.js, TypeScript, and a practical eye for
             performance.
@@ -225,30 +283,18 @@ const HomePage = () => {
           initial={false}
           delay={0.08}
           className="relative z-10 flex justify-center gap-3 pb-8"
+          role="group"
           aria-label="Social links"
         >
-          {[
-            {
-              label: "LinkedIn",
-              href: "https://www.linkedin.com/in/hubertgrzesiakjs/",
-              icon: Linkedin,
-            },
-            {
-              label: "GitHub",
-              href: "https://github.com/hubert-grzesiak",
-              icon: Github,
-            },
-            {
-              label: "Instagram",
-              href: "https://www.instagram.com/habincjusz/",
-              icon: Instagram,
-            },
-          ].map((item) => {
+          {socials.map((item) => {
             const Icon = item.icon;
 
             return (
               <a
-                className="liquid-glass grid h-12 w-12 place-items-center rounded-full text-white/78 transition-colors hover:bg-white/[0.05] hover:text-white"
+                className={cn(
+                  "liquid-glass grid h-12 w-12 place-items-center rounded-full text-white/80 transition-colors hover:text-white hover:[--glass-fill:rgb(255_255_255/0.12)]",
+                  focusRing,
+                )}
                 href={item.href}
                 target="_blank"
                 rel="noreferrer"
@@ -263,133 +309,159 @@ const HomePage = () => {
       </section>
 
       <section
-        className="relative bg-black px-5 py-16 sm:px-6 lg:pt-24 lg:pb-10"
+        className="relative isolate scroll-mt-8 px-5 pt-16 pb-5 sm:px-6 lg:pt-24"
         id="about"
       >
-        <Reveal className="mx-auto max-w-[1120px]">
-          <p className="mb-6 text-[12px] leading-none font-semibold tracking-[0.22em] text-white/60 uppercase">
-            About
-          </p>
-          <h2 className="max-w-[1020px] text-[40px] leading-[1.08] font-normal text-white sm:text-[32px] lg:text-[40px]">
+        <OrbitRings className="pointer-events-none absolute -top-10 -right-32 -z-10 h-[340px] w-[340px] sm:-right-16 lg:right-[calc(50%-660px)] lg:h-[460px] lg:w-[460px]" />
+        <Reveal className="liquid-glass mx-auto max-w-[1120px] rounded-[32px] px-6 py-10 sm:px-12 sm:py-14 lg:px-16 lg:py-16">
+          <p className={cn(eyebrow, "mb-6")}>About</p>
+          <h2 className="font-display max-w-[920px] text-[34px] leading-[1.08] font-normal text-white sm:text-[44px] lg:text-[56px]">
             I turn ideas into focused web experiences that are easy to use,
-            simple to maintain, and built with the details users actually feel.
+            simple to maintain, and built with the{" "}
+            <em className="text-white/70">details users actually feel</em>.
           </h2>
         </Reveal>
       </section>
 
       <section
-        className="bg-black px-5 pb-16 sm:px-6 lg:pb-24"
+        className="relative isolate px-5 pb-16 sm:px-6 lg:pb-24"
         aria-labelledby="approach-title"
       >
-        <Reveal className="mx-auto max-w-[1120px]">
-          <GlassVideo
-            src={videos.journey}
-            poster={posters.journey}
-            className="aspect-video"
-          />
-          <div className="mt-6 grid gap-5 lg:grid-cols-[0.8fr_1.2fr]">
-            <div className="rounded-[24px] border border-white/12 bg-white/[0.04] p-6 backdrop-blur-md">
-              <p className="mb-3 text-[12px] leading-none font-semibold tracking-[0.18em] text-white/60 uppercase">
-                Approach
-              </p>
-              <h2
-                className={`${instrumentSerif.className} text-[42px] leading-none font-normal text-white`}
-                id="approach-title"
-              >
-                Clean craft, fast feedback.
-              </h2>
-            </div>
-            <p className="max-w-[720px] self-center text-[16px] leading-8 text-white/66">
+        <GlassOrb
+          hue="violet"
+          className="pointer-events-none absolute top-[10%] -left-24 -z-10 hidden h-72 w-72 lg:block"
+        />
+        <div className="mx-auto grid max-w-[1120px] gap-5 lg:grid-cols-[0.9fr_1.1fr]">
+          <Reveal className="liquid-glass flex flex-col justify-center rounded-[28px] p-7 sm:p-10">
+            <p className={cn(eyebrow, "mb-4")}>Approach</p>
+            <h2
+              className="font-display text-[40px] leading-none font-normal text-white sm:text-[48px]"
+              id="approach-title"
+            >
+              Clean craft, fast feedback.
+            </h2>
+            <p className="mt-5 max-w-[520px] text-[16px] leading-7 text-white/70 sm:text-[17px] sm:leading-8">
               I like projects where strategy and implementation stay close
               together: understand the problem, ship a clean first version,
               measure what matters, and keep improving the experience.
             </p>
-          </div>
-        </Reveal>
+          </Reveal>
+          <Reveal delay={0.06} {...slideIn}>
+            <ol className="grid h-full gap-3 sm:grid-cols-2 sm:gap-4">
+              {approachSteps.map((step, index) => {
+                const Icon = step.icon;
+
+                return (
+                  <li
+                    className="liquid-glass flex items-start gap-4 rounded-[24px] p-5 sm:flex-col sm:gap-0 sm:p-6"
+                    key={step.title}
+                  >
+                    <div className="flex shrink-0 items-center justify-between sm:w-full">
+                      <span className="liquid-glass grid h-10 w-10 place-items-center rounded-full text-white [--glass-fill:rgb(255_255_255/0.08)]">
+                        <Icon className="h-5 w-5" aria-hidden="true" />
+                      </span>
+                      <span
+                        aria-hidden="true"
+                        className="font-display hidden text-[28px] leading-none text-white/60 sm:inline"
+                      >
+                        0{index + 1}
+                      </span>
+                    </div>
+                    <div className="sm:mt-8">
+                      <h3 className="text-[18px] leading-tight font-semibold tracking-[-0.02em] text-white">
+                        {step.title}
+                      </h3>
+                      <p className="mt-1.5 text-[14px] leading-6 text-white/70">
+                        {step.description}
+                      </p>
+                    </div>
+                  </li>
+                );
+              })}
+            </ol>
+          </Reveal>
+        </div>
       </section>
 
       <section
-        className="bg-black px-5 py-16 sm:px-6 lg:py-24"
+        className="relative isolate px-5 py-16 sm:px-6 lg:py-24"
         aria-labelledby="skills-title"
       >
-        <Reveal className="mx-auto max-w-[1120px]">
-          <div className="mb-10 flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
-            <h2
-              className="text-[34px] leading-tight font-medium sm:text-[48px]"
-              id="skills-title"
-            >
-              Skills I use to ship.
-            </h2>
-            <p className="max-w-[420px] text-[14px] leading-6 text-white/60">
+        <GlowGrid className="pointer-events-none absolute inset-x-0 bottom-0 -z-10 h-48 w-full lg:h-64" />
+        <div className="mx-auto max-w-[1120px]">
+          <SectionHeader
+            label="Stack"
+            title="Skills I use to ship."
+            id="skills-title"
+          >
+            <p className="max-w-[420px] text-[15px] leading-7 text-white/70">
               A practical stack for modern products, from interface work to
               backend integrations and iteration.
             </p>
-          </div>
-          <div className="grid grid-cols-3 gap-3 sm:grid-cols-4 md:grid-cols-7">
-            {skillsIcons.map((skill) => {
-              const Icon = skill.icon;
+          </SectionHeader>
+          <Reveal
+            className="liquid-glass rounded-[32px] p-3 sm:p-4"
+            {...slideIn}
+          >
+            <ul className="grid grid-cols-3 gap-2.5 sm:grid-cols-4 sm:gap-3 md:grid-cols-7">
+              {skills.map((skill) => {
+                const Icon = skill.icon;
 
-              return (
-                <div
-                  className="flex aspect-square min-h-[92px] flex-col items-center justify-center gap-3 rounded-[20px] border border-white/10 bg-white/[0.035] p-4 text-center text-white/68 transition-colors hover:bg-white/[0.07] hover:text-white"
-                  key={skill.name}
-                >
-                  <Icon className="h-7 w-7" />
-                  <span className="text-[11px] leading-4 font-medium">
-                    {skill.name}
-                  </span>
-                </div>
-              );
-            })}
-          </div>
-        </Reveal>
+                return (
+                  <li
+                    className="liquid-glass flex aspect-square flex-col items-center justify-center gap-3 rounded-[22px] p-3 text-center text-white/75 shadow-[inset_0_1px_0_rgb(255_255_255/0.16),0_1px_2px_rgb(0_0_0/0.3)] transition-colors [--glass-fill:rgb(255_255_255/0.03)] hover:text-white hover:[--glass-fill:rgb(255_255_255/0.08)]"
+                    key={skill.name}
+                  >
+                    <Icon className="h-7 w-7" aria-hidden="true" />
+                    <span className="text-[12px] leading-4 font-medium">
+                      {skill.name}
+                    </span>
+                  </li>
+                );
+              })}
+            </ul>
+          </Reveal>
+        </div>
       </section>
 
-      <section className="bg-black px-5 py-16 sm:px-6 lg:py-24" id="services">
-        <Reveal className="mx-auto max-w-[1120px]">
-          <div className="mb-10 flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
-            <h2 className="text-[34px] leading-tight font-medium sm:text-[48px]">
-              What I do
-            </h2>
-            <span className="text-[14px] font-medium text-white/60">
+      <section
+        className="scroll-mt-8 px-5 py-16 sm:px-6 lg:py-24"
+        id="services"
+      >
+        <div className="mx-auto max-w-[1120px]">
+          <SectionHeader label="Services" title="What I do">
+            <span className="text-[15px] font-medium text-white/70">
               Three focused services
             </span>
-          </div>
+          </SectionHeader>
 
           <div className="grid gap-5 lg:grid-cols-3">
             {services.map((service, index) => {
               const Icon = service.icon;
+              const Art = service.art;
 
               return (
                 <Reveal
                   className="h-full"
                   delay={index * 0.06}
                   key={service.title}
+                  {...slideIn}
                 >
-                  <article className="h-full overflow-hidden rounded-[28px] border border-white/12 bg-white/[0.035] transition-transform hover:-translate-y-1 hover:bg-white/[0.055]">
-                    <div className="relative aspect-[16/10] overflow-hidden">
-                      <LazyVideo
-                        className="h-full w-full object-cover transition-transform duration-700 hover:scale-105"
-                        src={service.video}
-                        poster={service.poster}
-                        preload="none"
-                        rootMargin="360px 0px"
-                      />
-                      <div className="absolute inset-0 bg-gradient-to-t from-black/54 to-transparent" />
+                  <article className="group liquid-glass flex h-full flex-col rounded-[28px] p-2 transition-transform duration-300 motion-safe:hover:-translate-y-1">
+                    <div className="relative aspect-[16/10] overflow-hidden rounded-[22px] bg-white/[0.02] ring-1 ring-white/10 ring-inset">
+                      <Art className="absolute inset-0 h-full w-full transition-transform duration-700 motion-safe:group-hover:scale-105" />
                     </div>
-                    <div className="p-6">
-                      <div className="mb-6 flex items-center justify-between gap-4">
-                        <span className="text-[12px] leading-none font-semibold tracking-[0.18em] text-white/60 uppercase">
-                          {service.tag}
-                        </span>
-                        <span className="grid h-10 w-10 place-items-center rounded-full border border-white/12 bg-white/[0.05]">
+                    <div className="flex flex-1 flex-col p-5 sm:p-6">
+                      <div className="mb-5 flex items-center justify-between gap-4">
+                        <span className={eyebrow}>{service.tag}</span>
+                        <span className="liquid-glass grid h-10 w-10 place-items-center rounded-full text-white">
                           <Icon className="h-5 w-5" aria-hidden="true" />
                         </span>
                       </div>
-                      <h3 className="mb-3 text-[22px] leading-tight font-medium">
+                      <h3 className="text-[22px] leading-tight font-semibold tracking-[-0.02em] text-white">
                         {service.title}
                       </h3>
-                      <p className="text-[14px] leading-7 text-white/54">
+                      <p className="mt-3 text-[15px] leading-7 text-white/70">
                         {service.description}
                       </p>
                     </div>
@@ -398,175 +470,230 @@ const HomePage = () => {
               );
             })}
           </div>
-        </Reveal>
+        </div>
       </section>
 
-      <section className="bg-black px-5 py-16 sm:px-6 lg:py-24" id="work">
-        <Reveal className="mx-auto max-w-[1120px]">
-          <div className="mb-10 grid gap-4 lg:grid-cols-[0.7fr_1fr] lg:items-end">
-            <h2 className="text-[34px] leading-tight font-medium sm:text-[48px]">
-              Work experience, aligned.
-            </h2>
-            <p className="max-w-[620px] text-[15px] leading-7 text-white/60">
+      <section className="scroll-mt-8 px-5 py-16 sm:px-6 lg:py-24" id="work">
+        <div className="mx-auto max-w-[1120px]">
+          <SectionHeader label="Experience" title="Work experience, aligned.">
+            <p className="max-w-[460px] text-[15px] leading-7 text-white/70">
               A clean view of roles and milestones without animated layout
               shifts, built for quick scanning.
             </p>
-          </div>
-          <div className="grid gap-4 md:grid-cols-2">
-            {experience.map((item, index) => (
-              <article
-                className="grid min-h-[220px] grid-rows-[auto_1fr] rounded-[24px] border border-white/12 bg-white/[0.035] p-6"
-                key={item.company}
-              >
-                <div className="mb-6 flex items-start justify-between gap-4">
+          </SectionHeader>
+
+          <Reveal className="liquid-glass rounded-[32px] px-6 py-8 sm:px-10 sm:py-10">
+            <ol>
+              {experience.map((item, index) => (
+                <li
+                  className="group relative grid gap-2 pb-10 pl-9 last:pb-0 md:grid-cols-[220px_1fr] md:gap-8 md:pl-10"
+                  key={item.company}
+                >
+                  <span
+                    aria-hidden="true"
+                    className="absolute top-[24px] bottom-[-2px] left-[5px] w-px bg-linear-to-b from-white/25 to-white/10 group-last:hidden"
+                  />
+                  <span
+                    aria-hidden="true"
+                    className={cn(
+                      "absolute top-[7px] left-0 h-[11px] w-[11px] rounded-full ring-4 ring-white/[0.06]",
+                      index === 0
+                        ? "bg-white shadow-[0_0_14px_rgb(150_180_255/0.9)]"
+                        : "bg-white/35",
+                    )}
+                  />
+                  <p className="text-[13px] leading-6 font-medium text-white/60">
+                    {item.period}
+                  </p>
                   <div>
-                    <p className="mb-2 text-[12px] leading-none font-semibold tracking-[0.18em] text-white/60 uppercase">
-                      0{index + 1}
-                    </p>
-                    <h3 className="text-[24px] leading-tight font-medium">
+                    <h3 className="text-[22px] leading-tight font-semibold tracking-[-0.02em] text-white">
                       {item.company}
                     </h3>
+                    <p className="mt-1 text-[15px] font-medium text-white/80">
+                      {item.role}
+                    </p>
+                    <p className="mt-3 max-w-[600px] text-[15px] leading-7 text-white/70">
+                      {item.description}
+                    </p>
                   </div>
-                  <span className="rounded-full border border-white/12 px-3 py-1 text-[12px] text-white/60">
-                    {item.period}
-                  </span>
-                </div>
-                <div className="self-end">
-                  <p className="mb-3 text-[15px] font-semibold text-white/82">
-                    {item.role}
-                  </p>
-                  <p className="text-[14px] leading-7 text-white/56">
-                    {item.description}
-                  </p>
-                </div>
-              </article>
-            ))}
-          </div>
+                </li>
+              ))}
+            </ol>
+          </Reveal>
 
-          <div className="mt-6">
+          <Reveal className="mt-5" {...slideIn}>
             <GithubContributionCalendar />
-          </div>
-        </Reveal>
+          </Reveal>
+        </div>
       </section>
 
       <section
-        className="bg-black px-5 py-16 sm:px-6 lg:py-24"
+        className="relative isolate px-5 py-16 sm:px-6 lg:py-24"
         aria-labelledby="case-study-title"
       >
-        <Reveal className="mx-auto max-w-[1120px]">
-          <div className="mb-10 flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
-            <h2
-              className="text-[34px] leading-tight font-medium sm:text-[48px]"
-              id="case-study-title"
-            >
-              Featured case study
-            </h2>
+        <GlassOrb
+          hue="blue"
+          className="pointer-events-none absolute top-[260px] right-[2%] -z-10 hidden h-64 w-64 lg:block"
+        />
+        <div className="mx-auto max-w-[1120px]">
+          <SectionHeader
+            label="Selected work"
+            title="Featured case studies"
+            id="case-study-title"
+          >
             <Link
-              className="liquid-glass inline-flex w-fit items-center gap-2 rounded-full px-4 py-2 text-[14px] font-semibold text-white/76 transition-colors hover:bg-white/[0.05] hover:text-white"
+              className={cn(
+                "liquid-glass inline-flex h-11 w-fit items-center gap-2 rounded-full px-5 text-[14px] font-semibold text-white transition-colors hover:[--glass-fill:rgb(255_255_255/0.12)]",
+                focusRing,
+              )}
               href="/case-studies"
             >
               View all
               <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
             </Link>
-          </div>
+          </SectionHeader>
 
-          <Link
-            className="liquid-glass group relative grid rounded-[30px] bg-white/[0.012] transition-transform hover:-translate-y-1 hover:bg-white/[0.025] lg:grid-cols-[0.88fr_1.12fr]"
-            href="/case-studies/restly"
-          >
-            <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_75%_82%,rgba(65,108,234,0.32),transparent_34%),radial-gradient(circle_at_10%_0%,rgba(255,255,255,0.08),transparent_32%)]" />
-            <div className="relative z-[1] flex flex-col justify-between gap-8 p-7 sm:p-10 lg:p-11">
-              <div>
-                <p className="mb-4 text-[12px] leading-none font-semibold tracking-[0.18em] text-white/60 uppercase">
-                  Restly
-                </p>
-                <h3 className="max-w-[480px] text-[38px] leading-[1.08] font-medium text-white sm:text-[32px]">
-                  A stay booking app with maps, listings, and secure payments.
-                </h3>
-              </div>
-              <div>
-                <div className="mb-6 flex flex-wrap gap-2">
-                  {["Next.js", "Tailwind CSS", "Node.js", "MongoDB"].map(
-                    (tech) => (
+          <div className="grid gap-5 md:grid-cols-2">
+            {projects.map((project, index) => {
+              // an odd last card spans both columns as a horizontal card
+              const wide =
+                projects.length % 2 === 1 && index === projects.length - 1;
+
+              return (
+                <Reveal
+                  className={cn("h-full", wide && "md:col-span-2")}
+                  delay={index * 0.06}
+                  key={project.slug}
+                  {...slideIn}
+                >
+                  <Link
+                    className={cn(
+                      "group liquid-glass flex h-full flex-col rounded-[32px] p-2.5 transition-transform duration-300 motion-safe:hover:-translate-y-1",
+                      wide && "md:flex-row md:items-stretch",
+                      focusRing,
+                    )}
+                    href={`/case-studies/${project.slug}`}
+                  >
+                    <div
+                      className={cn(
+                        "relative aspect-[16/10] overflow-hidden rounded-[24px] bg-[radial-gradient(90%_80%_at_85%_100%,rgb(86_120_255/0.32),transparent_70%),radial-gradient(70%_60%_at_10%_0%,rgb(255_255_255/0.1),transparent_70%)] ring-1 ring-white/10 ring-inset",
+                        wide && "md:w-[56%] md:shrink-0",
+                      )}
+                    >
+                      <Image
+                        src={project.image}
+                        alt={`${project.name} desktop interface`}
+                        sizes={
+                          wide
+                            ? "(min-width: 768px) 440px, 72vw"
+                            : "(min-width: 768px) 380px, 72vw"
+                        }
+                        className="absolute top-[12%] left-[7%] h-auto w-[72%] rounded-[1.5%_/_2.8%] drop-shadow-[0_24px_32px_rgb(0_0_0/0.5)] transition-transform duration-500 motion-safe:group-hover:-translate-y-1"
+                      />
+                      <Image
+                        src={project.mobileImage}
+                        alt={`${project.name} mobile interface`}
+                        sizes={
+                          wide
+                            ? "(min-width: 768px) 130px, 22vw"
+                            : "(min-width: 768px) 120px, 22vw"
+                        }
+                        className="absolute right-[7%] bottom-[7%] h-auto w-[21%] rounded-[13%_/_6%] drop-shadow-[0_24px_32px_rgb(0_0_0/0.55)] transition-transform duration-500 motion-safe:group-hover:-translate-y-2"
+                      />
+                    </div>
+                    <div
+                      className={cn(
+                        "flex flex-1 flex-col p-5 sm:p-6",
+                        wide && "md:justify-center md:p-8 lg:p-10",
+                      )}
+                    >
+                      <p className={cn(eyebrow, "mb-4")}>{project.name}</p>
+                      <h3 className="max-w-[440px] text-[22px] leading-tight font-semibold tracking-[-0.02em] text-white sm:text-[24px]">
+                        {project.tagline}
+                      </h3>
+                      <ul className="mt-5 flex flex-wrap gap-2">
+                        {project.tech.map((tech) => (
+                          <li
+                            className="liquid-glass rounded-full px-3 py-1.5 text-[12px] font-medium text-white/80"
+                            key={tech}
+                          >
+                            {tech}
+                          </li>
+                        ))}
+                      </ul>
                       <span
-                        className="liquid-glass rounded-full px-3 py-2 text-[12px] font-medium text-white/82"
-                        key={tech}
+                        className={cn(
+                          "mt-auto inline-flex items-center gap-1.5 pt-7 text-[15px] font-semibold text-white",
+                          wide && "md:mt-0",
+                        )}
                       >
-                        {tech}
+                        See case study
+                        <ArrowUpRight
+                          className="h-5 w-5 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+                          aria-hidden="true"
+                        />
                       </span>
-                    ),
-                  )}
-                </div>
-                <span className="inline-flex items-center gap-2 text-[15px] font-semibold text-white">
-                  See Case Study
-                  <ArrowUpRight
-                    className="h-5 w-5 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
-                    aria-hidden="true"
-                  />
-                </span>
-              </div>
-            </div>
-            <div className="relative z-[1] flex items-end justify-center overflow-hidden p-6 sm:p-10">
-              <div className="liquid-glass absolute top-10 right-8 bottom-8 left-8 rounded-[24px] opacity-70" />
-              <Image
-                src={restlyImage}
-                alt="Restly desktop interface"
-                className="relative z-[2] h-auto w-[76%] max-w-[560px] translate-y-2 drop-shadow-2xl"
-                priority={false}
-              />
-              <Image
-                src={restlyMobileImage}
-                alt="Restly mobile interface"
-                sizes="140px"
-                className="relative z-[3] h-auto w-[22%] max-w-[140px] -translate-x-8 translate-y-2 drop-shadow-2xl"
-                priority={false}
-              />
-            </div>
-          </Link>
-        </Reveal>
+                    </div>
+                  </Link>
+                </Reveal>
+              );
+            })}
+          </div>
+        </div>
       </section>
 
       <section
-        className="bg-black px-5 py-16 sm:px-6 lg:py-24"
+        className="px-5 py-16 sm:px-6 lg:py-24"
         aria-labelledby="opinions-title"
       >
-        <Reveal className="mx-auto max-w-[1120px]">
-          <h2
-            className="mb-10 text-[34px] leading-tight font-medium sm:text-[48px]"
+        <div className="mx-auto max-w-[1120px]">
+          <SectionHeader
+            label="Testimonials"
+            title="What they say"
             id="opinions-title"
-          >
-            What they say
-          </h2>
-          <div className="grid gap-4 lg:grid-cols-3">
-            {opinions.map((opinion) => (
-              <article
-                className="flex min-h-[300px] flex-col justify-between rounded-[24px] border border-white/12 bg-white/[0.035] p-6"
+          />
+          <div className="grid gap-5 lg:grid-cols-3">
+            {opinions.map((opinion, index) => (
+              <Reveal
+                className="h-full"
+                delay={index * 0.06}
                 key={opinion.name}
+                {...slideIn}
               >
-                <p className="text-[15px] leading-8 text-white/66">
-                  &quot;{opinion.quote}&quot;
-                </p>
-                <div className="mt-8 flex items-center gap-4">
-                  <Image
-                    src={opinion.image}
-                    alt={opinion.name}
-                    sizes="48px"
-                    className="h-12 w-12 rounded-full object-cover"
-                  />
-                  <div>
-                    <p className="leading-5 font-semibold text-white">
-                      {opinion.name}
-                    </p>
-                    <p className="text-[13px] leading-5 text-white/60">
-                      {opinion.role}
-                    </p>
-                  </div>
-                </div>
-              </article>
+                <figure className="liquid-glass flex h-full flex-col rounded-[28px] p-7">
+                  <span
+                    aria-hidden="true"
+                    className="font-display text-[64px] leading-[0.6] text-white/30"
+                  >
+                    &ldquo;
+                  </span>
+                  <blockquote className="mt-4 flex-1 text-[16px] leading-7 text-white/80">
+                    <p>{opinion.quote}</p>
+                  </blockquote>
+                  <figcaption className="mt-8 flex items-center gap-4">
+                    <Image
+                      src={opinion.image}
+                      alt=""
+                      sizes="48px"
+                      className="h-12 w-12 rounded-full object-cover ring-1 ring-white/20"
+                    />
+                    <div>
+                      <p className="leading-5 font-semibold text-white">
+                        {opinion.name}
+                      </p>
+                      <p className="text-[13px] leading-5 text-white/60">
+                        {opinion.role}
+                      </p>
+                    </div>
+                  </figcaption>
+                </figure>
+              </Reveal>
             ))}
           </div>
-        </Reveal>
+        </div>
       </section>
+
+      <CallToAction />
     </main>
   );
 };

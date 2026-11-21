@@ -1,56 +1,58 @@
-import Typography from "@components/shared/Typography";
-import { cn } from "@lib/utils";
+import CaseStudySection, {
+  eyebrow,
+} from "@components/case-studies/CaseStudySection";
+import { OrbitRings } from "@components/v3/shared/Decor";
+import { ClipboardList, CodeXml, Palette, Rocket, Route } from "lucide-react";
 
-import { processIcons } from "@components/icons";
+const phases = [
+  { name: "Definition", icon: ClipboardList },
+  { name: "Plan", icon: Route },
+  { name: "Design", icon: Palette },
+  { name: "Develop", icon: CodeXml },
+  { name: "Deployment", icon: Rocket },
+] as const;
 
-const ProjectProcess = ({ className }: { className?: string }) => {
-  return (
-    <section
-      className={cn(
-        "w-full overflow-hidden bg-white-900 px-6 py-9 dark:bg-black-200 md:p-[72px]",
-        className,
-      )}
-    >
-      <div className="mx-auto flex w-full max-w-[880px] flex-col">
-        <div>
-          <Typography className="text-[12px] font-semibold leading-[17px] text-primary-light dark:text-primary-dark md:text-[14px] md:leading-[20px]">
-            Way of work
-          </Typography>
-          <Typography
-            as="h3"
-            className="md:leading-33px] mt-2.5 text-[28px] !font-semibold leading-[29px] tracking-[-0.14px] text-black-200 dark:text-white-900 md:text-[32px]"
-          >
-            My Process
-          </Typography>
-        </div>
-        <div className="mt-6 flex flex-wrap items-center justify-center gap-x-[50px] gap-y-[30px] md:mt-11 md:justify-between md:gap-0">
-          {processIcons.map((process) => {
-            const Icon = process.icon || (() => null);
-            return (
-              <div
-                className="flex flex-col items-center justify-center gap-[14px] md:gap-5"
-                key={process.name}
-              >
-                <div
-                  data-tooltip-id={process.name}
-                  className={cn(
-                    "flex h-[50px] w-[50px] items-center justify-center rounded-full bg-white-800 dark:bg-black-300 md:h-[93px] md:w-[93px]",
-                  )}
-                >
-                  <Icon
-                    className={cn("h-[25px] w-[25px] md:h-[46px] md:w-[46px]")}
-                  />
-                </div>
-                <Typography className="text-center text-[14px] !font-semibold leading-[20px] text-black-300 dark:text-white-900 md:text-[20px] md:leading-[26px]">
-                  {process.name}
-                </Typography>
+export type ProcessPhase = (typeof phases)[number]["name"];
+
+const ProjectProcess = ({
+  descriptions,
+}: {
+  /** What happened in each phase; without it only the phase names are shown. */
+  descriptions?: Record<ProcessPhase, string>;
+}) => (
+  <CaseStudySection label="Way of work" title="My process">
+    <OrbitRings className="pointer-events-none absolute -top-32 -right-24 -z-10 h-[360px] w-[360px] opacity-60 sm:h-[460px] sm:w-[460px]" />
+    <div className="liquid-glass rounded-[32px] p-6 sm:p-10">
+      <div className="relative">
+        {/* the thread linking the steps: vertical on mobile, horizontal on desktop */}
+        <span
+          aria-hidden="true"
+          className="absolute top-3 bottom-3 left-[21px] w-px bg-linear-to-b from-white/30 via-white/15 to-white/0 lg:top-[22px] lg:right-10 lg:bottom-auto lg:left-10 lg:h-px lg:w-auto lg:bg-linear-to-r"
+        />
+        <ol className="relative grid gap-8 lg:grid-cols-5 lg:gap-6">
+          {phases.map(({ name, icon: Icon }, index) => (
+            <li className="flex gap-5 lg:flex-col" key={name}>
+              {/* solid fill so the thread does not show through the chip */}
+              <span className="liquid-glass grid h-11 w-11 shrink-0 place-items-center rounded-full text-white [--glass-fill:rgb(24_26_36)]">
+                <Icon className="h-5 w-5" aria-hidden="true" />
+              </span>
+              <div>
+                <p className={eyebrow}>Step {String(index + 1).padStart(2, "0")}</p>
+                <h3 className="mt-2.5 text-[20px] font-semibold tracking-[-0.02em] text-white">
+                  {name}
+                </h3>
+                {descriptions && (
+                  <p className="mt-2 text-[14px] leading-6 text-white/70">
+                    {descriptions[name]}
+                  </p>
+                )}
               </div>
-            );
-          })}
-        </div>
+            </li>
+          ))}
+        </ol>
       </div>
-    </section>
-  );
-};
+    </div>
+  </CaseStudySection>
+);
 
 export default ProjectProcess;

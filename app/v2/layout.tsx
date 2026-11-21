@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
 import Footer from "@components/shared/sections/Footer";
 import { FloatingNav } from "@components/v2/home/sections/floating-navbar";
+import { poppins } from "@lib/fonts-archive";
+import { Toaster } from "@components/ui/sonner-legacy";
 export const metadata: Metadata = {
   title: "Hubert Grzesiak - Frontend Developer | React, Next.js",
   description:
@@ -47,9 +49,12 @@ export const metadata: Metadata = {
 // The root layout owns <body>, so v2's black padded page lives on a wrapper.
 const V2Layout = ({ children }: { children: React.ReactNode }) => {
   return (
-    <div className="bg-black p-4">
+    <div className={`${poppins.className} bg-black p-4`}>
       <FloatingNav />
       {children}
+      {/* portals (menus, toasts) render into <body>, outside this wrapper */}
+      <style>{`body{font-family:${poppins.style.fontFamily}}`}</style>
+      <Toaster />
       <Footer className="bg-black p-4 dark:bg-black" />
     </div>
   );

@@ -11,6 +11,9 @@ interface GithubContributionCalendarProps {
   showHeader?: boolean;
 }
 
+const focusRing =
+  "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white/70";
+
 export default function GithubContributionCalendar({
   className = "",
   showHeader = true,
@@ -29,53 +32,61 @@ export default function GithubContributionCalendar({
   ];
 
   return (
-    <div
-      className={`rounded-[28px] border border-white/12 bg-white/[0.03] p-6 sm:p-8 backdrop-blur-md ${className}`}
-    >
+    <div className={`liquid-glass rounded-[32px] p-6 sm:p-8 ${className}`}>
       {showHeader && (
-        <div className="mb-6 flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between border-b border-white/10 pb-5">
+        <div className="mb-6 flex flex-col gap-4 border-b border-white/10 pb-6 sm:flex-row sm:items-center sm:justify-between">
           <div className="flex items-center gap-3">
-            <span className="grid h-10 w-10 place-items-center rounded-full border border-white/12 bg-white/[0.06] text-white">
+            <span className="grid h-11 w-11 shrink-0 place-items-center rounded-full bg-white text-black">
               <Github className="h-5 w-5" aria-hidden="true" />
             </span>
             <div>
               <div className="flex items-center gap-2">
-                <h3 className="text-[17px] font-semibold text-white">
+                <h3 className="text-[17px] font-semibold tracking-[-0.01em] text-white">
                   hubert-grzesiak
                 </h3>
-                <span className="inline-flex items-center gap-1.5 rounded-full border border-emerald-500/30 bg-emerald-500/10 px-2.5 py-0.5 text-[11px] font-medium text-emerald-400">
-                  <span className="h-1.5 w-1.5 rounded-full bg-emerald-400 animate-pulse" />
+                <span className="inline-flex items-center gap-1.5 rounded-full bg-emerald-400/10 px-2.5 py-0.5 text-[11px] font-medium text-emerald-300 ring-1 ring-emerald-400/30 ring-inset">
+                  <span className="h-1.5 w-1.5 rounded-full bg-emerald-400 motion-safe:animate-pulse" />
                   Active
                 </span>
               </div>
-              <p className="text-[13px] text-white/50">
+              <p className="mt-0.5 text-[13px] text-white/60">
                 Public contributions and open source activity
               </p>
             </div>
           </div>
 
-          <div className="flex flex-wrap items-center gap-2 sm:gap-3">
-            <div className="inline-flex items-center rounded-full border border-white/12 bg-white/[0.04] p-1">
-              {years.map((y) => (
-                <button
-                  key={y.label}
-                  onClick={() => setSelectedYear(y.value)}
-                  className={`rounded-full px-3 py-1 text-[12px] font-medium transition-colors ${
-                    selectedYear === y.value
-                      ? "bg-white/15 text-white shadow-sm"
-                      : "text-white/50 hover:text-white/80"
-                  }`}
-                >
-                  {y.label}
-                </button>
-              ))}
+          <div className="flex flex-wrap items-center gap-3">
+            <div
+              className="liquid-glass inline-flex items-center gap-0.5 rounded-full p-1"
+              role="group"
+              aria-label="Contribution year"
+            >
+              {years.map((y) => {
+                const active = selectedYear === y.value;
+
+                return (
+                  <button
+                    key={y.label}
+                    type="button"
+                    aria-pressed={active}
+                    onClick={() => setSelectedYear(y.value)}
+                    className={`h-8 rounded-full px-3.5 text-[12px] font-semibold transition-colors ${focusRing} ${
+                      active
+                        ? "bg-white text-black shadow-[0_1px_3px_rgb(0_0_0/0.35)]"
+                        : "text-white/70 hover:bg-white/[0.07] hover:text-white"
+                    }`}
+                  >
+                    {y.label}
+                  </button>
+                );
+              })}
             </div>
 
             <a
               href="https://github.com/hubert-grzesiak"
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-1.5 text-[13px] font-medium text-white/70 hover:text-white transition-colors"
+              className={`inline-flex items-center gap-1.5 rounded-full text-[13px] font-medium text-white/70 transition-colors hover:text-white ${focusRing}`}
             >
               Visit GitHub
               <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
@@ -84,8 +95,14 @@ export default function GithubContributionCalendar({
         </div>
       )}
 
-      <div className="overflow-x-auto pb-2 scrollbar-thin scrollbar-thumb-white/10">
-        <div className="min-w-[700px] flex justify-center py-2">
+      {/* focusable so keyboard users can scroll the calendar on narrow screens */}
+      <div
+        className={`overflow-x-auto rounded-[16px] pb-2 ${focusRing}`}
+        tabIndex={0}
+        role="region"
+        aria-label="GitHub contribution calendar"
+      >
+        <div className="flex min-w-[700px] justify-center py-2 text-white/70">
           {mounted ? (
             <GitHubCalendar
               username="hubert-grzesiak"
@@ -97,7 +114,7 @@ export default function GithubContributionCalendar({
               fontSize={13}
               theme={{
                 dark: [
-                  "rgba(255, 255, 255, 0.05)",
+                  "rgba(255, 255, 255, 0.07)",
                   "#0e4429",
                   "#006d32",
                   "#26a641",
@@ -112,7 +129,7 @@ export default function GithubContributionCalendar({
               }}
             />
           ) : (
-            <div className="h-[140px] w-full animate-pulse rounded-xl bg-white/[0.04]" />
+            <div className="h-[140px] w-full rounded-xl bg-white/[0.05] motion-safe:animate-pulse" />
           )}
         </div>
       </div>

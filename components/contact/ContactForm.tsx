@@ -3,6 +3,7 @@
 import { sendContactEmailAction } from "@app/actions/sendContactEmailAction";
 import { cn } from "@lib/utils";
 import { Send } from "lucide-react";
+import { useId } from "react";
 import { SubmitHandler, useForm } from "react-hook-form";
 import { toast } from "sonner";
 
@@ -31,6 +32,8 @@ const ContactForm = ({
   submitLabel = "Send message",
   onSuccess,
 }: ContactFormComponentProps) => {
+  // Unique ids so labels and error descriptions stay correct if the form renders twice on a page.
+  const id = useId();
   const {
     register,
     handleSubmit,
@@ -70,47 +73,62 @@ const ContactForm = ({
     });
   };
 
+  // Recessed glass field: faint fill, inner top highlight, soft blue glow on focus, red rim when invalid.
   const inputClassName = cn(
-    "h-14 w-full rounded-[18px] border border-white/15 bg-white/[0.04] px-4 text-[15px] text-white outline-none transition-colors placeholder:text-white/35 focus:border-white/35 focus:bg-white/[0.07]",
+    "block h-14 w-full rounded-[18px] border border-white/12 bg-white/[0.045] px-4 text-[15px] text-white shadow-[inset_0_1px_0_rgb(255_255_255/0.1),inset_0_-1px_0_rgb(0_0_0/0.25)] outline-none transition-[border-color,background-color,box-shadow] duration-200 placeholder:text-white/45 hover:border-white/20 focus:border-white/40 focus:bg-white/[0.07] focus:shadow-[inset_0_1px_0_rgb(255_255_255/0.14),0_0_0_4px_rgb(125_155_255/0.22)] aria-invalid:border-red-300/70 aria-invalid:focus:shadow-[inset_0_1px_0_rgb(255_255_255/0.14),0_0_0_4px_rgb(252_165_165/0.2)]",
     fieldClassName,
   );
-  const textAreaClassName = cn(inputClassName, "min-h-[132px] resize-y py-4");
+  const textAreaClassName = cn(inputClassName, "min-h-[140px] resize-y py-4");
   const textLabelClassName = cn(
-    "mb-2 block text-[13px] font-medium leading-5 text-white/70",
+    "mb-2 block text-[13px] leading-5 font-medium text-white/80",
     labelClassName,
   );
+  const errorClassName = "mt-2 text-[13px] leading-5 text-red-300";
+
+  type Field = Exclude<keyof ContactFormProps, "confirmEmail">;
+  const fieldId = (field: Field) => `${id}-${field}`;
+  const a11y = (field: Field) => ({
+    "aria-required": true,
+    "aria-invalid": errors[field] ? true : undefined,
+    "aria-describedby": errors[field] ? `${fieldId(field)}-error` : undefined,
+  });
 
   return (
     <form
-      className={cn("space-y-4", className)}
+      className={cn("space-y-5", className)}
       onSubmit={handleSubmit(onSubmit)}
+      noValidate
     >
       <div>
-        <label className={textLabelClassName} htmlFor="contact-name">
+        <label className={textLabelClassName} htmlFor={fieldId("name")}>
           What&apos;s your name?
         </label>
         <input
-          id="contact-name"
+          id={fieldId("name")}
           maxLength={100}
           className={inputClassName}
           autoComplete="name"
+          {...a11y("name")}
           {...register("name", { required: "Name is required" })}
         />
         {errors.name && (
-          <p className="mt-1.5 text-xs text-red-300">{errors.name.message}</p>
+          <p id={`${fieldId("name")}-error`} className={errorClassName}>
+            {errors.name.message}
+          </p>
         )}
       </div>
 
       <div>
-        <label className={textLabelClassName} htmlFor="contact-email">
+        <label className={textLabelClassName} htmlFor={fieldId("email")}>
           What&apos;s your email?
         </label>
         <input
-          id="contact-email"
+          id={fieldId("email")}
           maxLength={254}
           type="email"
           className={inputClassName}
           autoComplete="email"
+          {...a11y("email")}
           {...register("email", {
             required: "Email is required",
             pattern: {
@@ -120,52 +138,59 @@ const ContactForm = ({
           })}
         />
         {errors.email && (
-          <p className="mt-1.5 text-xs text-red-300">{errors.email.message}</p>
+          <p id={`${fieldId("email")}-error`} className={errorClassName}>
+            {errors.email.message}
+          </p>
         )}
       </div>
 
       <div>
-        <label className={textLabelClassName} htmlFor="contact-message">
+        <label className={textLabelClassName} htmlFor={fieldId("message")}>
           Write something about your project goals and timeframe
         </label>
         <textarea
-          id="contact-message"
+          id={fieldId("message")}
           maxLength={5000}
           className={textAreaClassName}
+          {...a11y("message")}
           {...register("message", { required: "Message is required" })}
         />
         {errors.message && (
-          <p className="mt-1.5 text-xs text-red-300">
+          <p id={`${fieldId("message")}-error`} className={errorClassName}>
             {errors.message.message}
           </p>
         )}
       </div>
 
       <div>
-        <label className={textLabelClassName} htmlFor="contact-subject">
+        <label className={textLabelClassName} htmlFor={fieldId("subject")}>
           How should I reach you back?
         </label>
         <input
-          id="contact-subject"
+          id={fieldId("subject")}
           maxLength={200}
           className={inputClassName}
           placeholder="Phone number, email, LinkedIn..."
+          {...a11y("subject")}
           {...register("subject", {
             required: "Preferred contact is required",
           })}
         />
         {errors.subject && (
-          <p className="mt-1.5 text-xs text-red-300">
+          <p id={`${fieldId("subject")}-error`} className={errorClassName}>
             {errors.subject.message}
           </p>
         )}
       </div>
 
       {/* Honeypot: hidden from assistive tech and autofill so real visitors never fill it */}
-      <div className="pointer-events-none absolute -z-50 opacity-0" aria-hidden="true">
-        <label htmlFor="confirmEmail">Leave this field empty</label>
+      <div
+        className="pointer-events-none absolute -z-50 opacity-0"
+        aria-hidden="true"
+      >
+        <label htmlFor={`${id}-confirm-email`}>Leave this field empty</label>
         <input
-          id="confirmEmail"
+          id={`${id}-confirm-email`}
           type="text"
           tabIndex={-1}
           autoComplete="off"
@@ -173,11 +198,11 @@ const ContactForm = ({
         />
       </div>
 
-      <div className="flex justify-end pt-2">
+      <div className="flex justify-end pt-1">
         <button
           type="submit"
           className={cn(
-            "inline-flex h-12 w-full items-center justify-center gap-2 rounded-full bg-white px-5 text-[14px] font-semibold text-black transition-transform hover:translate-x-0.5 hover:bg-white/90 disabled:cursor-not-allowed disabled:opacity-70 sm:w-auto",
+            "inline-flex h-12 w-full items-center justify-center gap-2 rounded-full bg-white px-6 text-[15px] font-semibold text-black transition-colors hover:bg-white/90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white/70 disabled:cursor-not-allowed disabled:opacity-70 sm:w-auto",
             submitClassName,
           )}
           disabled={isSubmitting}

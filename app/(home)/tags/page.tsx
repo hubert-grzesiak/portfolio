@@ -1,9 +1,8 @@
-import { getAllTags, sortTagsByCount } from "@/lib/utils";
+import { getAllTags } from "@/lib/utils";
 import { Metadata } from "next";
 import { posts } from "#site/content";
-import { Tag } from "@components/blog/Tag";
-import { AuroraBackgroundDemo } from "@components/blog/sections/AuroraHero";
-import Link from "next/link";
+import { BackToBlog, BlogHero } from "@components/blog/BlogHero";
+import { TagCloud } from "@components/blog/Tag";
 
 export const metadata: Metadata = {
   title: "Blog Tags & Topics | Hubert Grzesiak",
@@ -16,37 +15,37 @@ export const metadata: Metadata = {
 
 export default async function TagsPage() {
   const tags = getAllTags(posts);
-  const sortedTags = sortTagsByCount(tags);
 
   return (
-    <>
-      <AuroraBackgroundDemo
+    <main className="overflow-x-clip text-white">
+      <BlogHero
+        eyebrow="Topics"
         title={
           <>
-            All <span className="highlighted-text">Categories & Topics</span>
+            All categories <em className="text-white/70">&amp; topics</em>
           </>
         }
-        subtitle="Browse all technical topics and find articles by category"
-      />
-      <div className="container max-w-4xl py-6 lg:pb-10 mx-auto px-4 sm:px-6">
-        <div className="mb-6 flex items-center justify-between">
-          <Link
-            href="/blog"
-            className="inline-flex items-center gap-1.5 text-sm text-white/60 transition-colors hover:text-white"
+        intro="Browse all technical topics and find articles by category."
+      >
+        <BackToBlog label="Back to all articles" />
+      </BlogHero>
+      <div className="mx-auto max-w-[1120px] px-5 pb-16 sm:px-6 lg:pb-24">
+        <section
+          aria-labelledby="tags-heading"
+          className="liquid-glass rounded-[32px] p-6 sm:p-10"
+        >
+          <h2
+            id="tags-heading"
+            className="text-[22px] font-semibold tracking-[-0.02em]"
           >
-            ← Back to all articles
-          </Link>
-          <span className="text-xs text-white/40 uppercase tracking-wider">
-            {sortedTags.length} categories
-          </span>
-        </div>
-        <hr className="my-4 border-white/10" />
-        <div className="flex flex-wrap gap-2.5 pt-2">
-          {sortedTags?.map((tag) => (
-            <Tag tag={tag} count={tags[tag]} key={tag} />
-          ))}
-        </div>
+            {Object.keys(tags).length} categories
+          </h2>
+          {/* larger pills here: the cloud is the page's main content */}
+          <div className="mt-6 [&_a]:px-4 [&_a]:py-2.5 [&_a]:text-[14px]">
+            <TagCloud tags={tags} />
+          </div>
+        </section>
       </div>
-    </>
+    </main>
   );
 }

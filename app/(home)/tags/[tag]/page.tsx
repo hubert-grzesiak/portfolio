@@ -1,24 +1,13 @@
 import { posts } from "#site/content";
+import { BackToBlog, BlogHero } from "@components/blog/BlogHero";
 import { PostItem } from "@components/blog/post-item";
-import { Tag } from "@components/blog/Tag";
-import {
-  Card,
-  CardContent,
-  CardHeader,
-  CardTitle,
-} from "@components/blog/card";
-import {
-  calculateReadingTime,
-  getAllTags,
-  getPostsByTagSlug,
-  sortTagsByCount,
-} from "@/lib/utils";
+import { TagCloud } from "@components/blog/Tag";
+import { getAllTags, getPostsByTagSlug, sortPosts } from "@/lib/utils";
 import { siteConfig } from "@config/site";
 import { slug } from "github-slugger";
 import { Metadata } from "next";
-import { AuroraBackgroundDemo } from "@components/blog/sections/AuroraHero";
-import { badgeVariants } from "@components/blog/Badge";
 import Link from "next/link";
+import { ArrowRight } from "lucide-react";
 
 interface TagPageProps {
   params: Promise<{
@@ -83,90 +72,64 @@ export default async function TagPage({ params }: TagPageProps) {
     .map((w) => w.charAt(0).toUpperCase() + w.slice(1))
     .join(" ");
 
-  const allPosts = getPostsByTagSlug(posts, tag);
-  const displayPosts = allPosts.filter((post) => post.published);
+  const displayPosts = sortPosts(
+    getPostsByTagSlug(posts, tag).filter((post) => post.published),
+  );
   const tags = getAllTags(posts);
-  const sortedTags = sortTagsByCount(tags);
   const totalPostsCount = posts.filter((p) => p.published).length;
 
   return (
-    <>
-      <AuroraBackgroundDemo
-        title={
-          <>
-            Category:{" "}
-            <span className="highlighted-text">{readableTitle}</span>
-          </>
-        }
-        subtitle={`Viewing ${displayPosts.length} article${displayPosts.length === 1 ? "" : "s"} under ${readableTitle}`}
-      />
-      <div className="container max-w-4xl py-6 lg:pb-10 mx-auto px-4 sm:px-6">
-        <div className="mb-6 flex items-center justify-between">
-          <Link
-            href="/blog"
-            className="inline-flex items-center gap-1.5 text-sm text-white/60 transition-colors hover:text-white"
-          >
-            ← Back to all articles
-          </Link>
-          <span className="text-xs text-white/40 uppercase tracking-wider">
-            Filter: {readableTitle}
-          </span>
-        </div>
-        <div className="grid grid-cols-12 gap-6">
-          <div className="col-span-12 col-start-1 sm:col-span-8">
-            <hr className="mb-4 border-white/10" />
-            {displayPosts?.length > 0 ? (
-              <ul className="flex flex-col">
-                {displayPosts.map((post) => {
-                  const { slug, date, title, description, tags, body } = post;
-                  const readingTime = calculateReadingTime(body);
-                  return (
-                    <li key={slug}>
-                      <PostItem
-                        slug={slug}
-                        date={date}
-                        title={title}
-                        description={description}
-                        tags={tags}
-                        readingTime={readingTime}
-                      />
-                    </li>
-                  );
-                })}
-              </ul>
-            ) : (
-              <p className="py-12 text-center text-white/60">
-                No articles found in this category yet.
-              </p>
-            )}
-          </div>
-          <Card className="col-span-12 row-start-3 h-fit sm:col-span-4 sm:col-start-9 sm:row-start-1">
-            <CardHeader>
-              <CardTitle>Categories</CardTitle>
-            </CardHeader>
-            <CardContent className="flex flex-wrap gap-2">
-              <Link
-                href="/blog"
-                className={badgeVariants({
-                  variant: "secondary",
-                  className:
-                    "rounded-md no-underline transition-colors hover:bg-white/10",
-                })}
-              >
-                All ({totalPostsCount})
-              </Link>
-              {sortedTags?.map((t) => (
-                <Tag
-                  tag={t}
-                  key={t}
-                  count={tags[t]}
-                  current={slug(t) === tag}
-                />
+    <main className="overflow-x-clip text-white">
+      <BlogHero
+        eyebrow="Category"
+        title={readableTitle}
+        intro={`Viewing ${displayPosts.length} article${displayPosts.length === 1 ? "" : "s"} under ${readableTitle}`}
+      >
+        <BackToBlog label="Back to all articles" />
+      </BlogHero>
+      <div className="mx-auto grid max-w-[1120px] gap-10 px-5 pb-16 sm:px-6 lg:grid-cols-[minmax(0,1fr)_300px] lg:pb-24">
+        <section aria-labelledby="tag-posts-heading">
+          <h2 id="tag-posts-heading" className="sr-only">
+            Articles in {readableTitle}
+          </h2>
+          {displayPosts.length > 0 ? (
+            <ul className="grid gap-5 sm:grid-cols-2">
+              {displayPosts.map((post) => (
+                <li key={post.slug}>
+                  <PostItem post={post} />
+                </li>
               ))}
-            </CardContent>
-          </Card>
-        </div>
+            </ul>
+          ) : (
+            <p className="liquid-glass rounded-[28px] px-6 py-12 text-center text-white/70">
+              No articles found in this category yet.
+            </p>
+          )}
+        </section>
+        <aside
+          aria-labelledby="categories-heading"
+          className="h-fit lg:sticky lg:top-28"
+        >
+          <div className="liquid-glass rounded-[28px] p-6">
+            <h2
+              id="categories-heading"
+              className="text-[22px] font-semibold tracking-[-0.02em]"
+            >
+              Categories
+            </h2>
+            <div className="mt-5">
+              <TagCloud tags={tags} current={tag} total={totalPostsCount} />
+            </div>
+            <Link
+              href="/tags"
+              className="mt-6 inline-flex items-center gap-1.5 text-[13px] font-medium text-white/70 transition-colors hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white/70"
+            >
+              Browse all topics
+              <ArrowRight className="h-4 w-4" aria-hidden="true" />
+            </Link>
+          </div>
+        </aside>
       </div>
-    </>
+    </main>
   );
 }

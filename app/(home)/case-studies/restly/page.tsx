@@ -1,17 +1,18 @@
-import ProjectDate from "@components/case-studies/sections/ProjectDate";
+import BrowserFrame from "@components/case-studies/BrowserFrame";
+import CaseStudySection from "@components/case-studies/CaseStudySection";
+import ProjectChallengesLearnings from "@components/case-studies/sections/ProjectChallengesLearnings";
 import ProjectHero from "@components/case-studies/sections/ProjectHero";
-import ProjectTechStack from "@components/case-studies/sections/ProjectTechStack";
-import React from "react";
-import { technologies } from "./data";
-import GetInTouch from "@components/shared/sections/GetInTouch";
-import Typography from "@components/shared/Typography";
+import ProjectOtherCaseStudies from "@components/case-studies/sections/ProjectOtherCaseStudies";
 import ProjectProblemStatement from "@components/case-studies/sections/ProjectProblemStatement";
 import ProjectProcess from "@components/case-studies/sections/ProjectProcess";
-import ProjectChallangesLearnings from "@components/case-studies/sections/ProjectChallengesLearnings";
-import { challenges } from "./data";
-import { learnings } from "./data";
-import ProjectOtherCaseStudies from "@components/case-studies/sections/ProjectOtherCaseStudies";
+import ProjectTechStack from "@components/case-studies/sections/ProjectTechStack";
+import CallToAction from "@components/v3/shared/CallToAction";
 import type { Metadata } from "next";
+import Image from "next/image";
+import restlyDesktop from "../../../../public/images/projects/restly-bg-project.png";
+import restlyMobile from "../../../../public/images/projects/restly-mobile.png";
+import restlyProblem from "../../../../public/images/projects/restly-problem.png";
+import { challenges, learnings, technologies } from "./data";
 
 export const metadata: Metadata = {
   title: "Restly Case Study - Vacation Rental Platform | Hubert Grzesiak",
@@ -44,19 +45,43 @@ export const metadata: Metadata = {
   },
 };
 
+const problemStatement =
+  "While traveling is a dream for many, it remains out of reach for some. Is this really the case, though? There is a widespread belief that traveling requires substantial financial outlay, often exceeding what people can afford, largely because of the high costs associated with planning, especially accommodation. Hotels in popular tourist centers tend to have inflated prices, leaving visitors with less money to enjoy local experiences and attractions. A potential solution to this challenge could be the development of an app where property owners, either as businesses or independent individuals, can rent out their extra space. This approach would allow people with unused space in their homes to offer affordable lodging. Such a service could eliminate the need for expensive hotel stays, thus lowering the overall costs of travel. Consequently, more people could afford to travel, experiencing new cultures, stunning scenery, and indulging in local cuisine.";
+
 function Page() {
   return (
     <main>
-      <ProjectHero />
-      <ProjectDate />
-      <ProjectTechStack technologies={technologies} />
-      <section className="w-full bg-white-800 px-6 py-9 dark:bg-black-300 md:py-[72px]">
-        <Typography
-          className="mx-auto flex max-w-[880px] flex-col gap-6 text-white-500 dark:text-white-800"
-          variant={"p-regular"}
-          as="div"
-        >
-          <p>
+      <ProjectHero
+        title="Restly"
+        titleDescription="A Stay Booking App"
+        details={[
+          { label: "My role", value: "Software Engineer" },
+          { label: "Start date", value: "24/05/2024" },
+          { label: "End date", value: "02/08/2024" },
+        ]}
+      >
+        <div className="relative mx-auto max-w-[900px] pb-10 sm:pb-14">
+          <BrowserFrame className="w-full sm:w-[86%]">
+            <Image
+              src={restlyDesktop}
+              alt="Restly search results: listing cards with photos and prices next to an interactive map"
+              sizes="(min-width: 960px) 760px, (min-width: 640px) 86vw, 100vw"
+              className="h-auto w-full"
+              preload
+            />
+          </BrowserFrame>
+          <Image
+            src={restlyMobile}
+            alt="Restly search results on a phone"
+            sizes="(min-width: 960px) 200px, 28vw"
+            className="absolute right-0 bottom-0 h-auto w-[28%] max-w-[200px] drop-shadow-[0_30px_50px_rgb(0_0_0/0.6)]"
+          />
+        </div>
+      </ProjectHero>
+
+      <CaseStudySection label="Overview" title="About the project">
+        <div className="max-w-[720px] space-y-6 text-[17px] leading-8 text-white/70">
+          <p className="text-[20px] leading-8 text-white/90">
             The Restly platform is built around the goal of providing travelers
             with exceptional, budget-friendly accommodation options across the
             globe. It connects hosts and guests, offering more than just a place
@@ -90,16 +115,22 @@ function Page() {
             administrator to assess whether it violates the platform&apos;s
             guidelines.
           </p>
-        </Typography>
-      </section>
-      <ProjectProblemStatement />
+        </div>
+      </CaseStudySection>
+
+      <ProjectProblemStatement
+        description={problemStatement}
+        image={restlyProblem}
+        alt="Illustration of an expensive hotel lobby, with worried travellers looking at their bills"
+      />
       <ProjectProcess />
-      <ProjectChallangesLearnings
+      <ProjectTechStack technologies={technologies} />
+      <ProjectChallengesLearnings
         challenges={challenges}
         learnings={learnings}
       />
-      <ProjectOtherCaseStudies />
-      <GetInTouch />
+      <ProjectOtherCaseStudies currentSlug="restly" />
+      <CallToAction />
     </main>
   );
 }

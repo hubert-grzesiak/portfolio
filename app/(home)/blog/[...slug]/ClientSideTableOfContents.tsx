@@ -1,30 +1,33 @@
 "use client";
 
 import { DashboardTableOfContents } from "@components/blog/toc";
+import type { TableOfContents } from "@/lib/toc";
 import { useEffect, useState } from "react";
 
+type TocItem = NonNullable<TableOfContents["items"]>[number];
+
 export function ClientSideTableOfContents() {
-  const [toc, setToc] = useState<{ title: string; url: string }[]>([]);
+  const [items, setItems] = useState<TocItem[]>([]);
 
   useEffect(() => {
-    const tocElements = Array.from(
-      document.querySelectorAll(".subheading-anchor"),
-    );
-
-    const items = tocElements.map((item) => ({
-      title: item.textContent,
-      url: item.getAttribute("href"),
-    }));
-
-    setToc(items as { title: string; url: string }[]);
+    // rehype-autolink-headings wraps each heading's text in .subheading-anchor; h3+ nest under the previous h2
+    const toc: TocItem[] = [];
+    document
+      .querySelectorAll<HTMLAnchorElement>(".subheading-anchor")
+      .forEach((anchor) => {
+        const item = {
+          title: anchor.textContent ?? "",
+          url: anchor.getAttribute("href") ?? "",
+        };
+        const parent = toc[toc.length - 1];
+        if (anchor.parentElement?.tagName !== "H2" && parent) {
+          (parent.items ??= []).push(item);
+        } else {
+          toc.push(item);
+        }
+      });
+    setItems(toc);
   }, []);
 
-  const tableOfItems = toc.map((item) => ({
-    title: item.title,
-    url: item.url,
-  }));
-
-  const items = { items: tableOfItems };
-
-  return <DashboardTableOfContents toc={items} />;
+  return <DashboardTableOfContents toc={{ items }} />;
 }

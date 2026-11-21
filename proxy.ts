@@ -8,6 +8,8 @@ const HOMEPAGE_MARKDOWN = `# Hubert Grzesiak — Frontend Developer & Web Optimi
 - [Homepage](https://hubertgrzesiak.com): Main interactive portfolio.
 - [About](https://hubertgrzesiak.com/about): Background, experience, and development principles.
 - [Case Studies](https://hubertgrzesiak.com/case-studies): Real-world project deep dives.
+  - [Parafia Latowice](https://hubertgrzesiak.com/case-studies/parafia-latowice): Parish website with a self-service publishing panel (Next.js, Supabase, Cloudinary), built pro bono.
+  - [Pallets Service](https://hubertgrzesiak.com/case-studies/pallets-service): Trilingual Astro rebuild of a pallet manufacturer website (before/after).
   - [Restly](https://hubertgrzesiak.com/case-studies/restly): Fullstack vacation rental platform.
 - [Technical Blog](https://hubertgrzesiak.com/blog): In-depth technical guides.
 - [Developer Portal & API Docs](https://hubertgrzesiak.com/developers): Machine-readable endpoints, quickstart, and sandbox.
@@ -87,16 +89,20 @@ OpenAPI Spec: https://hubertgrzesiak.com/openapi.json
 
 const BLOG_INDEX_MARKDOWN = `# Technical Blog | Hubert Grzesiak
 
-In-depth technical guides on React, Next.js rendering strategies, DX, practical AI workflows, and web performance.
+In-depth technical guides on React, Next.js rendering strategies, web performance, CSS, practical AI workflows, and developer lessons from games like GTA VI.
 
-- [The AI Tools I Actually Use Daily as a Frontend Developer](https://hubertgrzesiak.com/blog/my-daily-ai-developer-stack)
-- [Moving AI into the Terminal: A Practical Claude Code Workflow](https://hubertgrzesiak.com/blog/terminal-ai-claude-code-workflow)
-- [Scaffolding Next.js Components with v0 Without the Typical Mess](https://hubertgrzesiak.com/blog/scaffolding-nextjs-components-with-v0)
-- [Using LLMs to Debug React Hydration and Performance Bottlenecks](https://hubertgrzesiak.com/blog/debugging-react-performance-hydration-with-ai)
+- [Inside the GTA VI Website: Lessons for Frontend Developers](https://hubertgrzesiak.com/blog/gta-vi-website-frontend-teardown)
+- [Slack, Vendors and Leaked Builds: A Security Checklist from GTA VI's Leaks](https://hubertgrzesiak.com/blog/gta-vi-leaks-security-checklist-for-dev-teams)
+- [GTA VI Slipped Twice and Still Broke Records: What It Teaches About Software Estimates](https://hubertgrzesiak.com/blog/gta-vi-delays-software-estimates)
+- [Recreating Apple's Liquid Glass in CSS on a Dark Site](https://hubertgrzesiak.com/blog/liquid-glass-css-dark-ui)
+- [Static, Dynamic and Partial Prerendering in Next.js 16](https://hubertgrzesiak.com/blog/pre-rendering)
+- [Styling Code Blocks with Rehype Pretty Code in Next.js](https://hubertgrzesiak.com/blog/hello-world)
 - [When I Turn AI Off: The Tasks Where LLMs Waste Developer Time](https://hubertgrzesiak.com/blog/when-not-to-use-ai-in-web-development)
-- [Two Forms of Pre-rendering in Next.js](https://hubertgrzesiak.com/blog/pre-rendering)
-- [Styling Code Blocks with Rehype Pretty Code](https://hubertgrzesiak.com/blog/hello-world)
-- [5 Essential VSCode Extensions](https://hubertgrzesiak.com/blog/essential-vscode-extensions)
+- [Using LLMs to Debug React Hydration and Performance Bottlenecks](https://hubertgrzesiak.com/blog/debugging-react-performance-hydration-with-ai)
+- [The AI Tools I Actually Use Daily as a Frontend Developer](https://hubertgrzesiak.com/blog/my-daily-ai-developer-stack)
+- [Scaffolding Next.js Components with v0 Without the Typical Mess](https://hubertgrzesiak.com/blog/scaffolding-nextjs-components-with-v0)
+- [Moving AI into the Terminal: A Practical Claude Code Workflow](https://hubertgrzesiak.com/blog/terminal-ai-claude-code-workflow)
+- [5 Essential VSCode Extensions for Web Developers](https://hubertgrzesiak.com/blog/essential-vscode-extensions)
 `;
 
 const KNOWN_EXACT_ROUTES = new Set([
@@ -108,6 +114,8 @@ const KNOWN_EXACT_ROUTES = new Set([
   "/resume",
   "/case-studies",
   "/case-studies/restly",
+  "/case-studies/parafia-latowice",
+  "/case-studies/pallets-service",
   "/blog",
   "/tags",
   "/developers",

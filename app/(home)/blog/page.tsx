@@ -1,17 +1,10 @@
 import { posts } from "#site/content";
+import { BlogHero } from "@components/blog/BlogHero";
 import { PostItem } from "@components/blog/post-item";
-import { Tag } from "@components/blog/Tag";
-import {
-  Card,
-  CardContent,
-  CardHeader,
-  CardTitle,
-} from "@components/blog/card";
-import { getAllTags, sortPosts, sortTagsByCount } from "@/lib/utils";
+import { TagCloud } from "@components/blog/Tag";
+import { getAllTags, sortPosts } from "@/lib/utils";
+import { ArrowRight } from "lucide-react";
 import { Metadata } from "next";
-import { calculateReadingTime } from "@/lib/utils";
-import { AuroraBackgroundDemo } from "@components/blog/sections/AuroraHero";
-import { badgeVariants } from "@components/blog/Badge";
 import Link from "next/link";
 
 export const metadata: Metadata = {
@@ -33,61 +26,82 @@ export const metadata: Metadata = {
 
 export default async function BlogPage() {
   const sortedPosts = sortPosts(posts.filter((post) => post.published));
-
+  const [featured, ...rest] = sortedPosts;
   const tags = getAllTags(posts);
-  const sortedTags = sortTagsByCount(tags);
 
   return (
-    <>
-      <AuroraBackgroundDemo />
-      <div className="container max-w-4xl py-6 lg:pb-10 mx-auto px-4 sm:px-6">
-        <div className="grid grid-cols-12 gap-6">
-          <div className="col-span-12 col-start-1 sm:col-span-8">
-            <hr />
-            {sortedPosts?.length > 0 ? (
-              <ul className="flex flex-col">
-                {sortedPosts.map((post) => {
-                  const { slug, date, title, description, tags } = post;
-                  const readingTime = calculateReadingTime(post.body);
-                  return (
-                    <li key={slug}>
-                      <PostItem
-                        slug={slug}
-                        date={date}
-                        title={title}
-                        description={description}
-                        tags={tags}
-                        readingTime={readingTime}
-                      />
-                    </li>
-                  );
-                })}
-              </ul>
-            ) : (
-              <p>Nothing to see here yet</p>
-            )}
-          </div>
-          <Card className="col-span-12 row-start-3 h-fit sm:col-span-4 sm:col-start-9 sm:row-start-1">
-            <CardHeader>
-              <CardTitle>Categories</CardTitle>
-            </CardHeader>
-            <CardContent className="flex flex-wrap gap-2">
-              <Link
-                href="/blog"
-                className={badgeVariants({
-                  variant: "default",
-                  className: "rounded-md no-underline",
-                })}
-              >
-                All ({sortedPosts.length})
-              </Link>
-              {sortedTags?.map((tag) => (
-                <Tag tag={tag} key={tag} count={tags[tag]} />
-              ))}
-            </CardContent>
-          </Card>
-        </div>
+    <main className="overflow-x-clip text-white">
+      <BlogHero
+        eyebrow="Blog"
+        title={
+          <>
+            Welcome to my <em className="text-white/70">blog</em>
+          </>
+        }
+        intro="Technical articles, tutorials and practical notes on React, Next.js, web performance and AI in everyday frontend work."
+      >
+        <p className="text-[13px] text-white/60">
+          {sortedPosts.length} articles · {Object.keys(tags).length} topics
+        </p>
+      </BlogHero>
+
+      <div className="mx-auto max-w-[1120px] px-5 pb-16 sm:px-6 lg:pb-24">
+        {featured ? (
+          <>
+            <section aria-labelledby="latest-heading">
+              <h2 id="latest-heading" className="sr-only">
+                Latest article
+              </h2>
+              <PostItem post={featured} featured />
+            </section>
+
+            <div className="mt-14 lg:mt-20">
+              {rest.length > 0 ? (
+                <h2 className="text-[34px] leading-[1.05] font-semibold tracking-[-0.03em] sm:text-[48px]">
+                  More articles
+                </h2>
+              ) : null}
+              <div className="mt-8 grid gap-10 lg:grid-cols-[minmax(0,1fr)_300px]">
+                {rest.length > 0 ? (
+                  <ul className="grid gap-5 sm:grid-cols-2">
+                    {rest.map((post) => (
+                      <li key={post.slug}>
+                        <PostItem post={post} />
+                      </li>
+                    ))}
+                  </ul>
+                ) : null}
+
+                <aside
+                  aria-labelledby="categories-heading"
+                  className="h-fit lg:sticky lg:top-28 lg:col-start-2"
+                >
+                  <div className="liquid-glass rounded-[28px] p-6">
+                    <h2
+                      id="categories-heading"
+                      className="text-[22px] font-semibold tracking-[-0.02em]"
+                    >
+                      Categories
+                    </h2>
+                    <div className="mt-5">
+                      <TagCloud tags={tags} total={sortedPosts.length} />
+                    </div>
+                    <Link
+                      href="/tags"
+                      className="mt-6 inline-flex items-center gap-1.5 text-[13px] font-medium text-white/70 transition-colors hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white/70"
+                    >
+                      Browse all topics
+                      <ArrowRight className="h-4 w-4" aria-hidden="true" />
+                    </Link>
+                  </div>
+                </aside>
+              </div>
+            </div>
+          </>
+        ) : (
+          <p className="text-white/70">Nothing to see here yet</p>
+        )}
       </div>
-    </>
+    </main>
   );
 }

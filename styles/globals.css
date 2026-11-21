@@ -8,6 +8,10 @@ button:hover {
   cursor: pointer;
 }
 @theme {
+  --font-sans:
+    var(--font-inter), ui-sans-serif, system-ui, -apple-system, "Segoe UI",
+    sans-serif;
+  --font-display: var(--font-instrument-serif), ui-serif, Georgia, serif;
   --color-primary-light: #fea92e;
   --color-primary-dark: #428dff;
   --color-secondary-custom: #ffbe62;
@@ -168,38 +172,148 @@ button:hover {
 }
 
 @layer components {
-  .liquid-glass {
-    background: rgba(255, 255, 255, 0.01);
-    background-blend-mode: luminosity;
-    backdrop-filter: blur(4px);
-    -webkit-backdrop-filter: blur(4px);
-    border: none;
-    box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.1);
+  /*
+   * Liquid glass (Apple-style): tinted translucent fill + blur/saturate,
+   * a lens-like specular rim (::before) and a soft sheen that follows the
+   * pointer (::after, --glass-x/--glass-y set by GlassPointer).
+   * Tint with [--glass-fill:...] instead of bg-* utilities (they would drop the
+   * top gradient). Glass needs something colourful behind it: AmbientBackdrop.
+   * Keep filter/opacity<1/mask off ancestors: they make a backdrop root and the
+   * blur then only sees that ancestor's content.
+   */
+  .liquid-glass,
+  .liquid-glass-strong {
+    --glass-fill: rgb(255 255 255 / 0.055);
+    --glass-blur: 18px;
+    --glass-saturate: 180%;
+    --glass-brightness: 1.1;
     position: relative;
+    isolation: isolate;
     overflow: hidden;
+    background:
+      linear-gradient(
+        180deg,
+        rgb(255 255 255 / 0.07),
+        rgb(255 255 255 / 0) 55%
+      ),
+      var(--glass-fill);
+    /* 180% saturate is what apple.com's own nav uses; it restores colour the blur drains */
+    -webkit-backdrop-filter: blur(var(--glass-blur))
+      saturate(var(--glass-saturate)) brightness(var(--glass-brightness));
+    backdrop-filter: blur(var(--glass-blur)) saturate(var(--glass-saturate))
+      brightness(var(--glass-brightness));
+    /* lips + inner falloffs fake lensing: edges read thicker and brighter than the middle */
+    box-shadow:
+      inset 0 1px 0 rgb(255 255 255 / 0.18),
+      inset 0 -1px 0 rgb(255 255 255 / 0.05),
+      inset 0 10px 22px -16px rgb(255 255 255 / 0.22),
+      inset 0 -14px 24px -20px rgb(255 255 255 / 0.12),
+      0 1px 2px rgb(0 0 0 / 0.35),
+      0 18px 48px -18px rgb(0 0 0 / 0.7);
   }
 
-  .liquid-glass::before {
+  /* nav, menus, modal: darker tint and more blur so text stays legible over anything */
+  .liquid-glass-strong {
+    /* fill alone keeps white text >= 6.7:1 over a white backdrop (sheen + glow lower the worst case to ~4.9:1) */
+    --glass-fill: rgb(14 15 20 / 0.68);
+    --glass-blur: 24px;
+    --glass-saturate: 160%;
+    --glass-brightness: 1;
+  }
+
+  /* glass on glass: the parent already blurred the page, skip the second pass */
+  :is(.liquid-glass, .liquid-glass-strong) :is(.liquid-glass, .liquid-glass-strong) {
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
+
+  .liquid-glass::before,
+  .liquid-glass-strong::before {
     content: "";
     position: absolute;
     inset: 0;
+    z-index: 2;
     border-radius: inherit;
-    padding: 1.4px;
+    padding: 1px;
     background: linear-gradient(
-      180deg,
-      rgba(255, 255, 255, 0.45) 0%,
-      rgba(255, 255, 255, 0.15) 20%,
-      rgba(255, 255, 255, 0) 40%,
-      rgba(255, 255, 255, 0) 60%,
-      rgba(255, 255, 255, 0.15) 80%,
-      rgba(255, 255, 255, 0.45) 100%
+      135deg,
+      rgb(255 255 255 / 0.55),
+      rgb(255 255 255 / 0.12) 26%,
+      rgb(255 255 255 / 0.03) 52%,
+      rgb(255 255 255 / 0.14) 80%,
+      rgb(255 255 255 / 0.32)
     );
     -webkit-mask:
-      linear-gradient(#fff 0 0) content-box,
-      linear-gradient(#fff 0 0);
+      linear-gradient(#000 0 0) content-box,
+      linear-gradient(#000 0 0);
     -webkit-mask-composite: xor;
-    mask-composite: exclude;
+    mask:
+      linear-gradient(#000 0 0) content-box exclude,
+      linear-gradient(#000 0 0);
     pointer-events: none;
+  }
+
+  .liquid-glass::after,
+  .liquid-glass-strong::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    border-radius: inherit;
+    background: radial-gradient(
+      circle 22rem at var(--glass-x, 25%) var(--glass-y, -30%),
+      rgb(255 255 255 / 0.13),
+      transparent 70%
+    );
+    pointer-events: none;
+  }
+
+  @supports not (
+    (backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))
+  ) {
+    .liquid-glass,
+    .liquid-glass-strong {
+      --glass-fill: rgb(26 28 38 / 0.94);
+    }
+  }
+
+  @media (prefers-reduced-transparency: reduce) {
+    .liquid-glass,
+    .liquid-glass-strong {
+      --glass-fill: rgb(22 24 32 / 0.97);
+      -webkit-backdrop-filter: none;
+      backdrop-filter: none;
+    }
+  }
+
+  @media (prefers-contrast: more) {
+    .liquid-glass::before,
+    .liquid-glass-strong::before {
+      background: rgb(255 255 255 / 0.6);
+    }
+  }
+
+  /* Fixed coloured light behind the whole live site, so glass has something to refract. */
+  .ambient-backdrop {
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    background:
+      radial-gradient(60vw 55vh at 10% 6%, rgb(64 104 255 / 0.3), transparent 70%),
+      radial-gradient(48vw 48vh at 94% 20%, rgb(146 96 255 / 0.24), transparent 70%),
+      radial-gradient(56vw 50vh at 80% 92%, rgb(30 190 235 / 0.16), transparent 70%),
+      radial-gradient(42vw 40vh at 4% 82%, rgb(255 120 92 / 0.1), transparent 70%),
+      #030408;
+  }
+
+  /* film grain keeps the large gradients from banding */
+  .ambient-backdrop::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    opacity: 0.08;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .6 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
   }
 }
 
@@ -214,7 +328,7 @@ html {
 }
 
 body {
-  background: #000;
+  background: transparent;
 }
 
 ::-webkit-scrollbar {

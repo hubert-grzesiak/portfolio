@@ -11,7 +11,7 @@ export function CompareDemo({
   secondImage = "https://res.cloudinary.com/dev6yhoh3/image/upload/v1724429515/portfolio/problem_yzvoho.png",
 }: Props) {
   return (
-    <div className="rounded-3xl border border-neutral-200 bg-neutral-100 p-4 px-4 dark:border-neutral-800 dark:bg-neutral-900">
+    <div className="liquid-glass rounded-[28px] p-3 sm:p-4">
       <Compare
         firstImage={firstImage}
         secondImage={secondImage}

@@ -1,218 +1,346 @@
 ---
 title: "Styling Code Blocks with Rehype Pretty Code in Next.js"
-description: "A comprehensive guide to code syntax highlighting, line numbers, line highlights, and word highlighting using Rehype Pretty Code and Tailwind CSS."
-date: 2024-03-04
-tags: ["mdx", "rehype-pretty", "developer-tools"]
+description: "How this blog highlights code at build time with rehype-pretty-code and Velite: choosing a theme, line numbers, line and word highlighting, titles, inline code, and styling the output through data attributes."
+date: 2026-11-16
+tags: ["mdx", "rehype-pretty", "nextjs", "developer-tools"]
 published: true
 ---
 
 <Callout>
-  The text below is from the [Tailwind
-  CSS](https://play.tailwindcss.com/uj1vGACRJA?layout=preview) docs. I copied it
-  here to test the markdown styles. **Tailwind is awesome. You should use it.**
+  Every code block on this page goes through the setup this post describes, so the page also works as a test page when the theme or the stylesheet changes. Open DevTools on any block to see the data attributes covered below.
 </Callout>
 
-Until now, trying to style an article, document, or blog post with Tailwind has been a tedious task that required a keen eye for typography and a lot of complex custom CSS.
+[rehype-pretty-code](https://rehype-pretty.pages.dev/) is a rehype plugin that highlights code in Markdown and MDX. It is built on [Shiki](https://shiki.style/guide/), which uses TextMate grammars and themes, the same engine VS Code uses for syntax highlighting. A TypeScript snippet on a post gets the token colors it would get in VS Code with the same theme.
 
-By default, Tailwind removes all of the default browser styling from paragraphs, headings, lists and more. This ends up being really useful for building application UIs because you spend less time undoing user-agent styles, but when you _really are_ just trying to style some content that came from a rich-text editor in a CMS or a markdown file, it can be surprising and unintuitive.
+On this blog the plugin runs inside [Velite](https://velite.js.org/), which compiles the MDX posts when `next dev` or `next build` starts. Highlighting happens once, at build time. The browser receives HTML with the colors already in it, and no highlighter code ships to the reader. Velite's docs recommend build-time highlighting ["because it is faster and more stable"](https://velite.js.org/guide/code-highlighting).
 
-We get lots of complaints about it actually, with people regularly asking us things like:
+## How the pieces connect
 
-> Why is Tailwind removing the default styles on my `h1` elements? How do I disable this? What do you mean I lose all the other base styles too?
-> We hear you, but we're not convinced that simply disabling our base styles is what you really want. You don't want to have to remove annoying margins every time you use a `p` element in a piece of your dashboard UI. And I doubt you really want your blog posts to use the user-agent styles either — you want them to look _awesome_, not awful.
+There are three moving parts:
 
-The `@tailwindcss/typography` plugin is our attempt to give you what you _actually_ want, without any of the downsides of doing something stupid like disabling our base styles.
+1. `next.config.mjs` starts a Velite build when you run `next dev` or `next build`. The pattern comes from the [Velite Next.js guide](https://velite.js.org/guide/with-nextjs), which explains that its Webpack plugin does not work correctly once Turbopack is enabled.
+2. Velite compiles every `content/blog/*.mdx` file with the rehype plugins listed in `velite.config.ts` and writes each post body to `.velite` as a function-body string.
+3. The post page turns that string back into a React component with the JSX runtime and renders it inside a `prose` article.
 
-It adds a new `prose` class that you can slap on any block of vanilla HTML content and turn it into a beautiful, well-formatted document:
+The plugin needs Shiki as a peer dependency, so install both:
 
-```html
-<article class="prose">
-  <h1>Garlic bread with cheese: What the science tells us</h1>
-  <p>
-    For years parents have espoused the health benefits of eating garlic bread
-    with cheese to their children, with the food earning such an iconic status
-    in our culture that kids will often dress up as warm, cheesy loaf for
-    Halloween.
-  </p>
-  <p>
-    But a recent study shows that the celebrated appetizer may be linked to a
-    series of rabies cases springing up around the country.
-  </p>
-</article>
+```bash
+bun add rehype-pretty-code shiki
 ```
 
-For more information about how to use the plugin and the features it includes, [read the documentation](https://github.com/tailwindcss/typography/blob/master/README.md).
+The docs page still says the plugin supports Shiki `^1.0.0`, but the [package.json of version 0.14.6](https://unpkg.com/rehype-pretty-code@0.14.6/package.json) accepts Shiki 1 through 4.
 
----
+Here is a trimmed example of a Velite config with the plugin wired in. The options object is where the decisions from the rest of this post end up.
 
-## What to expect from here on out
+```ts title="velite.config.ts" {6-10,17}
+import { defineConfig } from "velite";
+import rehypeSlug from "rehype-slug";
+import rehypePrettyCode, { type Options } from "rehype-pretty-code";
+import rehypeAutolinkHeadings from "rehype-autolink-headings";
 
-What follows from here is just a bunch of absolute nonsense I've written to dogfood the plugin itself. It includes every sensible typographic element I could think of, like **bold text**, unordered lists, ordered lists, code blocks, block quotes, _and even italics_.
+const prettyCode: Options = {
+  theme: "github-dark",
+  keepBackground: true,
+  defaultLang: { block: "plaintext" },
+};
 
-It's important to cover all of these use cases for a few reasons:
-
-1.  We want everything to look good out of the box.
-2.  Really just the first reason, that's the whole point of the plugin.
-3.  Here's a third pretend reason though a list with three items looks more realistic than a list with two items.
-
-Now we're going to try out another header style.
-
-### Typography should be easy
-
-So that's a header for you — with any luck if we've done our job correctly that will look pretty reasonable.
-
-Something a wise person once told me about typography is:
-
-> Typography is pretty important if you don't want your stuff to look like trash. Make it good then it won't be bad.
-
-It's probably important that images look okay here by default as well:
-
-<Image
-  src="/images/blog/blog-post-4.jpg"
-  width="718"
-  height="404"
-  alt="Image"
-/>
-
-Contrary to popular belief, Lorem Ipsum is not simply random text. It has roots in a piece of classical Latin literature from 45 BC, making it over 2000 years old.
-
-Now I'm going to show you an example of an unordered list to make sure that looks good, too:
-
-- So here is the first item in this list.
-- In this example we're keeping the items short.
-- Later, we'll use longer, more complex list items.
-
-And that's the end of this section.
-
-## What if we stack headings?
-
-### We should make sure that looks good, too.
-
-Sometimes you have headings directly underneath each other. In those cases you often have to undo the top margin on the second heading because it usually looks better for the headings to be closer together than a paragraph followed by a heading should be.
-
-### When a heading comes after a paragraph …
-
-When a heading comes after a paragraph, we need a bit more space, like I already mentioned above. Now let's see what a more complex list would look like.
-
-- **I often do this thing where list items have headings.**
-
-  For some reason I think this looks cool which is unfortunate because it's pretty annoying to get the styles right.
-
-  I often have two or three paragraphs in these list items, too, so the hard part is getting the spacing between the paragraphs, list item heading, and separate list items to all make sense. Pretty tough honestly, you could make a strong argument that you just shouldn't write this way.
-
-- **Since this is a list, I need at least two items.**
-
-  I explained what I'm doing already in the previous list item, but a list wouldn't be a list if it only had one item, and we really want this to look realistic. That's why I've added this second list item so I actually have something to look at when writing the styles.
-
-- **It's not a bad idea to add a third item either.**
-
-  I think it probably would've been fine to just use two items but three is definitely not worse, and since I seem to be having no trouble making up arbitrary things to type, I might as well include it.
-
-After this sort of list I usually have a closing statement or paragraph, because it kinda looks weird jumping right to a heading.
-
-## Code should look okay by default.
-
-I think most people are going to use [highlight.js](https://highlightjs.org/) or [Prism](https://prismjs.com/) or something if they want to style their code blocks but it wouldn't hurt to make them look _okay_ out of the box, even with no syntax highlighting.
-
-Here's what a default `tailwind.config.js` file looks like at the time of writing:
-
-```js
-module.exports = {
-  purge: [],
-  theme: {
-    extend: {},
+export default defineConfig({
+  // root, output and collections omitted
+  mdx: {
+    rehypePlugins: [
+      rehypeSlug,
+      [rehypePrettyCode, prettyCode],
+      [rehypeAutolinkHeadings, { behavior: "wrap" }],
+    ],
   },
-  variants: {},
-  plugins: [],
+});
+```
+
+Velite has separate `markdown` and `mdx` option blocks, and fields defined with `s.mdx()` only read the `mdx` one. The [Velite code highlighting guide](https://velite.js.org/guide/code-highlighting) shows its plugins under `markdown`, with a comment telling you to switch to `mdx` for MDX content. If the plugins sit in the wrong block, the posts still build, just without highlighting.
+
+## What the plugin outputs
+
+rehype-pretty-code ships no CSS. Its docs call it unstyled: it adds data attributes and leaves the styling to you. This is the HTML it produces with `theme: "github-dark"` and the other options at their defaults, for a block with a title, line numbers, one highlighted line and one highlighted word. I reformatted it and removed the per-token color spans:
+
+```html title="Output (reformatted)"
+<figure data-rehype-pretty-code-figure>
+  <figcaption data-rehype-pretty-code-title data-language="ts" data-theme="github-dark">
+    lib/format.ts
+  </figcaption>
+  <pre style="background-color:#24292e;color:#e1e4e8" tabindex="0" data-language="ts" data-theme="github-dark">
+    <code data-line-numbers data-line-numbers-max-digits="1" data-language="ts" data-theme="github-dark" style="display: grid;">
+      <span data-line>export function formatPrice(<mark data-highlighted-chars>amount</mark>: number) {</span>
+      <span data-line data-highlighted-line>  return new Intl.NumberFormat("pl-PL").format(<mark data-highlighted-chars>amount</mark>);</span>
+      <span data-line>}</span>
+    </code>
+  </pre>
+</figure>
+```
+
+Several details in there affect styling:
+
+- The block sits in a `figure` with `data-rehype-pretty-code-figure`, which is the natural root for your selectors (with one catch covered under pitfalls).
+- The theme's background and text color land as an inline style on `pre`. That comes from `keepBackground`, which defaults to `true`.
+- `tabindex="0"` makes the `pre` focusable, so keyboard users can scroll a wide block sideways.
+- `display: grid` on `code` comes from the `grid` option, also on by default. It lets a highlighted line's background stretch across the full scroll width.
+- Every line is a `span[data-line]`, and highlighted words are `mark` elements.
+
+## Choosing a theme
+
+The default theme is `github-dark-dimmed`. You can pass the name of any theme bundled with Shiki (the list is on [shiki.style/themes](https://shiki.style/themes)) or a VS Code theme JSON that you load yourself.
+
+Two questions settle most of the config. Should code blocks follow the site's light and dark mode? If not, one dark theme is the simplest setup, and I think a dark block reads fine on a light page. And should the block background come from the theme or from your own design tokens?
+
+| Option | Default | Change it when |
+| --- | --- | --- |
+| `theme` | `"github-dark-dimmed"` | You want another Shiki theme, a custom JSON theme, or a light and dark pair |
+| `keepBackground` | `true` | Your CSS should own the block background |
+| `grid` | `true` | Rarely; turning it off stops highlights from spanning the scroll width |
+| `defaultLang` | none | You write fences without a language and still want them styled |
+| `bypassInlineCode` | `false` | You never want inline code highlighted |
+| `tokensMap` | none | You use token highlights in inline code and want short aliases |
+
+With `keepBackground: false` the `pre` gets no inline background. On a page wrapped in `prose`, the `pre` background from [Tailwind Typography](https://github.com/tailwindlabs/tailwindcss-typography) (gray-800 in its default gray theme) shows through until you set your own:
+
+```css title="styles/mdx.css"
+figure[data-rehype-pretty-code-figure] pre {
+  @apply bg-zinc-950;
 }
 ```
 
-Hopefully that looks good enough to you.
+### Light and dark themes
 
-### What about nested lists?
+For a pair, pass an object whose keys name the color modes:
 
-Nested lists basically always look bad which is why editors like Medium don't even let you do it, but I guess since some of you goofballs are going to do it we have to carry the burden of at least making it work.
+```ts
+const prettyCode: Options = {
+  theme: { light: "github-light", dark: "github-dark" },
+};
+```
 
-1.  **Nested lists are rarely a good idea.**
-    - You might feel like you are being really "organized" or something but you are just creating a gross shape on the screen that is hard to read.
-    - Nested navigation in UIs is a bad idea too, keep things as flat as possible.
-    - Nesting tons of folders in your source code is also not helpful.
-2.  **Since we need to have more items, here's another one.**
-    - I'm not sure if we'll bother styling more than two levels deep.
-    - Two is already too much, three is guaranteed to be a bad idea.
-    - If you nest four levels deep you belong in prison.
-3.  **Two items isn't really a list, three is good though.**
-    - Again please don't nest lists if you want people to actually read your content.
-    - Nobody wants to look at this.
-    - I'm upset that we even have to bother styling this.
+With a pair, token spans no longer carry a `color`. Each one gets two custom properties, `--shiki-light` and `--shiki-dark`, and the `pre` gets `--shiki-light-bg` and `--shiki-dark-bg`. Without matching CSS, every token renders in the surrounding text color.
 
-The most annoying thing about lists in Markdown is that `<li>` elements aren't given a child `<p>` tag unless there are multiple paragraphs in the list item. That means I have to worry about styling that annoying situation too.
+The rehype-pretty-code docs switch between the two with a `prefers-color-scheme` media query. If your site sets dark mode with a class instead, as next-themes does with `attribute="class"` by putting `dark` on `<html>`, the switch has to key off that class:
 
-- **For example, here's another nested list.**
+```css title="styles/mdx.css"
+/* Needs keepBackground: true, which provides the --shiki-*-bg variables */
+[data-rehype-pretty-code-figure] [data-theme*=" "] {
+  background-color: var(--shiki-light-bg);
+}
+[data-rehype-pretty-code-figure] [data-theme*=" "] span {
+  color: var(--shiki-light);
+}
 
-  But this time with a second paragraph.
+.dark [data-rehype-pretty-code-figure] [data-theme*=" "] {
+  background-color: var(--shiki-dark-bg);
+}
+.dark [data-rehype-pretty-code-figure] [data-theme*=" "] span {
+  color: var(--shiki-dark);
+}
+```
 
-  - These list items won't have `<p>` tags
-  - Because they are only one line each
+`data-theme` lists the theme names separated by a space, so `[data-theme*=" "]` matches only dual-theme output. The background goes on the containers and the color on the spans. The docs' CSS also gives every token span the theme background. I left that out, because opaque span backgrounds paint over the highlighted-line color.
 
-- **But in this second top-level list item, they will.**
+## Meta strings
 
-  This is especially annoying because of the spacing on this paragraph.
+Everything you configure per block goes in the meta string after the language on the opening fence:
 
-  - As you can see here, because I've added a second line, this list item now has a `<p>` tag.
+| Meta string | Effect | Output |
+| --- | --- | --- |
+| `{3-4}` | Highlight lines 3 to 4 | `data-highlighted-line` |
+| `{2}#del {3}#add` | Highlight lines with an id | `data-highlighted-line-id` |
+| `/useState/` or `"useState"` | Highlight every match | `mark[data-highlighted-chars]` |
+| `/x/2-3` | Highlight only the 2nd and 3rd match | `mark[data-highlighted-chars]` |
+| `/count/#v` | Highlight matches with an id | `data-chars-id` |
+| `showLineNumbers` | Number the lines | `data-line-numbers` |
+| `showLineNumbers{41}` | Start counting at 41 | inline `counter-set` |
+| `title="lib/format.ts"` | File name above the block | `figcaption[data-rehype-pretty-code-title]` |
+| `caption="..."` | Caption below the block | `figcaption[data-rehype-pretty-code-caption]` |
 
-    This is the second line I'm talking about by the way.
+You can combine them on one fence. This is the source of the last example in this section:
 
-  - Finally here's another list item so it's more like a list.
+````md
+```ts title="lib/format-price.ts" showLineNumbers {2} /amount/
+````
 
-- A closing list item, but with no nested list, because why not?
+### Highlighting lines
 
-And finally a sentence to close off this section.
+A block with `{3-4}`:
 
-## There are other elements we need to style
+```ts {3-4}
+export function readingTime(text: string, wordsPerMinute = 200) {
+  const words = text.trim().split(/\s+/).length;
+  const minutes = Math.max(1, Math.ceil(words / wordsPerMinute));
+  return `${minutes} min read`;
+}
+```
 
-I almost forgot to mention links, like [this link to the Tailwind CSS website](https://tailwindcss.com). We almost made them blue but that's so yesterday, so we went with dark gray, feels edgier.
+With ids you can mark lines differently, for example as removed and added. This block uses `{2}#del {3}#add`:
 
-We even included table styles, check it out:
+```ts {2}#del {3}#add
+export async function getPosts() {
+  const res = await fetch(API_URL, { cache: "no-store" });
+  const res = await fetch(API_URL, { next: { revalidate: 3600 } });
+  return res.json();
+}
+```
 
-| Wrestler                | Origin       | Finisher           |
-| ----------------------- | ------------ | ------------------ |
-| Bret "The Hitman" Hart  | Calgary, AB  | Sharpshooter       |
-| Stone Cold Steve Austin | Austin, TX   | Stone Cold Stunner |
-| Randy Savage            | Sarasota, FL | Elbow Drop         |
-| Vader                   | Boulder, CO  | Vader Bomb         |
-| Razor Ramon             | Chuluota, FL | Razor's Edge       |
+The ids only add an attribute. Until you style them, both lines look like any other highlighted line. Keep the same selector prefix as your generic highlight rule and put these after it, otherwise the generic rule wins on specificity or order:
 
-We also need to make sure inline code looks good, like if I wanted to talk about `<span>` elements or tell you the good news about `@tailwindcss/typography`.
+```css title="styles/mdx.css"
+figure[data-rehype-pretty-code-figure] [data-highlighted-line-id="del"] {
+  @apply border-l-red-400 bg-red-400/10;
+}
+figure[data-rehype-pretty-code-figure] [data-highlighted-line-id="add"] {
+  @apply border-l-green-400 bg-green-400/10;
+}
+```
 
-### Sometimes I even use `code` in headings
+For real diffs, the [`@shikijs/transformers`](https://shiki.style/packages/transformers) package has `transformerNotationDiff`, which reads `// [!code ++]` and `// [!code --]` comments in the code. You pass it through the plugin's `transformers` option. It is a separate install.
 
-Even though it's probably a bad idea, and historically I've had a hard time making it look good. This _"wrap the code blocks in backticks"_ trick works pretty well though really.
+### Highlighting words
 
-Another thing I've done in the past is put a `code` tag inside of a link, like if I wanted to tell you about the [`tailwindcss/docs`](https://github.com/tailwindcss/docs) repository. I don't love that there is an underline below the backticks but it is absolutely not worth the madness it would require to avoid it.
+A block with `/count/#v /setCount/#s`:
 
-#### We haven't used an `h4` yet
+```tsx /count/#v /setCount/#s
+function Counter() {
+  const [count, setCount] = useState(0);
+  return <button onClick={() => setCount(count + 1)}>{count}</button>;
+}
+```
 
-But now we have. Please don't use `h5` or `h6` in your content, Medium only supports two heading levels for a reason, you animals. I honestly considered using a `before` pseudo-element to scream at you if you use an `h5` or `h6`.
+If you never style `[data-highlighted-chars]`, the browser's default yellow `mark` background shows up in the middle of your dark theme.
 
-We don't style them at all out of the box because `h4` elements are already so small that they are the same size as the body copy. What are we supposed to do with an `h5`, make it _smaller_ than the body copy? No thanks.
+### Line numbers
 
-### We still need to think about stacked headings though.
+`showLineNumbers` adds `data-line-numbers` to the `code` element. The plugin does not print any numbers. You draw them with a CSS counter:
 
-#### Let's make sure we don't screw that up with `h4` elements, either.
+```css title="styles/mdx.css"
+figure[data-rehype-pretty-code-figure] code[data-line-numbers] {
+  counter-reset: line;
+}
 
-Phew, with any luck we have styled the headings above this text and they look pretty good.
+figure[data-rehype-pretty-code-figure] code[data-line-numbers] > [data-line]::before {
+  counter-increment: line;
+  content: counter(line);
+  @apply mr-4 inline-block w-4 text-right text-gray-500;
+}
+```
 
-Let's add a closing paragraph here so things end with a decently sized block of text. I can't explain why I want things to end that way but I have to assume it's because I think things will look weird or unbalanced if there is a heading too close to the end of the document.
+With `showLineNumbers{41}` the plugin also writes `counter-set: line 40` as an inline style on `code`, so the first line shows 41. Because the numbers are generated content, they stay out of the clipboard when someone copies the code.
 
-What I've written here is probably long enough, but adding this final sentence can't hurt.
+```ts showLineNumbers
+export const metadata = {
+  title: "Blog",
+  description: "Notes on React, Next.js and web performance",
+};
+```
 
-## GitHub Flavored Markdown
+### Titles and captions
 
-I've also added support for GitHub Flavored Mardown using `remark-gfm`.
+`title` adds a `figcaption` with `data-rehype-pretty-code-title` before the `pre`, and `caption` adds one with `data-rehype-pretty-code-caption` after it. Both carry `data-language` and `data-theme`, so you can style titles per language or print the language with `content: attr(data-language)`.
 
-With `remark-gfm`, we get a few extra features in our markdown. Example: autolink literals.
+Inside `prose`, a `figcaption` picks up the typography plugin's caption styles, which are meant for image captions. A title that should look like a file tab needs its own rules:
 
-A link like www.example.com or https://example.com would automatically be converted into an `a` tag.
+```css title="styles/mdx.css"
+[data-rehype-pretty-code-title] {
+  @apply mt-0 rounded-t-md bg-zinc-800 px-4 py-2 font-mono text-xs text-zinc-300;
+}
 
-This works for email links too: contact@example.com.
+[data-rehype-pretty-code-title] + pre {
+  @apply mt-0 rounded-t-none;
+}
+```
+
+Here is the combined fence from the start of this section:
+
+```ts title="lib/format-price.ts" showLineNumbers {2} /amount/
+export function formatPrice(amount: number, currency = "PLN") {
+  return new Intl.NumberFormat("pl-PL", { style: "currency", currency }).format(amount);
+}
+```
+
+## Inline code
+
+Inline code is highlighted when it ends with a language in braces after a colon. In the Markdown source:
+
+```md
+The result of `[1, 2, 3].join("-"){:js}` is `"1-2-3"{:js}`.
+```
+
+Rendered: the result of `[1, 2, 3].join("-"){:js}` is `"1-2-3"{:js}`.
+
+If the suffix starts with a dot, the plugin colors the text by a theme scope instead of a language, for example `.entity.name.function` for a function name. `tokensMap` lets you define short aliases for long scope names.
+
+Token highlights depend on the theme. With rehype-pretty-code 0.14.6 and `github-dark`, the `.entity.name.function` scope comes back as `color: inherit`, while `.entity.name` gets a color. `one-dark-pro` colors both. When a token highlight renders in the plain text color, check whether your theme defines that scope.
+
+You also can't write the bare suffix as inline code. A backtick span that contains only the suffix renders as an empty element, because the plugin reads it as an empty snippet in that language. When you write about the syntax, as this post does, put it in a fenced block. `bypassInlineCode: true` turns inline highlighting off completely.
+
+## Styling with Tailwind and data attributes
+
+You can't put Tailwind classes on markup the plugin generates, so the styles go in a CSS file with attribute selectors. This blog keeps them in `styles/mdx.css`, which only the post page imports. Plain CSS properties work fine there. The examples in this post use `@apply` so they can borrow Tailwind's values. A minimal set of rules for lines and highlights:
+
+```css title="styles/mdx.css"
+@reference "tailwindcss";
+
+figure[data-rehype-pretty-code-figure] pre {
+  @apply px-0;
+}
+
+figure[data-rehype-pretty-code-figure] [data-line] {
+  @apply border-l-2 border-l-transparent px-3;
+}
+
+figure[data-rehype-pretty-code-figure] [data-highlighted-line] {
+  @apply border-l-blue-400 bg-blue-400/10;
+}
+
+[data-rehype-pretty-code-figure] [data-highlighted-chars] {
+  @apply rounded bg-zinc-600/50;
+}
+```
+
+The `pre` loses its horizontal padding because each line carries its own. That way the background and left border of a highlighted line reach the edges of the block.
+
+The `@reference` line lets a standalone stylesheet use `@apply` without emitting Tailwind's CSS a second time. Referencing `"tailwindcss"` only gives you the default theme. [Tailwind's docs](https://tailwindcss.com/docs/functions-and-directives) say to reference your main stylesheet instead once you customize things like `@theme`, `@custom-variant` or `@plugin`. This site defines a class-based `dark` variant in `globals.css`, so an `@apply dark:...` in `mdx.css` only follows that class with `@reference "./globals.css"`.
+
+For a single rule you can also target the attributes from the article element with an arbitrary variant such as `[&_[data-highlighted-line]]:bg-blue-400/10`. I keep anything bigger than that in the CSS file, where it is easier to read.
+
+## Pitfalls
+
+### Block selectors also match inline code
+
+Highlighted inline code is wrapped in a `span` that carries the same `data-rehype-pretty-code-figure` attribute as the block `figure`, and its content is a `span[data-line]`. A rule like `[data-rehype-pretty-code-figure] [data-line]` therefore gives inline snippets the line padding and border meant for blocks. That is why most rules above start with `figure[data-rehype-pretty-code-figure]`. Use `span[data-rehype-pretty-code-figure]` for rules that should only touch inline code.
+
+### Fences without a language skip the plugin
+
+A fence with no language comes out as a bare `pre` and `code`, with no `figure`, no theme and no data attributes, so none of your styles apply. `defaultLang` fixes that. Pass it as an object with only `block`:
+
+```ts
+const prettyCode: Options = {
+  defaultLang: { block: "plaintext" },
+};
+```
+
+The string form, `defaultLang: "plaintext"`, also applies to inline code, so every plain backtick span on the site gets the plugin's inline markup and theme colors. A language name Shiki doesn't know does not break the build; the block renders as plain text with the theme applied.
+
+### `prose` adds backticks around inline code
+
+Tailwind Typography inserts a literal backtick before and after every inline `code` element with `::before` and `::after`, and that includes highlighted inline snippets. To remove them, add element modifiers on the article. In Tailwind v4 the [typography README](https://github.com/tailwindlabs/tailwindcss-typography) puts the element modifier first and the other modifier last:
+
+```tsx
+<article className="prose dark:prose-invert prose-code:before:content-none prose-code:after:content-none">
+```
+
+### Line numbers outgrow a fixed width
+
+The counter rule above gives the numbers a fixed `w-4` box, sized for one digit. From line 10 onward the numbers are wider than the box and push into the margin. The plugin adds `data-line-numbers-max-digits` to `code` so you can widen the box per block. Give these rules the same `figure` prefix as the counter rule and put them after it, or the counter rule's `w-4` wins on specificity:
+
+```css title="styles/mdx.css"
+figure[data-rehype-pretty-code-figure] code[data-line-numbers-max-digits="2"] > [data-line]::before {
+  @apply w-6;
+}
+figure[data-rehype-pretty-code-figure] code[data-line-numbers-max-digits="3"] > [data-line]::before {
+  @apply w-8;
+}
+```

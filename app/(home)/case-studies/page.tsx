@@ -1,7 +1,8 @@
-import GetInTouch from "@components/shared/sections/GetInTouch";
-import Hero from "@components/case-studies/sections/Hero";
-import ProjectsGrid from "@components/case-studies/sections/ProjectsGrid";
-import Typography from "@components/shared/Typography";
+import { eyebrow } from "@components/case-studies/CaseStudySection";
+import ProjectCard from "@components/case-studies/ProjectCard";
+import CallToAction from "@components/v3/shared/CallToAction";
+import { GlassOrb, OrbitRings } from "@components/v3/shared/Decor";
+import { projects } from "@config/projects";
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
@@ -21,33 +22,56 @@ export const metadata: Metadata = {
   },
 };
 
-const Page = () => {
-  return (
-    <main className="w-full">
-      <Hero />
-      <section className="w-full bg-white-800 px-6 py-8 dark:bg-black-300 md:py-12">
-        <div className="mx-auto max-w-[880px] space-y-4">
-          <Typography
-            as="h2"
-            className="text-[24px] font-semibold text-black-200 dark:text-white-900 md:text-[30px]"
-          >
-            Engineering Practical, High-Performance Web Applications
-          </Typography>
-          <Typography
-            variant="p-regular"
-            className="text-white-500 dark:text-white-800 leading-relaxed"
-          >
-            Each case study showcases real-world architectural decisions, from choosing
-            optimal rendering strategies (Static Generation, Server-side Rendering, or Client components)
-            to implementing secure authentication, database modeling, payment gateways, and fluid micro-animations.
-            Explore the detailed breakdowns below to understand how challenges were tackled and delivered.
-          </Typography>
+const Page = () => (
+  <main>
+    <header className="relative isolate overflow-x-clip px-5 pt-32 pb-12 sm:px-6 sm:pt-40 lg:pb-16">
+      <OrbitRings className="pointer-events-none absolute top-16 -right-32 -z-10 h-[420px] w-[420px] opacity-70 sm:right-0 lg:h-[520px] lg:w-[520px]" />
+      <div className="mx-auto max-w-[1120px]">
+        <p className={eyebrow}>Selected work</p>
+        <h1 className="mt-5 max-w-[820px] font-display text-[52px] leading-[0.95] text-white sm:text-[76px] lg:text-[96px]">
+          Recent <em className="text-white/70">case studies</em>
+        </h1>
+        <p className="mt-6 max-w-[620px] text-[17px] leading-8 text-white/70">
+          Dive into my recent success stories and discover how I&apos;ve helped
+          clients overcome challenges, innovate, and achieve their goals
+        </p>
+      </div>
+    </header>
+
+    <section
+      aria-labelledby="case-studies-title"
+      className="relative isolate overflow-x-clip px-5 pb-16 sm:px-6 lg:pb-24"
+    >
+      {/* behind the screenshot side of the first card (desktop only), never behind body text */}
+      <GlassOrb
+        hue="blue"
+        className="pointer-events-none absolute top-80 right-[2%] -z-10 hidden h-80 w-80 lg:block"
+      />
+      <div className="mx-auto max-w-[1120px]">
+        <h2
+          className="max-w-[760px] text-[28px] leading-[1.1] font-semibold tracking-[-0.03em] text-white sm:text-[34px]"
+          id="case-studies-title"
+        >
+          Engineering Practical, High-Performance Web Applications
+        </h2>
+        <p className="mt-4 max-w-[760px] text-[17px] leading-8 text-white/70">
+          Each case study showcases real-world architectural decisions, from
+          choosing optimal rendering strategies (Static Generation, Server-side
+          Rendering, or Client components) to implementing secure
+          authentication, database modeling, payment gateways, and fluid
+          micro-animations. Explore the detailed breakdowns below to understand
+          how challenges were tackled and delivered.
+        </p>
+        <div className="mt-10 grid gap-6 lg:mt-12">
+          {projects.map((project) => (
+            <ProjectCard key={project.slug} project={project} />
+          ))}
         </div>
-      </section>
-      <ProjectsGrid />
-      <GetInTouch />
-    </main>
-  );
-};
+      </div>
+    </section>
+
+    <CallToAction />
+  </main>
+);
 
 export default Page;
