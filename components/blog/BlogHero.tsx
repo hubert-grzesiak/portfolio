@@ -2,23 +2,36 @@ import { GlassOrb, OrbitRings } from "@components/v3/shared/Decor";
 import { ArrowLeft } from "lucide-react";
 import Link from "next/link";
 import type { ReactNode } from "react";
+import { HeroCrystalBall } from "./HeroCrystalBall";
 
 interface BlogHeroProps {
   eyebrow: string;
   title: ReactNode;
   intro?: ReactNode;
   children?: ReactNode;
+  /** swap the glass orb for the WebGL crystal ball (only /blog; client-only, lg+) */
+  crystalBall?: boolean;
 }
 
 // Shared hero for /blog, /tags and /tags/[tag]. Transparent: the ambient backdrop shows through.
-export function BlogHero({ eyebrow, title, intro, children }: BlogHeroProps) {
+export function BlogHero({
+  eyebrow,
+  title,
+  intro,
+  children,
+  crystalBall = false,
+}: BlogHeroProps) {
+  const orb = (
+    <GlassOrb
+      hue="violet"
+      className="pointer-events-none absolute top-14 right-4 -z-10 h-20 w-20 sm:top-40 sm:right-[14%] sm:h-40 sm:w-40"
+    />
+  );
+
   return (
     <section className="relative isolate mx-auto max-w-[1120px] px-5 pt-32 pb-12 sm:px-6 sm:pt-40 lg:pb-16">
       <OrbitRings className="pointer-events-none absolute top-10 -right-24 -z-10 hidden h-[460px] w-[460px] opacity-80 md:block" />
-      <GlassOrb
-        hue="violet"
-        className="pointer-events-none absolute top-14 right-4 -z-10 h-20 w-20 sm:top-40 sm:right-[14%] sm:h-40 sm:w-40"
-      />
+      {crystalBall ? <HeroCrystalBall fallback={orb} /> : orb}
       <p className="text-[12px] leading-none font-semibold tracking-[0.2em] text-white/60 uppercase">
         {eyebrow}
       </p>

@@ -14,6 +14,26 @@ Apple introduced Liquid Glass at WWDC25 as the new material across its platforms
 
 This portfolio uses a CSS version of that material for the navbar, the footer, project cards and buttons. The page is near black with white text, which is the hardest background glass can get. Below is how it's built, with code from `styles/globals.css`, and what I'd want to know before copying it.
 
+<FileTree
+  highlight="styles/globals.css"
+  caption="The files quoted in this post. The material itself lives in styles/globals.css; the components only put light behind it, move its sheen or animate around it."
+  tree={`
+    app/
+      (home)/
+        layout.tsx
+    components/
+      v3/
+        home/
+          Reveal.tsx
+        shared/
+          CallToAction.tsx
+          Decor.tsx
+          GlassPointer.tsx
+    styles/
+      globals.css
+`}
+/>
+
 ## Why glass on black looks like nothing
 
 `backdrop-filter: blur()` averages the pixels behind an element. Average a patch of black and you get black. A glass panel on a `#000` page shows its border and nothing else, and you pay for a blur that has nothing to work with.
@@ -330,6 +350,8 @@ The rules I work to:
 ## Why I skipped SVG displacement lensing
 
 The closest you can get to Apple's refraction in a browser is an SVG filter with `feDisplacementMap`, referenced from `backdrop-filter: url(#lens)`. Kube.io has a [detailed walkthrough](https://kube.io/blog/liquid-glass-css-svg/) that builds the displacement maps from first principles, and its demos show real refraction at the edges.
+
+<GlassDemo />
 
 Both kube.io and Pavel describe it as Chromium-only. The Firefox report about displacement in `backdrop-filter` ([Mozilla bug 1808785](https://bugzilla.mozilla.org/show_bug.cgi?id=1808785)) was closed as invalid, citing the spec's restrictions on `feDisplacementMap`. In Safari, `CSS.supports('backdrop-filter', 'url(#f)')` returns true, and then it draws no backdrop at all. `@supports` can't gate it, so you end up sniffing the engine, for example with `navigator.userAgentData`, which only Chromium exposes.
 

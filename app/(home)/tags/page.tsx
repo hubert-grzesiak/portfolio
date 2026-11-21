@@ -3,6 +3,7 @@ import { Metadata } from "next";
 import { posts } from "#site/content";
 import { BackToBlog, BlogHero } from "@components/blog/BlogHero";
 import { TagCloud } from "@components/blog/Tag";
+import Accent from "@components/v3/shared/Accent";
 
 export const metadata: Metadata = {
   title: "Blog Tags & Topics | Hubert Grzesiak",
@@ -22,7 +23,7 @@ export default async function TagsPage() {
         eyebrow="Topics"
         title={
           <>
-            All categories <em className="text-white/70">&amp; topics</em>
+            All categories <Accent>&amp; topics</Accent>
           </>
         }
         intro="Browse all technical topics and find articles by category."

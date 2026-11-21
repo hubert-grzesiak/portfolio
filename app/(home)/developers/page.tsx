@@ -2,6 +2,8 @@ import React from "react";
 import type { Metadata } from "next";
 import { ArrowUpRight } from "lucide-react";
 import { DeveloperSandbox } from "./DeveloperSandbox";
+import ElectricMonogram from "@components/v3/effects/ElectricMonogram";
+import Accent from "@components/v3/shared/Accent";
 import { GlassOrb, GlowGrid } from "@components/v3/shared/Decor";
 
 export const metadata: Metadata = {
@@ -82,17 +84,20 @@ export default function DevelopersPage() {
     <main className="overflow-x-clip pb-16 lg:pb-24">
       <header className="relative isolate px-5 pt-32 pb-12 sm:px-6 sm:pt-40 lg:pb-16">
         <GlowGrid className="pointer-events-none absolute inset-x-0 bottom-0 -z-10 h-40 w-full opacity-70" />
-        <div className="mx-auto max-w-[1120px]">
-          <p className="mb-5 text-[12px] leading-none font-semibold tracking-[0.2em] text-white/60 uppercase">
-            Developers
-          </p>
-          <h1 className="max-w-[900px] font-display text-[52px] leading-[0.95] text-white sm:text-[76px] lg:text-[96px]">
-            Developer Portal &amp; <em className="text-white/70">Public API</em>
-          </h1>
-          <p className="mt-6 max-w-[640px] text-[17px] leading-8 text-white/70">
-            Machine-readable endpoints, OpenAPI 3.1 specifications, and
-            interactive testing for developers and autonomous AI agents.
-          </p>
+        <div className="mx-auto flex max-w-[1120px] items-center justify-between gap-10">
+          <div>
+            <p className="mb-5 text-[12px] leading-none font-semibold tracking-[0.2em] text-white/60 uppercase">
+              Developers
+            </p>
+            <h1 className="max-w-[900px] font-display text-[52px] leading-[0.95] text-white sm:text-[76px] lg:text-[96px]">
+              Developer Portal &amp; <Accent>Public API</Accent>
+            </h1>
+            <p className="mt-6 max-w-[640px] text-[17px] leading-8 text-white/70">
+              Machine-readable endpoints, OpenAPI 3.1 specifications, and
+              interactive testing for developers and autonomous AI agents.
+            </p>
+          </div>
+          <ElectricMonogram />
         </div>
       </header>
 

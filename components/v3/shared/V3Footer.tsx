@@ -28,7 +28,7 @@ const V3Footer = () => (
         <p className="mt-1 flex items-center gap-1.5 text-[13px] whitespace-nowrap text-white/60">
           © {new Date().getFullYear()} · Frontend developer
           <span title="Ope Ope no Mi" className="inline-flex">
-            <DevilFruit className="h-4 w-4 opacity-80" />
+            <DevilFruit detail={false} className="h-4 w-4" />
           </span>
         </p>
       </div>

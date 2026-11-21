@@ -1,10 +1,14 @@
 import React from "react";
+import type { CSSProperties } from "react";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { Code2, Database, Gauge, Wrench } from "lucide-react";
 import GithubContributionCalendar from "@components/github/GithubContributionCalendar";
+import Accent from "@components/v3/shared/Accent";
 import { GlassOrb, OrbitRings } from "@components/v3/shared/Decor";
 import Reveal from "@components/v3/home/Reveal";
+import AboutBadge from "@components/v3/about/AboutBadge";
+import MagicBento from "@components/reactbits/MagicBento";
 
 export const metadata: Metadata = {
   title: "About Hubert Grzesiak - Frontend Developer & Web Optimization",
@@ -53,22 +57,40 @@ const competencies = [
   },
 ];
 
+// MagicBento keeps its edge light + click wave; its own surface/rim give way to liquid glass inside each card.
+const bentoGlass = {
+  "--mb-surface": "transparent",
+  "--mb-edge": "transparent",
+  "--mb-highlight": "transparent",
+  // the glass's outer depth shadow, moved to the card (its overflow:hidden would clip it)
+  "--mb-shadow":
+    "0 1px 2px rgb(0 0 0 / 0.35), 0 18px 48px -18px rgb(0 0 0 / 0.7)",
+  "--mb-pad": "0px",
+  "--mb-glow-alpha": 1,
+  "--mb-spot-alpha": 0.16,
+  gridAutoRows: "auto",
+} as CSSProperties;
+
 export default function AboutPage() {
   return (
     <main className="overflow-x-clip pb-16 lg:pb-24">
       <header className="relative isolate px-5 pt-32 pb-12 sm:px-6 sm:pt-40 lg:pb-16">
         <OrbitRings className="pointer-events-none absolute top-16 -right-32 -z-10 h-[420px] w-[420px] opacity-70 sm:right-0 lg:h-[520px] lg:w-[520px]" />
-        <div className="mx-auto max-w-[1120px]">
-          <p className="mb-5 text-[12px] leading-none font-semibold tracking-[0.2em] text-white/60 uppercase">
-            About
-          </p>
-          <h1 className="max-w-[820px] font-display text-[52px] leading-[0.95] text-white sm:text-[76px] lg:text-[96px]">
-            About <em className="text-white/70">Hubert Grzesiak</em>
-          </h1>
-          <p className="mt-6 max-w-[620px] text-[17px] leading-8 text-white/70">
-            Frontend Developer specializing in React, Next.js, Core Web Vitals
-            optimization, and modern product engineering.
-          </p>
+        <div className="mx-auto grid max-w-[1120px] gap-8 lg:grid-cols-[minmax(0,1fr)_320px]">
+          <div>
+            <p className="mb-5 text-[12px] leading-none font-semibold tracking-[0.2em] text-white/60 uppercase">
+              About
+            </p>
+            <h1 className="max-w-[820px] font-display text-[52px] leading-[0.95] text-white sm:text-[76px] lg:text-[96px]">
+              About <Accent>Hubert Grzesiak</Accent>
+            </h1>
+            <p className="mt-6 max-w-[620px] text-[17px] leading-8 text-white/70">
+              Frontend Developer specializing in React, Next.js, Core Web Vitals
+              optimization, and modern product engineering.
+            </p>
+          </div>
+          {/* lg: the strap hangs from the top of the page (behind the navbar); -mb keeps the empty bottom of the box out of the row height */}
+          <AboutBadge className="h-[440px] sm:h-[480px] lg:-mt-40 lg:-mb-16 lg:h-[540px]" />
         </div>
       </header>
 
@@ -163,24 +185,31 @@ export default function AboutPage() {
             <h2 id="competencies-title" className={sectionTitle}>
               Core Competencies
             </h2>
-            <div className="mt-10 grid gap-4 md:grid-cols-2">
-              {competencies.map(({ title, icon: Icon, text }) => (
-                <div
-                  key={title}
-                  className="liquid-glass rounded-[28px] p-6 sm:p-8"
-                >
-                  <span className="mb-6 grid h-11 w-11 place-items-center rounded-full bg-white/10 text-white shadow-[inset_0_1px_0_rgb(255_255_255/0.18)]">
-                    <Icon className="h-5 w-5" aria-hidden="true" />
-                  </span>
-                  <h3 className="text-[22px] font-semibold tracking-[-0.02em] text-white">
-                    {title}
-                  </h3>
-                  <p className="mt-3 text-[15px] leading-7 text-white/70">
-                    {text}
-                  </p>
-                </div>
-              ))}
-            </div>
+            <MagicBento
+              className="mt-10 max-md:grid-cols-1!"
+              columns={2}
+              gap={16}
+              radius={28}
+              glowColor="#aab8ff"
+              spotlightRadius={320}
+              style={bentoGlass}
+              items={competencies.map(({ title, icon: Icon, text }) => ({
+                id: title,
+                content: (
+                  <div className="liquid-glass flex-1 rounded-[28px] p-6 select-text sm:p-8">
+                    <span className="mb-6 grid h-11 w-11 place-items-center rounded-full bg-white/10 text-white shadow-[inset_0_1px_0_rgb(255_255_255/0.18)]">
+                      <Icon className="h-5 w-5" aria-hidden="true" />
+                    </span>
+                    <h3 className="text-[22px] font-semibold tracking-[-0.02em] text-white">
+                      {title}
+                    </h3>
+                    <p className="mt-3 text-[15px] leading-7 text-white/70">
+                      {text}
+                    </p>
+                  </div>
+                ),
+              }))}
+            />
           </section>
         </Reveal>
 

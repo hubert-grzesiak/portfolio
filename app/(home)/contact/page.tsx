@@ -2,6 +2,8 @@ import React from "react";
 import type { Metadata } from "next";
 import { Mail } from "lucide-react";
 import ContactForm from "@components/contact/ContactForm";
+import PanelCurrent from "@components/v3/effects/PanelCurrent";
+import Accent from "@components/v3/shared/Accent";
 import { GlassOrb } from "@components/v3/shared/Decor";
 
 export const metadata: Metadata = {
@@ -42,7 +44,7 @@ const Contact = () => {
             Contact
           </p>
           <h1 className="font-display text-[52px] leading-[0.95] text-white sm:text-[76px] lg:text-[96px]">
-            Get in <em className="text-white/70">Touch</em>
+            Get in <Accent>Touch</Accent>
           </h1>
           <p className="mt-6 max-w-[560px] text-[17px] leading-8 text-white/70">
             Let&apos;s Collaborate on Your Next Project
@@ -96,6 +98,7 @@ const Contact = () => {
               <ContactForm />
             </div>
           </div>
+          <PanelCurrent />
         </div>
       </div>
     </main>

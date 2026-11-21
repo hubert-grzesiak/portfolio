@@ -5,6 +5,8 @@ import ProjectCard from "@components/case-studies/ProjectCard";
 import ScreensGallery, {
   type Screen,
 } from "@components/case-studies/ScreensGallery";
+import HeroShards from "@components/v3/effects/HeroShards";
+import Accent from "@components/v3/shared/Accent";
 import CallToAction from "@components/v3/shared/CallToAction";
 import { GlassOrb, OrbitRings } from "@components/v3/shared/Decor";
 import { projects } from "@config/projects";
@@ -63,11 +65,16 @@ const screens: Screen[] = [
 const Page = () => (
   <main>
     <header className="relative isolate overflow-x-clip px-5 pt-32 pb-12 sm:px-6 sm:pt-40 lg:pb-16">
-      <OrbitRings className="pointer-events-none absolute top-16 -right-32 -z-10 h-[420px] w-[420px] opacity-70 sm:right-0 lg:h-[520px] lg:w-[520px]" />
+      <HeroShards
+        className="pointer-events-none absolute inset-x-0 top-0 -z-10 h-[680px]"
+        fallback={
+          <OrbitRings className="pointer-events-none absolute top-16 -right-32 -z-10 h-[420px] w-[420px] opacity-70 sm:right-0 lg:h-[520px] lg:w-[520px]" />
+        }
+      />
       <div className="mx-auto max-w-[1120px]">
         <p className={eyebrow}>Selected work</p>
         <h1 className="mt-5 max-w-[820px] font-display text-[52px] leading-[0.95] text-white sm:text-[76px] lg:text-[96px]">
-          Recent <em className="text-white/70">case studies</em>
+          Recent <Accent>case studies</Accent>
         </h1>
         <p className="mt-6 max-w-[620px] text-[17px] leading-8 text-white/70">
           Dive into my recent success stories and discover how I&apos;ve helped

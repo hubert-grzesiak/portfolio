@@ -1,8 +1,8 @@
 import React from "react";
-import Image from "next/image";
 import type { Metadata } from "next";
 import { ArrowUpRight, Download, Mail, MapPin } from "lucide-react";
 import { GlassOrb, OrbitRings } from "@components/v3/shared/Decor";
+import ResumePortrait from "@components/v3/resume/ResumePortrait";
 
 export const metadata: Metadata = {
   title: "Hubert Grzesiak - Resume & Experience",
@@ -82,14 +82,9 @@ const Resume = () => {
         />
         <OrbitRings className="pointer-events-none absolute top-[360px] -right-56 -z-10 h-[480px] w-[480px] opacity-60" />
 
-        <aside className="liquid-glass rounded-[32px] p-6 sm:p-8 lg:sticky lg:top-28">
-          <Image
-            src="https://res.cloudinary.com/dev6yhoh3/image/upload/v1723471058/portfolio/3D402557-DD54-4F55-87A2-4194940B68FC_1_201_a_fz9tge.jpg"
-            width={96}
-            height={96}
-            alt="Hubert Grzesiak"
-            className="h-24 w-24 rounded-full object-cover shadow-[0_0_0_1px_rgb(255_255_255/0.25),0_12px_32px_-8px_rgb(0_0_0/0.6)]"
-          />
+        {/* Sticky only where the taller card fits the viewport; otherwise its bottom would be cut off. */}
+        <aside className="liquid-glass rounded-[32px] p-6 sm:p-8 lg:[@media(min-height:960px)]:sticky lg:[@media(min-height:960px)]:top-28">
+          <ResumePortrait />
           <p className={`mt-8 mb-3 ${eyebrow}`}>Resume</p>
           <h1 className="font-display text-[52px] leading-[0.95] text-white">
             Hubert Grzesiak<span className="sr-only"> - Resume</span>

@@ -73,9 +73,9 @@ const ScrollWords = ({
         typeof part === "string" ? (
           <Fragment key={key}>{words(tokens[key])}</Fragment>
         ) : (
-          <em className={emClassName} key={key}>
+          <span className={emClassName} key={key}>
             {words(tokens[key])}
-          </em>
+          </span>
         ),
       )}
     </span>

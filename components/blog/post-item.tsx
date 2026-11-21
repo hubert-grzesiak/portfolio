@@ -1,5 +1,7 @@
 import type { Post } from "#site/content";
+import SpotlightCard from "@components/reactbits/SpotlightCard";
 import Link from "next/link";
+import type { CSSProperties } from "react";
 import { calculateReadingTime, cn, formatDate } from "@/lib/utils";
 import { PostCover } from "./PostCover";
 import { Tag } from "./Tag";
@@ -9,6 +11,16 @@ interface PostItemProps {
   /** large two-column card for the newest post */
   featured?: boolean;
 }
+
+const SPOTLIGHT_LAYER = {
+  position: "absolute",
+  inset: 0,
+  padding: 0,
+  borderRadius: "inherit",
+  "--spotlight-card-surface": "transparent",
+  "--spotlight-card-border": "transparent",
+  "--spotlight-card-shadow": "none",
+} as CSSProperties;
 
 export function PostItem({ post, featured = false }: PostItemProps) {
   const { slug, title, description, date, tags } = post;
@@ -20,6 +32,20 @@ export function PostItem({ post, featured = false }: PostItemProps) {
         featured && "md:grid md:grid-cols-[1.1fr_1fr] md:items-stretch",
       )}
     >
+      {/* React Bits spotlight as a light layer under the content: tinted, reaches neighbouring
+          cards (proximity), no surface/border of its own so the glass rim stays single. Fine pointers only. */}
+      <SpotlightCard
+        aria-hidden="true"
+        className="pointer-events-none -z-10 hidden pointer-fine:block"
+        style={SPOTLIGHT_LAYER}
+        spotlightColor="#8f9dff"
+        intensity={0.22}
+        spotlightSize={340}
+        softness={0.85}
+        proximity={160}
+        borderGlow={0.7}
+        smoothing={0.25}
+      />
       <PostCover
         slug={slug}
         tags={tags}

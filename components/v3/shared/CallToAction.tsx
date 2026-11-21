@@ -1,4 +1,5 @@
 import GradientWaves from "@components/reactbits/GradientWaves";
+import Accent from "@components/v3/shared/Accent";
 import { DevilFruit } from "@components/v3/shared/Decor";
 import { ArrowUpRight, Mail } from "lucide-react";
 import Link from "next/link";
@@ -29,7 +30,7 @@ const CallToAction = () => (
         Let&apos;s work together
       </p>
       <h2 className="max-w-[720px] font-display text-[44px] leading-[0.98] text-white sm:text-[64px]">
-        Have a project that needs to feel <em className="text-white/70">fast</em>?
+        Have a project that needs to feel <Accent>fast?</Accent>
       </h2>
       <p className="mt-5 max-w-[560px] text-[15px] leading-7 text-white/70">
         Websites, web apps, performance audits and AI automations. Tell me what

@@ -1,5 +1,6 @@
 import React from "react";
 import type { Metadata } from "next";
+import Accent from "@components/v3/shared/Accent";
 import { GlassOrb } from "@components/v3/shared/Decor";
 
 export const metadata: Metadata = {
@@ -34,7 +35,7 @@ export default function PrivacyPage() {
           Legal
         </p>
         <h1 className="font-display text-[52px] leading-[0.95] text-white sm:text-[76px] lg:text-[96px]">
-          Privacy <em className="text-white/70">Policy</em>
+          Privacy <Accent>Policy</Accent>
         </h1>
         <p className="mt-6 text-[14px] text-white/60">
           Last updated: <time dateTime="2026-09-17">{lastUpdated}</time>

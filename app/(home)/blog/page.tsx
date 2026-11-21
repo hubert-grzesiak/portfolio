@@ -1,5 +1,6 @@
 import { posts } from "#site/content";
 import { BlogHero } from "@components/blog/BlogHero";
+import Accent from "@components/v3/shared/Accent";
 import { PostItem } from "@components/blog/post-item";
 import { RotatingTopics } from "@components/blog/RotatingTopics";
 import { TagCloud } from "@components/blog/Tag";
@@ -37,10 +38,11 @@ export default async function BlogPage() {
   return (
     <main className="overflow-x-clip text-white">
       <BlogHero
+        crystalBall
         eyebrow="Blog"
         title={
           <>
-            Welcome to my <em className="text-white/70">blog</em>
+            Welcome to my <Accent>blog</Accent>
           </>
         }
         intro={

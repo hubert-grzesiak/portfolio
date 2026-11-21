@@ -27,9 +27,9 @@ const ProjectHero = ({
       <h1 className="mt-5 max-w-[900px] font-display text-[52px] leading-[0.95] text-white sm:text-[76px] lg:text-[96px]">
         {title}
         <span className="sr-only"> - </span>
-        <em className="mt-3 block text-[30px] leading-[1.05] text-white/70 sm:text-[44px] lg:text-[56px]">
+        <span className="mt-3 block text-[30px] leading-[1.05] text-white/70 sm:text-[44px] lg:text-[56px]">
           {titleDescription}
-        </em>
+        </span>
       </h1>
 
       {liveUrl && (

@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import RouteAwareNav from "@components/shared/RouteAwareNav";
 import ConsoleGreeting from "@components/v3/shared/ConsoleGreeting";
+import FruitIntro from "@components/v3/shared/FruitIntro";
 import GlassPointer from "@components/v3/shared/GlassPointer";
 import V3Footer from "@components/v3/shared/V3Footer";
 import { Toaster } from "@/components/ui/sonner";
@@ -78,6 +79,7 @@ const HomeLayout = ({ children }: { children: React.ReactNode }) => {
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
       />
+      <FruitIntro />
       <div aria-hidden="true" className="ambient-backdrop" />
       <GlassPointer />
       <ConsoleGreeting />

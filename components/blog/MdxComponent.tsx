@@ -3,6 +3,8 @@ import type { ComponentProps } from "react";
 import * as runtime from "react/jsx-runtime";
 import { Callout } from "./Callout";
 import { CompareDemo } from "./CompareDemoLazy";
+import { FileTree } from "./mdx/FileTree";
+import { GlassDemo } from "./mdx/GlassDemo";
 
 const useMDXComponent = (code: string) => {
   const fn = new Function(code);
@@ -17,7 +19,9 @@ const components = {
   ),
   Image,
   Callout,
-  CompareDemo
+  CompareDemo,
+  FileTree,
+  GlassDemo,
 };
 
 interface MdxProps {

@@ -1,10 +1,10 @@
 import ContactPrompt from "@components/v3/home/ContactPrompt";
 import LazyVideo from "@components/v3/home/LazyVideo";
 import Reveal from "@components/v3/home/Reveal";
+import ScreensStrip from "@components/v3/home/ScreensStrip";
 import ScrollWords from "@components/v3/home/ScrollWords";
 import { AiArt, FrontendArt, SeoArt } from "@components/v3/home/ServiceArt";
 import TiltStage from "@components/v3/home/TiltStage";
-import ShinyText from "@components/reactbits/ShinyText";
 import {
   ArrowUpRight,
   Bot,
@@ -19,6 +19,7 @@ import {
   Search,
 } from "lucide-react";
 import GithubContributionCalendar from "@components/github/GithubContributionCalendar";
+import Accent, { accentWords } from "@components/v3/shared/Accent";
 import CallToAction from "@components/v3/shared/CallToAction";
 import { GlassOrb, GlowGrid, OrbitRings } from "@components/v3/shared/Decor";
 import V3Navbar from "@components/v3/shared/V3Navbar";
@@ -272,23 +273,9 @@ const HomePage = () => {
         >
           <p className={cn(eyebrow, "mb-5")}>Frontend developer</p>
           <h1 className="font-display max-w-[900px] text-[52px] leading-[0.95] font-normal text-white sm:text-[76px] lg:text-[96px]">
-            {/* one text node incl. the space: a separate " " node before the inline-block drops the space from the heading's accessible name */}
+            {/* one text node incl. the space, "." inside the accent: Chrome's accessible name drops a separate " " node before an inline-flex and adds one after it */}
             {"Web products that feel "}
-            <em className="text-white/70">
-              {/* p + matching -m: room for the italic overhang background-clip:text would cut, no layout change */}
-              <ShinyText
-                className="-m-[0.15em] p-[0.15em]"
-                color="rgba(255, 255, 255, 0.7)"
-                delay={7}
-                direction="right"
-                shineColor="#ffffff"
-                softness={1}
-                speed={2.8}
-              >
-                fast
-              </ShinyText>
-            </em>
-            .
+            <Accent>fast.</Accent>
           </h1>
           <ContactPrompt />
           <p className="mt-5 max-w-[610px] text-[14px] leading-7 text-white/75 sm:text-[16px]">
@@ -336,7 +323,7 @@ const HomePage = () => {
           <p className={cn(eyebrow, "mb-6")}>About</p>
           <h2 className="font-display max-w-[920px] text-[34px] leading-[1.08] font-normal text-white sm:text-[44px] lg:text-[56px]">
             <ScrollWords
-              emClassName="text-white/70"
+              emClassName={accentWords}
               parts={[
                 "I turn ideas into focused web experiences that are easy to use, simple to maintain, and built with the ",
                 { em: "details users actually feel" },
@@ -668,6 +655,21 @@ const HomePage = () => {
             })}
           </div>
         </div>
+      </section>
+
+      <section className="py-8 lg:py-12" aria-labelledby="screens-title">
+        <div className="mx-auto max-w-[1120px] px-5 sm:px-6">
+          <SectionHeader
+            label="Gallery"
+            title="Selected screens"
+            id="screens-title"
+          >
+            <p className="max-w-[420px] text-[15px] leading-7 text-white/70">
+              A closer look at pages from the projects above.
+            </p>
+          </SectionHeader>
+        </div>
+        <ScreensStrip />
       </section>
 
       <section

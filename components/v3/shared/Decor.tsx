@@ -1,4 +1,5 @@
-import { useId } from "react";
+import { type CSSProperties, useId } from "react";
+import { HEART, STEM, SWIRLS } from "./devilFruitPaths";
 
 // Decorative inline SVGs for the liquid-glass design. All are aria-hidden and size via className.
 
@@ -78,13 +79,26 @@ export const GlassOrb = ({
 };
 
 /**
- * A small nod to One Piece: a heart-shaped, swirl-patterned devil fruit (Ope Ope no Mi),
- * drawn in the same glass language as GlassOrb. Original drawing, not traced artwork.
+ * A small nod to One Piece: the Ope Ope no Mi, drawn like the anime design (inked outline, swirl
+ * curls, T-shaped stem) on a 200x200 grid. `detail={false}` drops the swirls for tiny icons;
+ * `intro` adds the hooks the FruitIntro CSS uses to draw the lines and then fill the fruit.
  */
-export const DevilFruit = ({ className }: DecorProps) => {
+export const DevilFruit = ({
+  className,
+  detail = true,
+  intro = false,
+}: DecorProps & { detail?: boolean; intro?: boolean }) => {
   const id = useId();
-  const heart =
-    "M100 182C58 152 16 120 16 74C16 45 38 26 64 26C80 26 93 34 100 47C107 34 120 26 136 26C162 26 184 45 184 74C184 120 142 152 100 182Z";
+  // pathLength=1 lets CSS draw any path with stroke-dashoffset 1 -> 0; --t / --d are delay / duration
+  const draw = (t: number, d: number) =>
+    intro
+      ? ({
+          "data-draw": "",
+          pathLength: 1,
+          style: { "--t": `${t}s`, "--d": `${d}s` } as CSSProperties,
+        } as const)
+      : {};
+  const ink = "#1d060c";
 
   return (
     <svg
@@ -94,75 +108,74 @@ export const DevilFruit = ({ className }: DecorProps) => {
       focusable="false"
     >
       <defs>
-        <radialGradient id={`${id}-body`} cx="36%" cy="30%" r="80%">
-          <stop offset="0%" stopColor="#ff9db1" />
-          <stop offset="42%" stopColor="#e2365e" />
-          <stop offset="100%" stopColor="#5e0b25" />
-        </radialGradient>
-        <radialGradient id={`${id}-glow`} cx="50%" cy="55%" r="50%">
-          <stop offset="55%" stopColor="#ff3d6e" stopOpacity="0.35" />
-          <stop offset="100%" stopColor="#ff3d6e" stopOpacity="0" />
-        </radialGradient>
-        {/* the fruit's signature swirls, tiled across the heart */}
-        <pattern
-          id={`${id}-swirl`}
-          width="25"
-          height="25"
-          patternUnits="userSpaceOnUse"
-          patternTransform="rotate(-14)"
-        >
-          <path
-            d="M12.5 12.5m-1.5 0a1.5 1.5 0 1 1 3 0a3.5 3.5 0 1 1-7 0a5.5 5.5 0 1 1 11 0a7.5 7.5 0 1 1-15 0a9.5 9.5 0 0 1 8-9.4"
-            fill="none"
-            stroke="#860f36"
-            strokeOpacity="0.6"
-            strokeWidth="1.9"
-            strokeLinecap="round"
-          />
-        </pattern>
-        <linearGradient id={`${id}-rim`} x1="0" y1="0" x2="1" y2="1">
-          <stop offset="0%" stopColor="#fff" stopOpacity="0.85" />
-          <stop offset="50%" stopColor="#fff" stopOpacity="0.05" />
-          <stop offset="100%" stopColor="#fff" stopOpacity="0.35" />
+        <clipPath id={`${id}-clip`}>
+          <path d={HEART} />
+        </clipPath>
+        <linearGradient id={`${id}-body`} x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0" stopColor="#d23a57" />
+          <stop offset="1" stopColor="#b42a45" />
         </linearGradient>
-        <filter id={`${id}-soft`} x="-20%" y="-20%" width="140%" height="140%">
-          <feGaussianBlur stdDeviation="5" />
-        </filter>
+        {/* the heart minus a copy shifted up-left leaves the shadow crescent at the lower right */}
+        <mask id={`${id}-shade`}>
+          <path d={HEART} fill="#fff" />
+          <path d={HEART} fill="#000" transform="translate(-13 -15)" />
+        </mask>
       </defs>
-      <circle cx="100" cy="104" r="94" fill={`url(#${id}-glow)`} />
-      <path d={heart} fill={`url(#${id}-body)`} />
-      <path d={heart} fill={`url(#${id}-swirl)`} />
+
+      <g clipPath={`url(#${id}-clip)`} {...(intro ? { "data-fill": "" } : {})}>
+        <path d={HEART} fill={`url(#${id}-body)`} />
+        <path d={HEART} fill="#7d1a2e" mask={`url(#${id}-shade)`} />
+        <ellipse
+          cx="66"
+          cy="66"
+          rx="20"
+          ry="13"
+          fill="#f06a82"
+          opacity="0.55"
+          transform="rotate(-35 66 66)"
+        />
+      </g>
+
+      {detail && (
+        <g
+          clipPath={`url(#${id}-clip)`}
+          fill="none"
+          stroke={ink}
+          strokeWidth="1.7"
+          strokeLinecap="round"
+        >
+          {SWIRLS.map((d, i) => (
+            <path key={i} d={d} {...draw(0.3 + i * 0.022, 0.5)} />
+          ))}
+        </g>
+      )}
+
       <path
-        d={heart}
+        d={HEART}
         fill="none"
-        stroke={`url(#${id}-rim)`}
-        strokeWidth="1.5"
+        stroke={ink}
+        strokeWidth="2.4"
+        strokeLinejoin="round"
+        {...draw(0.05, 0.75)}
       />
-      <ellipse
-        cx="62"
-        cy="62"
-        rx="26"
-        ry="13"
-        fill="#fff"
-        opacity="0.5"
-        transform="rotate(-32 62 62)"
-        filter={`url(#${id}-soft)`}
-      />
-      {/* stem with the curled tendril */}
       <path
-        d="M100 47C97 33 101 21 112 15C123 9 136 14 135 24C134 32 124 34 120 28C117 23 121 18 126 19"
+        d={STEM}
         fill="none"
-        stroke="#3f9d5c"
-        strokeWidth="5"
+        stroke={ink}
+        strokeWidth="7.5"
         strokeLinecap="round"
+        strokeLinejoin="round"
+        {...draw(0.55, 0.5)}
       />
       <path
-        d="M100 47C97 33 101 21 112 15"
+        d={STEM}
         fill="none"
-        stroke="#9be3ae"
-        strokeOpacity="0.6"
-        strokeWidth="1.5"
+        stroke="#5f9f62"
+        strokeWidth="4.5"
         strokeLinecap="round"
+        strokeLinejoin="round"
+        {...draw(0.55, 0.5)}
+        data-stem=""
       />
     </svg>
   );

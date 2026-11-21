@@ -307,6 +307,89 @@ button:hover {
       #030408;
   }
 
+  /*
+   * One Piece intro (components/v3/shared/FruitIntro.tsx): the Ope Ope no Mi's outline and swirls
+   * draw in a light "sketch" line, then the fruit fills red as the lines ink to dark, then the
+   * overlay fades. pathLength=1 on each path makes stroke-dashoffset 1 -> 0 draw it.
+   */
+  .fruit-intro {
+    position: fixed;
+    inset: 0;
+    z-index: 100;
+    display: grid;
+    place-items: center;
+    background: #030408;
+    pointer-events: none;
+    animation: fruit-intro-out 0.4s ease-in 1.5s forwards;
+  }
+
+  .fruit-intro__fruit {
+    width: min(42vw, 190px);
+    height: auto;
+    animation: fruit-intro-pop 0.4s ease-in 1.5s forwards;
+  }
+
+  .fruit-intro [data-draw] {
+    stroke-dasharray: 1;
+    stroke-dashoffset: 1;
+    animation: fruit-draw var(--d, 0.6s) cubic-bezier(0.65, 0, 0.35, 1)
+      var(--t, 0s) forwards;
+  }
+
+  .fruit-intro [data-draw]:not([data-stem]) {
+    stroke: #f4d3db;
+    animation:
+      fruit-draw var(--d, 0.6s) cubic-bezier(0.65, 0, 0.35, 1) var(--t, 0s)
+        forwards,
+      fruit-ink 0.35s ease-out 1s forwards;
+  }
+
+  .fruit-intro [data-fill] {
+    opacity: 0;
+    animation: fruit-fill 0.35s ease-out 1s forwards;
+  }
+
+  @keyframes fruit-draw {
+    to {
+      stroke-dashoffset: 0;
+    }
+  }
+
+  @keyframes fruit-ink {
+    to {
+      stroke: #1d060c;
+    }
+  }
+
+  @keyframes fruit-fill {
+    to {
+      opacity: 1;
+    }
+  }
+
+  @keyframes fruit-intro-out {
+    to {
+      opacity: 0;
+      visibility: hidden;
+    }
+  }
+
+  @keyframes fruit-intro-pop {
+    to {
+      transform: scale(1.08);
+    }
+  }
+
+  html[data-fruit-seen] .fruit-intro {
+    display: none;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .fruit-intro {
+      display: none;
+    }
+  }
+
   /* film grain keeps the large gradients from banding */
   .ambient-backdrop::after {
     content: "";

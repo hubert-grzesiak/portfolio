@@ -57,6 +57,53 @@ Without Cache Components the table uses [three symbols](https://nextjs.org/docs/
 
 Most of this site is `○`. Pages like `/about` and `/blog` render from local modules: the blog index reads posts that Velite compiles from MDX into `#site/content`, a step `next.config.mjs` runs before Next starts compiling. Nothing there reads the request, so Next.js renders each page once and serves the HTML as a file.
 
+<FileTree
+  highlight="app/(home)/blog/[...slug]/page.tsx"
+  collapsed={["app/(home)/about", "app/(home)/case-studies", "app/(home)/versions", "app/api"]}
+  caption="The folders behind that table, abridged. The (home) route group adds no URL segment, [...slug] and [tag] are the two ● routes, and every route file under api/ is ƒ."
+  tree={`
+    app/
+      (home)/
+        layout.tsx
+        page.tsx
+        about/
+          page.tsx
+        blog/
+          page.tsx
+          [...slug]/
+            loading.tsx
+            page.tsx
+        case-studies/
+          page.tsx
+        tags/
+          page.tsx
+          [tag]/
+            page.tsx
+        versions/
+          page.tsx
+      api/
+        [...catchall]/
+          route.ts
+        og/
+          route.tsx
+        openapi.json/
+          route.ts
+        v1/
+          contact/
+            route.ts
+          posts/
+            route.ts
+          profile/
+            route.ts
+          projects/
+            route.ts
+      layout.tsx
+      not-found.tsx
+      sitemap.ts
+    proxy.ts
+`}
+/>
+
 The two `●` routes are the blog posts and the tag pages. Both are dynamic segments and both export `generateStaticParams`:
 
 ```tsx title="app/(home)/blog/[...slug]/page.tsx"
