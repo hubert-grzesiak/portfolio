@@ -308,9 +308,12 @@ button:hover {
   }
 
   /*
-   * One Piece intro (components/v3/shared/FruitIntro.tsx): the Ope Ope no Mi's outline and swirls
-   * draw in a light "sketch" line, then the fruit fills red as the lines ink to dark, then the
-   * overlay fades. pathLength=1 on each path makes stroke-dashoffset 1 -> 0 draw it.
+   * One Piece intro (components/v3/shared/FruitIntro.tsx). Two stacked layers: the light sketch
+   * (pathLength=1, so stroke-dashoffset 1 -> 0 draws each line) and the finished fruit, which fades
+   * in under it. Only the sketch repaints per frame; every other step is opacity/transform, which
+   * the compositor runs smoothly even while the page is still hydrating. The first 0.45 s (JS boot
+   * and hydration, the main-thread-heavy part) only shows a glow and a scale-in, both composited;
+   * the line drawing starts after it.
    */
   .fruit-intro {
     position: fixed;
@@ -320,33 +323,57 @@ button:hover {
     place-items: center;
     background: #030408;
     pointer-events: none;
-    animation: fruit-intro-out 0.4s ease-in 1.5s forwards;
+    will-change: opacity;
+    animation: fruit-fade-out 0.45s cubic-bezier(0.4, 0, 0.2, 1) 2.05s forwards;
   }
 
-  .fruit-intro__fruit {
+  .fruit-intro__stage {
+    position: relative;
     width: min(42vw, 190px);
-    height: auto;
-    animation: fruit-intro-pop 0.4s ease-in 1.5s forwards;
+    aspect-ratio: 1;
+    will-change: transform;
+    animation:
+      fruit-intro-in 0.5s cubic-bezier(0.22, 1, 0.36, 1) both,
+      fruit-intro-pop 0.45s cubic-bezier(0.4, 0, 0.2, 1) 2.05s forwards;
+  }
+
+  /* soft glow that carries the first half second */
+  .fruit-intro__stage::before {
+    content: "";
+    position: absolute;
+    inset: -35%;
+    background: radial-gradient(
+      closest-side,
+      rgb(255 80 120 / 0.22),
+      transparent
+    );
+    will-change: opacity;
+    animation: fruit-fade-in 0.6s ease-out both;
+  }
+
+  .fruit-intro__final,
+  .fruit-intro__sketch {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    will-change: opacity;
+  }
+
+  .fruit-intro__final {
+    opacity: 0;
+    animation: fruit-fade-in 0.45s cubic-bezier(0.4, 0, 0.2, 1) 1.5s forwards;
+  }
+
+  .fruit-intro__sketch {
+    animation: fruit-fade-out 0.35s cubic-bezier(0.4, 0, 0.2, 1) 1.65s forwards;
   }
 
   .fruit-intro [data-draw] {
     stroke-dasharray: 1;
     stroke-dashoffset: 1;
-    animation: fruit-draw var(--d, 0.6s) cubic-bezier(0.65, 0, 0.35, 1)
+    animation: fruit-draw var(--d, 0.6s) cubic-bezier(0.45, 0, 0.25, 1)
       var(--t, 0s) forwards;
-  }
-
-  .fruit-intro [data-draw]:not([data-stem]) {
-    stroke: #f4d3db;
-    animation:
-      fruit-draw var(--d, 0.6s) cubic-bezier(0.65, 0, 0.35, 1) var(--t, 0s)
-        forwards,
-      fruit-ink 0.35s ease-out 1s forwards;
-  }
-
-  .fruit-intro [data-fill] {
-    opacity: 0;
-    animation: fruit-fill 0.35s ease-out 1s forwards;
   }
 
   @keyframes fruit-draw {
@@ -355,28 +382,29 @@ button:hover {
     }
   }
 
-  @keyframes fruit-ink {
-    to {
-      stroke: #1d060c;
-    }
-  }
-
-  @keyframes fruit-fill {
+  @keyframes fruit-fade-in {
     to {
       opacity: 1;
     }
   }
 
-  @keyframes fruit-intro-out {
+  @keyframes fruit-fade-out {
     to {
       opacity: 0;
       visibility: hidden;
     }
   }
 
+  @keyframes fruit-intro-in {
+    from {
+      opacity: 0;
+      transform: scale(0.9);
+    }
+  }
+
   @keyframes fruit-intro-pop {
     to {
-      transform: scale(1.08);
+      transform: scale(1.06);
     }
   }
 

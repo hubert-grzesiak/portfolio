@@ -14,7 +14,7 @@ import { useEffect, useId, useRef, useState } from "react";
 const DRAW = 1100; // ms per letter outline
 const STAGGER = 70; // ms between letters
 const WIPE = 650; // ms for the fill to flood in
-const INTRO_WAIT = 1700; // the first-visit FruitIntro overlay covers the page this long
+const INTRO_WAIT = 2300; // the first-visit FruitIntro overlay covers the page this long
 
 // The resting look (server HTML, reduced motion, and after the draw): tinted fill + thin outline.
 // The SVG overlay below draws exactly this, then is removed so the heading text is not duplicated.

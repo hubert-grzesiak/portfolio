@@ -81,7 +81,8 @@ export const GlassOrb = ({
 /**
  * A small nod to One Piece: the Ope Ope no Mi, drawn like the anime design (inked outline, swirl
  * curls, T-shaped stem) on a 200x200 grid. `detail={false}` drops the swirls for tiny icons;
- * `intro` adds the hooks the FruitIntro CSS uses to draw the lines and then fill the fruit.
+ * `intro` renders only the light "sketch" lines with the hooks FruitIntro's CSS uses to draw them
+ * (no fills, masks or gradients, so every frame of the draw is a cheap repaint).
  */
 export const DevilFruit = ({
   className,
@@ -98,7 +99,7 @@ export const DevilFruit = ({
           style: { "--t": `${t}s`, "--d": `${d}s` } as CSSProperties,
         } as const)
       : {};
-  const ink = "#1d060c";
+  const ink = intro ? "#f4d3db" : "#1d060c";
 
   return (
     <svg
@@ -122,7 +123,8 @@ export const DevilFruit = ({
         </mask>
       </defs>
 
-      <g clipPath={`url(#${id}-clip)`} {...(intro ? { "data-fill": "" } : {})}>
+      {!intro && (
+      <g clipPath={`url(#${id}-clip)`}>
         <path d={HEART} fill={`url(#${id}-body)`} />
         <path d={HEART} fill="#7d1a2e" mask={`url(#${id}-shade)`} />
         <ellipse
@@ -135,6 +137,7 @@ export const DevilFruit = ({
           transform="rotate(-35 66 66)"
         />
       </g>
+      )}
 
       {detail && (
         <g
@@ -145,7 +148,7 @@ export const DevilFruit = ({
           strokeLinecap="round"
         >
           {SWIRLS.map((d, i) => (
-            <path key={i} d={d} {...draw(0.3 + i * 0.022, 0.5)} />
+            <path key={i} d={d} {...draw(0.7 + i * 0.012, 0.5)} />
           ))}
         </g>
       )}
@@ -156,17 +159,18 @@ export const DevilFruit = ({
         stroke={ink}
         strokeWidth="2.4"
         strokeLinejoin="round"
-        {...draw(0.05, 0.75)}
+        {...draw(0.55, 0.7)}
       />
-      <path
-        d={STEM}
-        fill="none"
-        stroke={ink}
-        strokeWidth="7.5"
-        strokeLinecap="round"
-        strokeLinejoin="round"
-        {...draw(0.55, 0.5)}
-      />
+      {!intro && (
+        <path
+          d={STEM}
+          fill="none"
+          stroke={ink}
+          strokeWidth="7.5"
+          strokeLinecap="round"
+          strokeLinejoin="round"
+        />
+      )}
       <path
         d={STEM}
         fill="none"
@@ -174,8 +178,7 @@ export const DevilFruit = ({
         strokeWidth="4.5"
         strokeLinecap="round"
         strokeLinejoin="round"
-        {...draw(0.55, 0.5)}
-        data-stem=""
+        {...draw(0.95, 0.55)}
       />
     </svg>
   );
