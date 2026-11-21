@@ -1,15 +1,6 @@
-import "@styles/globals.css";
-import "@styles/Post.css";
 import type { Metadata } from "next";
-import { Analytics } from "@vercel/analytics/react";
-import { Poppins } from "next/font/google";
-import { cn } from "@lib/utils";
-import { Toaster } from "@/components/ui/sonner";
-import { SpeedInsights } from "@vercel/speed-insights/next";
-import { Providers } from "@app/providers";
 import RouteAwareFooter from "@components/shared/RouteAwareFooter";
 import RouteAwareNav from "@components/shared/RouteAwareNav";
-import LiquidGlassFilters from "@components/v3/shared/LiquidGlassFilters";
 
 export const metadata: Metadata = {
   title: "Hubert Grzesiak - Frontend Developer | React, Next.js",
@@ -26,28 +17,17 @@ export const metadata: Metadata = {
     "Core Web Vitals",
     "web development portfolio",
   ],
-  robots: {
-    index: true,
-    follow: true,
-    googleBot: {
-      index: true,
-      follow: true,
-      "max-video-preview": -1,
-      "max-image-preview": "large",
-      "max-snippet": -1,
-    },
-  },
   twitter: {
     card: "summary_large_image",
     site: "@HubertGrzesiak",
   },
+  // Pages without their own openGraph inherit this object as is, so title and
+  // description are left out (Next fills them from the page's metadata) and
+  // "./" resolves against each page's pathname.
   openGraph: {
-    title: "Hubert Grzesiak - Frontend Developer",
-    description:
-      "I'm Hubert Grzesiak, a passionate Frontend Developer specializing in React.js, Tailwind CSS, Next.js, and Web Performance. Check out my portfolio and case studies.",
     type: "website",
     locale: "en_US",
-    url: "https://hubertgrzesiak.com",
+    url: "./",
     siteName: "Hubert Grzesiak",
     images: "https://hubertgrzesiak.com/opengraph-image.png",
   },
@@ -56,11 +36,6 @@ export const metadata: Metadata = {
     apple: "/apple-touch-icon.png",
   },
 };
-
-export const poppins = Poppins({
-  subsets: ["latin"],
-  weight: ["400"],
-});
 
 const jsonLd = {
   "@context": "https://schema.org",
@@ -88,40 +63,23 @@ const jsonLd = {
       publisher: {
         "@id": "https://hubertgrzesiak.com/#person",
       },
-      inLanguage: "pl-PL",
+      inLanguage: "en-US",
     },
   ],
 };
 
-const RootLayout = ({ children }: { children: React.ReactNode }) => {
+const HomeLayout = ({ children }: { children: React.ReactNode }) => {
   return (
-    <html
-      lang="pl"
-      className="dark"
-      style={{ colorScheme: "dark" }}
-      suppressHydrationWarning
-    >
-      <head>
-        <link rel="describedby" href="/llms.txt" />
-        <link rel="sitemap" type="application/xml" href="/sitemap.xml" />
-        <script
-          type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
-        />
-      </head>
-      <body className={cn(poppins.className, "antialiased")}>
-        <LiquidGlassFilters />
-        <Providers>
-          <RouteAwareNav />
-          {children}
-        </Providers>
-        <Analytics />
-        <SpeedInsights />
-        <Toaster />
-        <RouteAwareFooter />
-      </body>
-    </html>
+    <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+      />
+      <RouteAwareNav />
+      {children}
+      <RouteAwareFooter />
+    </>
   );
 };
 
-export default RootLayout;
+export default HomeLayout;

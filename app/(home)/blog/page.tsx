@@ -27,6 +27,7 @@ export const metadata: Metadata = {
       "Explore in-depth technical articles, tutorials, and practical insights on modern web development, React, Next.js, and web performance by Hubert Grzesiak.",
     type: "website",
     url: "https://hubertgrzesiak.com/blog",
+    images: "/opengraph-image.png",
   },
 };
 

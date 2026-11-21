@@ -91,6 +91,7 @@ const ContactForm = ({
         </label>
         <input
           id="contact-name"
+          maxLength={100}
           className={inputClassName}
           autoComplete="name"
           {...register("name", { required: "Name is required" })}
@@ -106,6 +107,7 @@ const ContactForm = ({
         </label>
         <input
           id="contact-email"
+          maxLength={254}
           type="email"
           className={inputClassName}
           autoComplete="email"
@@ -128,6 +130,7 @@ const ContactForm = ({
         </label>
         <textarea
           id="contact-message"
+          maxLength={5000}
           className={textAreaClassName}
           {...register("message", { required: "Message is required" })}
         />
@@ -144,6 +147,7 @@ const ContactForm = ({
         </label>
         <input
           id="contact-subject"
+          maxLength={200}
           className={inputClassName}
           placeholder="Phone number, email, LinkedIn..."
           {...register("subject", {
@@ -157,8 +161,9 @@ const ContactForm = ({
         )}
       </div>
 
-      <div className="pointer-events-none absolute -z-50 opacity-0">
-        <label htmlFor="confirmEmail">Confirm Email</label>
+      {/* Honeypot: hidden from assistive tech and autofill so real visitors never fill it */}
+      <div className="pointer-events-none absolute -z-50 opacity-0" aria-hidden="true">
+        <label htmlFor="confirmEmail">Leave this field empty</label>
         <input
           id="confirmEmail"
           type="text"

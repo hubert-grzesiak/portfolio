@@ -35,17 +35,35 @@ const cloudinaryVideo = (
 ) =>
   `https://res.cloudinary.com/dibzgjsiw/video/upload/f_auto,q_auto:${quality},vc_auto,w_${width}/${path}.mp4`;
 
+const cloudinaryPoster = (path: string, width = 1100) =>
+  `https://res.cloudinary.com/dibzgjsiw/video/upload/so_0,f_auto,q_auto,w_${width}/${path}.jpg`;
+
+const clips = {
+  journey: "v1780251698/journey_tcbbsr",
+  reading: "v1780251695/reading_btzyaz",
+  work: "v1780251693/work_udoefh",
+  flowers: "v1780251687/flowers_iib85i",
+};
+
 const videos = {
-  heroMobile: cloudinaryVideo("v1780432001/Heroo_hodcrs", 1600, "best"),
-  heroDesktop: cloudinaryVideo("v1780432001/Heroo_hodcrs", 2560, "best"),
-  journey: cloudinaryVideo("v1780251698/journey_tcbbsr", 1600),
-  reading: cloudinaryVideo("v1780251695/reading_btzyaz", 1100),
-  work: cloudinaryVideo("v1780251693/work_udoefh", 1100),
-  flowers: cloudinaryVideo("v1780251687/flowers_iib85i", 1100),
+  heroMobile: cloudinaryVideo("v1780432001/Heroo_hodcrs", 1080, "good"),
+  heroDesktop: cloudinaryVideo("v1780432001/Heroo_hodcrs", 1920, "good"),
+  journey: cloudinaryVideo(clips.journey, 1600),
+  reading: cloudinaryVideo(clips.reading, 1100),
+  work: cloudinaryVideo(clips.work, 1100),
+  flowers: cloudinaryVideo(clips.flowers, 1100),
+};
+
+// First frames: shown while a clip loads or stays paused for reduced motion.
+const posters = {
+  journey: cloudinaryPoster(clips.journey, 1600),
+  reading: cloudinaryPoster(clips.reading),
+  work: cloudinaryPoster(clips.work),
+  flowers: cloudinaryPoster(clips.flowers),
 };
 
 const heroVideoPlaceholder =
-  "https://res.cloudinary.com/dibzgjsiw/image/upload/v1780432806/placeholder_1_1_h24mum.png";
+  "https://res.cloudinary.com/dibzgjsiw/image/upload/f_auto,q_auto/v1780432806/placeholder_1_1_h24mum.png";
 
 const services = [
   {
@@ -55,6 +73,7 @@ const services = [
       "Responsive React and Next.js applications with polished interfaces, practical backend integrations, and clean production architecture.",
     icon: Code2,
     video: videos.work,
+    poster: posters.work,
   },
   {
     title: "SEO and Web Optimization",
@@ -63,6 +82,7 @@ const services = [
       "Core Web Vitals, technical SEO, loading strategy, analytics, and content structure improvements that help websites rank and convert.",
     icon: Gauge,
     video: videos.reading,
+    poster: posters.reading,
   },
   {
     title: "AI Automations",
@@ -71,6 +91,7 @@ const services = [
       "Useful AI workflows for websites and teams: auto-generated blog systems, chatbots, intelligent search, and custom content tools.",
     icon: Bot,
     video: videos.flowers,
+    poster: posters.flowers,
   },
 ];
 
@@ -136,9 +157,11 @@ const opinions: Array<{
 
 const GlassVideo = ({
   src,
+  poster,
   className,
 }: {
   src: string;
+  poster?: string;
   className?: string;
 }) => (
   <div
@@ -147,6 +170,7 @@ const GlassVideo = ({
     <LazyVideo
       className="h-full w-full object-cover"
       src={src}
+      poster={poster}
       preload="none"
     />
   </div>
@@ -176,8 +200,12 @@ const HomePage = () => {
 
         <V3Navbar inHero />
 
-        <Reveal className="relative z-10 mx-auto flex w-full max-w-[1120px] flex-1 -translate-y-[4svh] flex-col items-center justify-center px-5 py-10 text-center sm:-translate-y-[5svh] sm:py-14 lg:-translate-y-[6svh]">
-          <p className="mb-5 text-[12px] leading-none font-semibold tracking-[0.22em] text-white/55 uppercase">
+        {/* initial={false}: above-the-fold content must be visible in the SSR HTML (LCP). */}
+        <Reveal
+          initial={false}
+          className="relative z-10 mx-auto flex w-full max-w-[1120px] flex-1 -translate-y-[4svh] flex-col items-center justify-center px-5 py-10 text-center sm:-translate-y-[5svh] sm:py-14 lg:-translate-y-[6svh]"
+        >
+          <p className="mb-5 text-[12px] leading-none font-semibold tracking-[0.22em] text-white/60 uppercase">
             Frontend developer
           </p>
           <h1
@@ -194,6 +222,7 @@ const HomePage = () => {
         </Reveal>
 
         <Reveal
+          initial={false}
           delay={0.08}
           className="relative z-10 flex justify-center gap-3 pb-8"
           aria-label="Social links"
@@ -238,7 +267,7 @@ const HomePage = () => {
         id="about"
       >
         <Reveal className="mx-auto max-w-[1120px]">
-          <p className="mb-6 text-[12px] leading-none font-semibold tracking-[0.22em] text-white/38 uppercase">
+          <p className="mb-6 text-[12px] leading-none font-semibold tracking-[0.22em] text-white/60 uppercase">
             About
           </p>
           <h2 className="max-w-[1020px] text-[40px] leading-[1.08] font-normal text-white sm:text-[32px] lg:text-[40px]">
@@ -253,10 +282,14 @@ const HomePage = () => {
         aria-labelledby="approach-title"
       >
         <Reveal className="mx-auto max-w-[1120px]">
-          <GlassVideo src={videos.journey} className="aspect-video" />
+          <GlassVideo
+            src={videos.journey}
+            poster={posters.journey}
+            className="aspect-video"
+          />
           <div className="mt-6 grid gap-5 lg:grid-cols-[0.8fr_1.2fr]">
             <div className="rounded-[24px] border border-white/12 bg-white/[0.04] p-6 backdrop-blur-md">
-              <p className="mb-3 text-[12px] leading-none font-semibold tracking-[0.18em] text-white/42 uppercase">
+              <p className="mb-3 text-[12px] leading-none font-semibold tracking-[0.18em] text-white/60 uppercase">
                 Approach
               </p>
               <h2
@@ -287,7 +320,7 @@ const HomePage = () => {
             >
               Skills I use to ship.
             </h2>
-            <p className="max-w-[420px] text-[14px] leading-6 text-white/52">
+            <p className="max-w-[420px] text-[14px] leading-6 text-white/60">
               A practical stack for modern products, from interface work to
               backend integrations and iteration.
             </p>
@@ -318,7 +351,7 @@ const HomePage = () => {
             <h2 className="text-[34px] leading-tight font-medium sm:text-[48px]">
               What I do
             </h2>
-            <span className="text-[14px] font-medium text-white/42">
+            <span className="text-[14px] font-medium text-white/60">
               Three focused services
             </span>
           </div>
@@ -338,6 +371,7 @@ const HomePage = () => {
                       <LazyVideo
                         className="h-full w-full object-cover transition-transform duration-700 hover:scale-105"
                         src={service.video}
+                        poster={service.poster}
                         preload="none"
                         rootMargin="360px 0px"
                       />
@@ -345,7 +379,7 @@ const HomePage = () => {
                     </div>
                     <div className="p-6">
                       <div className="mb-6 flex items-center justify-between gap-4">
-                        <span className="text-[12px] leading-none font-semibold tracking-[0.18em] text-white/42 uppercase">
+                        <span className="text-[12px] leading-none font-semibold tracking-[0.18em] text-white/60 uppercase">
                           {service.tag}
                         </span>
                         <span className="grid h-10 w-10 place-items-center rounded-full border border-white/12 bg-white/[0.05]">
@@ -373,7 +407,7 @@ const HomePage = () => {
             <h2 className="text-[34px] leading-tight font-medium sm:text-[48px]">
               Work experience, aligned.
             </h2>
-            <p className="max-w-[620px] text-[15px] leading-7 text-white/58">
+            <p className="max-w-[620px] text-[15px] leading-7 text-white/60">
               A clean view of roles and milestones without animated layout
               shifts, built for quick scanning.
             </p>
@@ -386,14 +420,14 @@ const HomePage = () => {
               >
                 <div className="mb-6 flex items-start justify-between gap-4">
                   <div>
-                    <p className="mb-2 text-[12px] leading-none font-semibold tracking-[0.18em] text-white/38 uppercase">
+                    <p className="mb-2 text-[12px] leading-none font-semibold tracking-[0.18em] text-white/60 uppercase">
                       0{index + 1}
                     </p>
                     <h3 className="text-[24px] leading-tight font-medium">
                       {item.company}
                     </h3>
                   </div>
-                  <span className="rounded-full border border-white/12 px-3 py-1 text-[12px] text-white/52">
+                  <span className="rounded-full border border-white/12 px-3 py-1 text-[12px] text-white/60">
                     {item.period}
                   </span>
                 </div>
@@ -443,7 +477,7 @@ const HomePage = () => {
             <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_75%_82%,rgba(65,108,234,0.32),transparent_34%),radial-gradient(circle_at_10%_0%,rgba(255,255,255,0.08),transparent_32%)]" />
             <div className="relative z-[1] flex flex-col justify-between gap-8 p-7 sm:p-10 lg:p-11">
               <div>
-                <p className="mb-4 text-[12px] leading-none font-semibold tracking-[0.18em] text-white/48 uppercase">
+                <p className="mb-4 text-[12px] leading-none font-semibold tracking-[0.18em] text-white/60 uppercase">
                   Restly
                 </p>
                 <h3 className="max-w-[480px] text-[38px] leading-[1.08] font-medium text-white sm:text-[32px]">
@@ -483,6 +517,7 @@ const HomePage = () => {
               <Image
                 src={restlyMobileImage}
                 alt="Restly mobile interface"
+                sizes="140px"
                 className="relative z-[3] h-auto w-[22%] max-w-[140px] -translate-x-8 translate-y-2 drop-shadow-2xl"
                 priority={false}
               />
@@ -515,13 +550,14 @@ const HomePage = () => {
                   <Image
                     src={opinion.image}
                     alt={opinion.name}
+                    sizes="48px"
                     className="h-12 w-12 rounded-full object-cover"
                   />
                   <div>
                     <p className="leading-5 font-semibold text-white">
                       {opinion.name}
                     </p>
-                    <p className="text-[13px] leading-5 text-white/46">
+                    <p className="text-[13px] leading-5 text-white/60">
                       {opinion.role}
                     </p>
                   </div>

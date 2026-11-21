@@ -17,6 +17,7 @@ export const metadata: Metadata = {
 const Resume = () => {
   return (
     <main className="kontener mx-auto text-sm lg:text-base">
+      <h1 className="sr-only">Hubert Grzesiak - Resume</h1>
       <div className="links">
         <div className="left-links">
           <div className="relative h-[60px] w-[60px] lg:h-[72px] lg:w-[72px]">
@@ -24,7 +25,7 @@ const Resume = () => {
               src="https://res.cloudinary.com/dev6yhoh3/image/upload/v1690395297/assets/facebook-icon_h5ycdi.png"
               width={60}
               height={60}
-              alt="facebook"
+              alt=""
             />
           </div>
           <div className="loupe-job">
@@ -33,7 +34,7 @@ const Resume = () => {
                 width={24}
                 height={24}
                 src="https://res.cloudinary.com/dev6yhoh3/image/upload/v1690395297/assets/loupe_jwz11k.png"
-                alt="loupe"
+                alt=""
               />
             </div>
             <span className="job-title">Web Dev</span>
@@ -47,7 +48,7 @@ const Resume = () => {
                 src="https://res.cloudinary.com/dev6yhoh3/image/upload/v1723471058/portfolio/3D402557-DD54-4F55-87A2-4194940B68FC_1_201_a_fz9tge.jpg"
                 width={50}
                 height={50}
-                alt="picture"
+                alt="Hubert Grzesiak"
                 className="shrink-0 rounded-full object-cover"
               />
             </div>
@@ -86,14 +87,14 @@ const Resume = () => {
       <div className="content flex flex-col-reverse justify-between lg:flex-row lg:gap-4">
         <div className="whole-left-content-container">
           <div className="left-content">
-            <div className="left-content-main-text">Programming Languages</div>
+            <h2 className="left-content-main-text">Programming Languages</h2>
             <div className="languages">
               <p>JavaScript / TypeScript</p>
               <p>Java</p>
               <p>HTML / CSS / SQL</p>
             </div>
             <Divider className={"my-[25px]"} />
-            <div className="left-content-main-text">Technologies</div>
+            <h2 className="left-content-main-text">Technologies</h2>
             <div className="languages">
               <p>React</p>
               <p>Next.js</p>
@@ -104,7 +105,7 @@ const Resume = () => {
             </div>
           </div>
           <div className="left-content">
-            <div className="left-content-main-text">Soft Skills</div>
+            <h2 className="left-content-main-text">Soft Skills</h2>
             <div className="languages">
               <p>Humility</p>
               <p>Teamwork</p>
@@ -119,7 +120,7 @@ const Resume = () => {
                   src="https://res.cloudinary.com/dev6yhoh3/image/upload/v1723471058/portfolio/3D402557-DD54-4F55-87A2-4194940B68FC_1_201_a_fz9tge.jpg"
                   width={70}
                   height={70}
-                  alt="picture"
+                  alt="Hubert Grzesiak"
                   className="shrink-0 rounded-full object-cover"
                 />
               </div>
@@ -141,24 +142,34 @@ const Resume = () => {
               </a>
             </div>
           </div>
+          <h2 className="sr-only">Experience</h2>
+          {/* shortcut: no Certifier or freelance logo in the repo, so both reuse the site logo; swap in real logos when added. */}
           <Post
-            company="Helpfind"
-            jobTitle="Junior Frontend Developer"
-            date="2024 - now"
-            description="I am responsible for creating websites and web applications. I work with technologies such as React.js, Next.js, and Tailwind CSS. I am also responsible for creating the company's website and implementing new functionalities."
-            image="https://res.cloudinary.com/dev6yhoh3/image/upload/v1723475223/portfolio/helpfind-logo_trnuzu.jpg"
+            company="Certifier"
+            jobTitle="Frontend Developer"
+            date="August 2025 - now"
+            description="Building product interfaces with attention to performance, accessibility, and maintainable frontend architecture."
+            image="/images/logo-black.png"
+            imageClassName="rounded-full"
+          />
+          <Post
+            company="Freelance"
+            jobTitle="Web Developer"
+            date="January 2025 - July 2025"
+            description="Delivered websites and applications for clients using React, Next.js, Tailwind CSS, and pragmatic backend integrations."
+            image="/images/logo-black.png"
             imageClassName="rounded-full"
           />
           <Post
             company="Helpfind"
-            jobTitle="Intern Frontend Developer"
-            date="2023 - 2024"
-            description="I was responsible for creating websites and web applications. I worked with technologies such as React.js, Next.js, and Tailwind CSS. I was also responsible for creating the company's website and implementing new functionalities."
+            jobTitle="Frontend Developer"
+            date="January 2023 - January 2025"
+            description="Worked on user-facing web experiences, reusable UI, and frontend delivery in a collaborative product environment."
             image="https://res.cloudinary.com/dev6yhoh3/image/upload/v1723475223/portfolio/helpfind-logo_trnuzu.jpg"
             imageClassName="rounded-full"
           />
           <div className="education">
-            <p className="education-title">Education</p>
+            <h2 className="education-title">Education</h2>
             <div className="education-data">
               <p>University Degree in Computer Science</p>
               <p>Faculty of Computer Science & Engineering</p>
@@ -166,7 +177,7 @@ const Resume = () => {
             </div>
           </div>
           <div className="education">
-            <p className="education-title">Hobby</p>
+            <h2 className="education-title">Hobby</h2>
             <div className="education-data">
               <p>
                 I am interested in creating websites with the latest

@@ -1,7 +1,7 @@
 import Image from "next/image";
 import * as runtime from "react/jsx-runtime";
 import { Callout } from "./Callout";
-import { CompareDemo } from "./CompareDemo";
+import { CompareDemo } from "./CompareDemoLazy";
 
 const useMDXComponent = (code: string) => {
   const fn = new Function(code);

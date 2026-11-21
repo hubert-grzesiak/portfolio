@@ -8,8 +8,6 @@ import { siteConfig } from "@/config/site";
 import { Tag } from "@components/blog/Tag";
 import { calculateReadingTime } from "@/lib/utils";
 import { ClientSideTableOfContents } from "./ClientSideTableOfContents";
-// import { cache } from "react";
-// import { increment } from "@db/actions";
 
 interface PostPageProps {
   params: Promise<{

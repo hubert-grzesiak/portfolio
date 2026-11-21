@@ -1,7 +1,25 @@
 import { NextRequest } from "next/server";
-import { Resend } from "resend";
+import { CONTACT_MAX, cleanEmail, cleanText, sendContactEmail } from "@lib/contact";
 
+// Must match ContactSubmission.serviceType in public/openapi.json.
+const SERVICE_TYPES = ["frontend_development", "performance_audit", "consultation", "general_inquiry"];
+
+// shortcut: no server-side rate limit; add a Vercel Firewall rate-limit rule for POST /api/v1/contact and server-action POSTs if spam appears
 export async function POST(request: NextRequest) {
+  // Requiring JSON forces a CORS preflight, so third-party pages cannot make visitors' browsers post here.
+  if (!request.headers.get("content-type")?.toLowerCase().startsWith("application/json")) {
+    return Response.json(
+      {
+        error: {
+          code: "UNSUPPORTED_MEDIA_TYPE",
+          message: "Content-Type must be application/json.",
+          resolution: "Send a JSON body with the header Content-Type: application/json.",
+        },
+      },
+      { status: 415, headers: { "Content-Type": "application/json" } }
+    );
+  }
+
   let body: any;
 
   try {
@@ -19,14 +37,13 @@ export async function POST(request: NextRequest) {
     );
   }
 
-  const { name, email, message, serviceType } = body || {};
-
-  if (!name || typeof name !== "string" || name.trim().length < 2) {
+  const name = cleanText(body?.name, CONTACT_MAX.name, 2);
+  if (!name) {
     return Response.json(
       {
         error: {
           code: "INVALID_NAME",
-          message: "The 'name' field is required and must have at least 2 characters.",
+          message: `The 'name' field is required and must have 2-${CONTACT_MAX.name} characters.`,
           resolution: "Provide a valid 'name' in the request payload.",
         },
       },
@@ -34,8 +51,8 @@ export async function POST(request: NextRequest) {
     );
   }
 
-  const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-  if (!email || typeof email !== "string" || !emailRegex.test(email.trim())) {
+  const email = cleanEmail(body?.email);
+  if (!email) {
     return Response.json(
       {
         error: {
@@ -48,12 +65,13 @@ export async function POST(request: NextRequest) {
     );
   }
 
-  if (!message || typeof message !== "string" || message.trim().length < 10) {
+  const message = cleanText(body?.message, CONTACT_MAX.message, 10);
+  if (!message) {
     return Response.json(
       {
         error: {
           code: "INVALID_MESSAGE",
-          message: "The 'message' field is required and must have at least 10 characters.",
+          message: `The 'message' field is required and must have 10-${CONTACT_MAX.message} characters.`,
           resolution: "Provide a descriptive 'message' explaining your inquiry.",
         },
       },
@@ -61,25 +79,35 @@ export async function POST(request: NextRequest) {
     );
   }
 
+  const serviceType = body?.serviceType ?? "general_inquiry";
+  if (!SERVICE_TYPES.includes(serviceType)) {
+    return Response.json(
+      {
+        error: {
+          code: "INVALID_SERVICE_TYPE",
+          message: `The 'serviceType' field must be one of: ${SERVICE_TYPES.join(", ")}.`,
+          resolution: "Omit 'serviceType' or use one of the allowed values.",
+        },
+      },
+      { status: 400, headers: { "Content-Type": "application/json" } }
+    );
+  }
+
   try {
-    const resendApiKey = process.env.RESEND_API_KEY;
-    if (resendApiKey) {
-      const resend = new Resend(resendApiKey);
-      await resend.emails.send({
-        from: "onboarding@resend.dev",
-        to: "hubertgrzesiak.dev@gmail.com",
-        replyTo: email.trim(),
-        subject: `[API Inquiry] From ${name.trim()} (${serviceType || "general"})`,
-        html: `
-          <div style="font-family: sans-serif; font-size: 16px; color: #333;">
-            <h2>New Inquiry via Developer API</h2>
-            <p><strong>From:</strong> ${name.trim()}</p>
-            <p><strong>Email:</strong> ${email.trim()}</p>
-            <p><strong>Service Type:</strong> ${serviceType || "general_inquiry"}</p>
-            <hr />
-            <p style="white-space: pre-wrap;">${message.trim()}</p>
-          </div>
-        `,
+    // Honeypot (same hidden field as the site forms): bots get the normal reply, but no email is sent.
+    if (!body?.confirmEmail) {
+      await sendContactEmail({
+        replyTo: email,
+        subject: `[API Inquiry] From ${name} (${serviceType})`,
+        text: [
+          "New Inquiry via Developer API",
+          "",
+          `From: ${name}`,
+          `Email: ${email}`,
+          `Service Type: ${serviceType}`,
+          "",
+          message,
+        ].join("\n"),
       });
     }
 

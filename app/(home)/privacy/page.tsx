@@ -15,6 +15,7 @@ export const metadata: Metadata = {
       "Privacy Policy for hubertgrzesiak.com. Learn how personal data and contact inquiries are collected and handled.",
     url: "https://hubertgrzesiak.com/privacy",
     type: "website",
+    images: "/opengraph-image.png",
   },
 };
 

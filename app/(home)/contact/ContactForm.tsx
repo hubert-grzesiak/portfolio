@@ -69,6 +69,7 @@ const ContactForm: React.FC = () => {
         </Label>
         <Input
           id="name"
+          maxLength={100}
           className="h-[80px] rounded-[20px]"
           {...register("name", { required: "Name is required" })}
         />
@@ -89,6 +90,7 @@ const ContactForm: React.FC = () => {
         </Label>
         <Input
           id="email"
+          maxLength={254}
           type="email"
           className="h-[80px] rounded-[20px]"
           {...register("email", {
@@ -116,6 +118,7 @@ const ContactForm: React.FC = () => {
         </Label>
         <Textarea
           id="message"
+          maxLength={5000}
           className="min-h-[150px] rounded-[20px]"
           {...register("message", { required: "Message is required" })}
         />
@@ -145,6 +148,7 @@ const ContactForm: React.FC = () => {
         </Label>
         <Input
           id="contact_type"
+          maxLength={200}
           className="h-[80px] rounded-[20px]"
           {...register("subject", { required: "Subject is required" })}
         />
@@ -156,8 +160,8 @@ const ContactForm: React.FC = () => {
       </div>
 
       {/* HONEYPOT - Hidden field to trap bots */}
-      <div className="absolute opacity-0 -z-50 select-none pointer-events-none">
-        <label htmlFor="confirmEmail">Confirm Email</label>
+      <div className="absolute opacity-0 -z-50 select-none pointer-events-none" aria-hidden="true">
+        <label htmlFor="confirmEmail">Leave this field empty</label>
         <input
           id="confirmEmail"
           type="text"

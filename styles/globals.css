@@ -331,9 +331,6 @@ body {
   }
 }
 
-.theme-toggle > svg {
-  @apply h-6 w-6;
-}
 
 .contact-modal-content {
   z-index: 1100;

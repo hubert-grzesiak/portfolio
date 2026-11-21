@@ -17,6 +17,7 @@ export const metadata: Metadata = {
       "Learn about Hubert Grzesiak's background as a Frontend Developer, core engineering principles, performance focus, and approach to building modern React and Next.js applications.",
     url: "https://hubertgrzesiak.com/about",
     type: "profile",
+    images: "/opengraph-image.png",
   },
 };
 

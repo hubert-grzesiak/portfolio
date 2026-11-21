@@ -2,7 +2,7 @@ import Typography from "@components/shared/Typography";
 import { cn } from "@lib/utils";
 import Image, { StaticImageData } from "next/image";
 import React, { ComponentPropsWithoutRef } from "react";
-import restlyImageDesktop from "../../public/images/projects/restly.svg";
+import restlyImageDesktop from "../../public/images/projects/restly.png";
 import Link from "next/link";
 
 interface ProjectCardProps extends ComponentPropsWithoutRef<"div"> {
@@ -38,6 +38,7 @@ const ProjectCard = ({
         <Image
           src={image}
           alt={`${title} image`}
+          sizes="(min-width: 768px) 443px, 278px"
           className="h-[165px] w-[278px] md:h-[258px] md:w-[443px] xl:h-[263px]"
         />
       </div>

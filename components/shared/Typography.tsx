@@ -24,13 +24,15 @@ const typography = cva("font-poppins", {
 interface TypographyProps extends VariantProps<typeof typography> {
   children?: React.ReactNode;
   className?: string;
-  as?: keyof JSX.IntrinsicElements;
+  as?: React.ElementType;
 }
 
 const Typography: React.FC<
   TypographyProps & React.ComponentPropsWithoutRef<any>
-> = ({ children, className, variant, as = "p", ...props }) => {
-  const Component = as;
+> = ({ children, className, variant, as, ...props }) => {
+  // Heading variants render their own heading element unless `as` says otherwise.
+  const Component =
+    as ?? (variant === "h1" || variant === "h2" || variant === "h3" ? variant : "p");
   const classes = clsx(typography({ variant }), className);
 
   return (

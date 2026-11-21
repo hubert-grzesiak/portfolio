@@ -17,6 +17,7 @@ export const metadata: Metadata = {
       "Explore in-depth case studies and web development projects by Hubert Grzesiak, demonstrating expertise in React, Next.js, database integration, and UI/UX engineering.",
     type: "website",
     url: "https://hubertgrzesiak.com/case-studies",
+    images: "/opengraph-image.png",
   },
 };
 

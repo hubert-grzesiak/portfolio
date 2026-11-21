@@ -1,7 +1,6 @@
 "use client";
 import { cn } from "@/lib/utils";
 import Typography from "@components/shared/Typography";
-import { motion } from "framer-motion";
 import { AuroraBackground } from "@components/ui/aurora-background";
 
 export function AuroraBackgroundDemo({
@@ -15,16 +14,7 @@ export function AuroraBackgroundDemo({
 }) {
   return (
     <AuroraBackground>
-      <motion.div
-        initial={{ opacity: 0.0, y: 40 }}
-        whileInView={{ opacity: 1, y: 0 }}
-        transition={{
-          delay: 0.3,
-          duration: 0.8,
-          ease: "easeInOut",
-        }}
-        className="relative flex flex-col items-center justify-center"
-      >
+      <div className="relative flex flex-col items-center justify-center">
         <section
           className={cn(
             "w-full overflow-hidden px-6 pt-[72px] md:pt-[186px]",
@@ -49,7 +39,7 @@ export function AuroraBackgroundDemo({
             ) : null}
           </div>
         </section>
-      </motion.div>
+      </div>
     </AuroraBackground>
   );
 }

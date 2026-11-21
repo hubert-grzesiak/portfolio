@@ -1,6 +1,11 @@
-"use client";
-import Link from "next/link";
+import type { Metadata } from "next";
 import "../styles/not-found.css";
+
+// Replaces the root "index, follow" robots so the 404 carries only noindex.
+export const metadata: Metadata = {
+  robots: { index: false },
+};
+
 const NotFound = () => {
   return (
     <div className="relative h-full w-full">
@@ -11,9 +16,11 @@ const NotFound = () => {
             <p data-p="NOT FOUND">NOT FOUND</p>
           </div>
         </div>
-        <Link href="/" className="text-xl hover:text-gray-500">
+        {/* Plain <a> forces a full load: not-found.css sets overflow:hidden on
+            html/body and Next never unloads route CSS on soft navigation. */}
+        <a href="/" className="text-xl hover:text-gray-500">
           Back to home page
-        </Link>
+        </a>
       </div>
     </div>
   );

@@ -1,13 +1,5 @@
-import "@styles/globals.css";
-import "@styles/Post.css";
 import type { Metadata } from "next";
-import { Analytics } from "@vercel/analytics/react";
-import { Poppins } from "next/font/google";
-import { cn } from "@lib/utils";
-import { Toaster } from "@/components/ui/sonner";
 import Footer from "@components/shared/sections/Footer";
-import { SpeedInsights } from "@vercel/speed-insights/next";
-import { Providers } from "@app/providers";
 import { FloatingNav } from "@components/v2/home/sections/floating-navbar";
 export const metadata: Metadata = {
   title: "Hubert Grzesiak - Frontend Developer | React, Next.js",
@@ -52,31 +44,15 @@ export const metadata: Metadata = {
   },
 };
 
-export const poppins = Poppins({
-  subsets: ["latin"],
-  weight: ["400"],
-});
-
-const RootLayout = ({ children }: { children: React.ReactNode }) => {
+// The root layout owns <body>, so v2's black padded page lives on a wrapper.
+const V2Layout = ({ children }: { children: React.ReactNode }) => {
   return (
-    <html
-      lang="pl"
-      className="dark"
-      style={{ colorScheme: "dark" }}
-      suppressHydrationWarning
-    >
-      <body className={cn(poppins.className, "bg-black p-4 antialiased")}>
-        <Providers>
-          <FloatingNav />
-          {children}
-        </Providers>
-        <Analytics />
-        <SpeedInsights />
-        <Toaster />
-        <Footer className="bg-black p-4 dark:bg-black" />
-      </body>
-    </html>
+    <div className="bg-black p-4">
+      <FloatingNav />
+      {children}
+      <Footer className="bg-black p-4 dark:bg-black" />
+    </div>
   );
 };
 
-export default RootLayout;
+export default V2Layout;

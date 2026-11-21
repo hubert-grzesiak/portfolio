@@ -99,21 +99,6 @@ In-depth technical guides on React, Next.js rendering strategies, DX, practical 
 - [5 Essential VSCode Extensions](https://hubertgrzesiak.com/blog/essential-vscode-extensions)
 `;
 
-const NOT_FOUND_MARKDOWN = `# 404 Not Found
-
-The requested resource was not found on this server.
-
-Please refer to the following documentation, sitemap, or machine-readable resources:
-- [Homepage](https://hubertgrzesiak.com/)
-- [About](https://hubertgrzesiak.com/about)
-- [Developer Portal & API Docs](https://hubertgrzesiak.com/developers)
-- [OpenAPI 3.1 Specification](https://hubertgrzesiak.com/openapi.json)
-- [llms.txt (Agent Context)](https://hubertgrzesiak.com/llms.txt)
-- [llms-full.txt (Full Context)](https://hubertgrzesiak.com/llms-full.txt)
-- [Sitemap](https://hubertgrzesiak.com/sitemap.xml)
-- [Technical Blog](https://hubertgrzesiak.com/blog)
-`;
-
 const KNOWN_EXACT_ROUTES = new Set([
   "",
   "/",
@@ -137,24 +122,8 @@ const KNOWN_EXACT_ROUTES = new Set([
   "/api/v1/contact",
 ]);
 
-const KNOWN_BLOG_SLUGS = new Set([
-  "my-daily-ai-developer-stack",
-  "terminal-ai-claude-code-workflow",
-  "scaffolding-nextjs-components-with-v0",
-  "debugging-react-performance-hydration-with-ai",
-  "when-not-to-use-ai-in-web-development",
-  "pre-rendering",
-  "essential-vscode-extensions",
-  "hello-world",
-]);
-
 function isKnownRoute(pathname: string): boolean {
   if (KNOWN_EXACT_ROUTES.has(pathname)) return true;
-  if (pathname.startsWith("/blog/")) {
-    const slug = pathname.replace("/blog/", "").replace(/\/$/, "");
-    return KNOWN_BLOG_SLUGS.has(slug);
-  }
-  if (pathname.startsWith("/tags/")) return true;
   if (pathname.startsWith("/api/og")) return true;
   return false;
 }
@@ -187,17 +156,6 @@ export function proxy(request: NextRequest) {
           "Content-Type": "text/markdown; charset=utf-8",
           "Vary": "Accept",
           "Cache-Control": "public, max-age=3600, s-maxage=86400, stale-while-revalidate=86400",
-        },
-      });
-    }
-
-    if (!isKnownRoute(pathname)) {
-      return new Response(NOT_FOUND_MARKDOWN, {
-        status: 404,
-        headers: {
-          "Content-Type": "text/markdown; charset=utf-8",
-          "Vary": "Accept",
-          "Cache-Control": "no-store",
         },
       });
     }
@@ -234,8 +192,6 @@ export function proxy(request: NextRequest) {
 
   return response;
 }
-
-export const middleware = proxy;
 
 export const config = {
   matcher: [

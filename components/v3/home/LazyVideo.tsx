@@ -30,13 +30,23 @@ const LazyVideo = ({
   ...props
 }: LazyVideoProps) => {
   const videoRef = useRef<HTMLVideoElement>(null);
-  const [shouldLoad, setShouldLoad] = useState(eager);
+  const [shouldLoad, setShouldLoad] = useState(false);
   const [isVisible, setIsVisible] = useState(eager);
   const [hasError, setHasError] = useState(false);
 
   useEffect(() => {
     if (eager) {
-      return;
+      // Attach sources after window load so the video stream does not compete
+      // with the poster (LCP), fonts and JS.
+      const load = () => setShouldLoad(true);
+
+      if (document.readyState === "complete") {
+        load();
+        return;
+      }
+
+      window.addEventListener("load", load, { once: true });
+      return () => window.removeEventListener("load", load);
     }
 
     const video = videoRef.current;
@@ -75,7 +85,11 @@ const LazyVideo = ({
       return;
     }
 
-    if (eager || isVisible) {
+    // Reduced motion: stay paused on the poster / first frame.
+    if (
+      (eager || isVisible) &&
+      !window.matchMedia("(prefers-reduced-motion: reduce)").matches
+    ) {
       void video.play().catch(() => undefined);
       return;
     }
@@ -91,15 +105,26 @@ const LazyVideo = ({
     <video
       className={className}
       onError={(event) => {
+        // React also routes <source> errors here; a <source> whose media query
+        // doesn't match "fails" too, so only fall back once no source is left.
+        if (
+          event.target !== event.currentTarget &&
+          event.currentTarget.networkState !==
+            HTMLMediaElement.NETWORK_NO_SOURCE
+        ) {
+          return;
+        }
+
         setHasError(true);
         onError?.(event);
       }}
-      poster={poster}
+      // below-the-fold posters wait until the video is near the viewport
+      poster={eager || shouldLoad ? poster : undefined}
       ref={videoRef}
+      aria-hidden="true"
       muted
       loop
       playsInline
-      autoPlay={eager || isVisible}
       preload={preload ?? (eager ? "metadata" : "none")}
       {...props}
     >

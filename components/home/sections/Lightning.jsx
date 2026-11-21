@@ -21,7 +21,6 @@ const Lightning = ({
       canvas.height = canvas.clientHeight;
     };
     resizeCanvas();
-    window.addEventListener('resize', resizeCanvas);
 
     const gl = canvas.getContext('webgl');
     if (!gl) {
@@ -175,6 +174,7 @@ const Lightning = ({
     const uSizeLocation = gl.getUniformLocation(program, 'uSize');
     const uRotationLocation = gl.getUniformLocation(program, 'uRotation'); // <--- NOWA LOKACJA
 
+    let rafId = null;
     const startTime = performance.now();
     const render = () => {
       // Obsługa zmiany rozmiaru okna w trakcie animacji
@@ -205,12 +205,28 @@ const Lightning = ({
       gl.uniform1f(uRotationLocation, diagonalAngle);
       
       gl.drawArrays(gl.TRIANGLES, 0, 6);
-      requestAnimationFrame(render);
+      rafId = requestAnimationFrame(render);
     };
-    requestAnimationFrame(render);
+
+    // Draw only while the canvas is on screen; browsers already pause rAF in hidden tabs.
+    const observer = new IntersectionObserver(([entry]) => {
+      if (entry.isIntersecting && rafId === null) {
+        rafId = requestAnimationFrame(render);
+      } else if (!entry.isIntersecting && rafId !== null) {
+        cancelAnimationFrame(rafId);
+        rafId = null;
+      }
+    });
+    observer.observe(canvas);
 
     return () => {
-      window.removeEventListener('resize', resizeCanvas);
+      observer.disconnect();
+      if (rafId !== null) cancelAnimationFrame(rafId);
+      // No loseContext(): the effect re-runs on the same canvas (Strict Mode, prop change) and a lost context stays lost.
+      gl.deleteBuffer(vertexBuffer);
+      gl.deleteProgram(program);
+      gl.deleteShader(vertexShader);
+      gl.deleteShader(fragmentShader);
     };
   }, [hue, xOffset, speed, intensity, size]);
 

@@ -17,6 +17,7 @@ export const metadata: Metadata = {
       "Explore the machine-readable developer API, OpenAPI 3.1 schema, and quickstart guides for hubertgrzesiak.com.",
     url: "https://hubertgrzesiak.com/developers",
     type: "website",
+    images: "/opengraph-image.png",
   },
 };
 
