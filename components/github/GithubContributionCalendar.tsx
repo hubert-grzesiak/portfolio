@@ -1,8 +1,18 @@
 "use client";
 
-import React, { useEffect, useState } from "react";
-import { GitHubCalendar } from "react-github-calendar";
+import React, { useRef, useState } from "react";
+import dynamic from "next/dynamic";
+import { useInView } from "framer-motion";
 import { Github, ArrowUpRight } from "lucide-react";
+
+const skeleton = (
+  <div className="h-[140px] w-full rounded-xl bg-white/[0.05] motion-safe:animate-pulse" />
+);
+
+const GitHubCalendar = dynamic(
+  () => import("react-github-calendar").then((mod) => mod.GitHubCalendar),
+  { ssr: false, loading: () => skeleton },
+);
 
 type Year = number | "last";
 
@@ -18,12 +28,9 @@ export default function GithubContributionCalendar({
   className = "",
   showHeader = true,
 }: GithubContributionCalendarProps) {
-  const [mounted, setMounted] = useState(false);
+  const region = useRef<HTMLDivElement>(null);
+  const near = useInView(region, { once: true, margin: "400px 0px" });
   const [selectedYear, setSelectedYear] = useState<Year>("last");
-
-  useEffect(() => {
-    setMounted(true);
-  }, []);
 
   const years: { label: string; value: Year }[] = [
     { label: "Last year", value: "last" },
@@ -97,13 +104,14 @@ export default function GithubContributionCalendar({
 
       {/* focusable so keyboard users can scroll the calendar on narrow screens */}
       <div
+        ref={region}
         className={`overflow-x-auto rounded-[16px] pb-2 ${focusRing}`}
         tabIndex={0}
         role="region"
         aria-label="GitHub contribution calendar"
       >
         <div className="flex min-w-[700px] justify-center py-2 text-white/70">
-          {mounted ? (
+          {near ? (
             <GitHubCalendar
               username="hubert-grzesiak"
               year={selectedYear}
@@ -129,7 +137,7 @@ export default function GithubContributionCalendar({
               }}
             />
           ) : (
-            <div className="h-[140px] w-full rounded-xl bg-white/[0.05] motion-safe:animate-pulse" />
+            skeleton
           )}
         </div>
       </div>

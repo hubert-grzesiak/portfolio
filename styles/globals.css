@@ -171,6 +171,18 @@ button:hover {
   }
 }
 
+@property --glass-x {
+  syntax: "<length-percentage>";
+  inherits: false;
+  initial-value: 25%;
+}
+
+@property --glass-y {
+  syntax: "<length-percentage>";
+  inherits: false;
+  initial-value: -30%;
+}
+
 @layer components {
   /*
    * Liquid glass (Apple-style): tinted translucent fill + blur/saturate,
@@ -255,6 +267,8 @@ button:hover {
 
   .liquid-glass::after,
   .liquid-glass-strong::after {
+    --glass-x: inherit;
+    --glass-y: inherit;
     content: "";
     position: absolute;
     inset: 0;
@@ -415,6 +429,23 @@ button:hover {
   @media (prefers-reduced-motion: reduce) {
     .fruit-intro {
       display: none;
+    }
+  }
+
+  .scroll-words {
+    view-timeline-name: --scroll-words;
+  }
+
+  @supports (animation-timeline: view()) {
+    .scroll-word {
+      animation: scroll-word linear both;
+      animation-timeline: --scroll-words;
+    }
+  }
+
+  @keyframes scroll-word {
+    from {
+      opacity: 0.55;
     }
   }
 

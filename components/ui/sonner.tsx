@@ -1,8 +1,13 @@
 "use client"
 
-import { Toaster as Sonner } from "sonner"
+import dynamic from "next/dynamic"
+import type { Toaster as SonnerToaster } from "sonner"
 
-type ToasterProps = React.ComponentProps<typeof Sonner>
+const Sonner = dynamic(() => import("sonner").then((m) => m.Toaster), {
+  ssr: false,
+})
+
+type ToasterProps = React.ComponentProps<typeof SonnerToaster>
 
 // unstyled: Sonner's own CSS is unlayered and would beat the glass classes.
 const Toaster = ({ ...props }: ToasterProps) => {

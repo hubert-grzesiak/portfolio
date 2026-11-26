@@ -1,7 +1,8 @@
 'use client';
 
 /*
- * TiltedCard from React Bits (https://reactbits.dev/components/tilted-card), unmodified.
+ * TiltedCard from React Bits (https://reactbits.dev/components/tilted-card), modified: the
+ * deviceorientation listener is only added when gyroscope is on.
  * Copyright (c) 2026 David Haz. MIT + Commons Clause License Condition v1.0:
  * https://github.com/DavidHDev/react-bits/blob/main/LICENSE.md
  */
@@ -524,7 +525,7 @@ const TiltedCard = ({
     window.addEventListener('pointercancel', onCancel, { passive: true });
     window.addEventListener('pointermove', onWindowMove, { passive: true });
     document.documentElement.addEventListener('pointerleave', onWindowLeave);
-    window.addEventListener('deviceorientation', onOrientation);
+    if (settingsRef.current.gyroscope) window.addEventListener('deviceorientation', onOrientation);
 
     const observer = new IntersectionObserver(entries => {
       visible = entries.some(entry => entry.isIntersecting);

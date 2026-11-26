@@ -203,13 +203,10 @@ export function proxy(request: NextRequest) {
 
 export const config = {
   matcher: [
-    /*
-     * Match all request paths except:
-     * - _next/static (static files)
-     * - _next/image (image optimization files)
-     * - favicon.ico (favicon file)
-     * - images, fonts, static files (.png, .jpg, .svg, .webp, .ico, etc.)
-     */
-    "/((?!_next/static|_next/image|favicon.ico|.*\\.(?:svg|png|jpg|jpeg|gif|webp|ico|woff|woff2|ttf|eot)).*)",
+    {
+      source: "/:path*",
+      has: [{ type: "header", key: "accept", value: ".*text/markdown.*" }],
+    },
+    "/api/:path*",
   ],
 };

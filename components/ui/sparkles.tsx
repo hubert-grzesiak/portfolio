@@ -1,6 +1,6 @@
 "use client";
 import React, { useId } from "react";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import Particles, { initParticlesEngine } from "@tsparticles/react";
 import type { Container, SingleOrMultiple } from "@tsparticles/engine";
 import { loadSlim } from "@tsparticles/slim";
@@ -38,9 +38,25 @@ export const SparklesCore = (props: ParticlesProps) => {
     });
   }, []);
   const controls = useAnimation();
+  const containerRef = useRef<Container>(undefined);
+  const visibleRef = useRef(true);
+  const wrapRef = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    const io = new IntersectionObserver(([e]) => {
+      visibleRef.current = e.isIntersecting;
+      const c = containerRef.current;
+      if (!c) return;
+      if (!e.isIntersecting) c.pause();
+      else if (!c.animationStatus) c.play();
+    });
+    io.observe(wrapRef.current!);
+    return () => io.disconnect();
+  }, []);
 
   const particlesLoaded = async (container?: Container) => {
     if (container) {
+      containerRef.current = container;
+      if (!visibleRef.current) container.pause();
       controls.start({
         opacity: 1,
         transition: {
@@ -52,7 +68,7 @@ export const SparklesCore = (props: ParticlesProps) => {
 
   const generatedId = useId();
   return (
-    <motion.div animate={controls} className={cn("opacity-0", className)}>
+    <motion.div ref={wrapRef} animate={controls} className={cn("opacity-0", className)}>
       {init && (
         <Particles
           id={id || generatedId}

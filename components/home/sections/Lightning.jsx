@@ -20,13 +20,6 @@ const Lightning = ({
       canvas.width = canvas.clientWidth;
       canvas.height = canvas.clientHeight;
     };
-    resizeCanvas();
-
-    const gl = canvas.getContext('webgl');
-    if (!gl) {
-      console.error('WebGL not supported');
-      return;
-    }
 
     const vertexShaderSource = `
       attribute vec2 aPosition;
@@ -131,97 +124,137 @@ const Lightning = ({
       }
     `;
 
+    const startTime = performance.now();
+    let gl = null;
+    let vertexShader = null;
+    let fragmentShader = null;
+    let program = null;
+    let vertexBuffer = null;
+    let observer = null;
+    let pollId = null;
+    let rafId = null;
+
     const compileShader = (source, type) => {
       const shader = gl.createShader(type);
       if (!shader) return null;
       gl.shaderSource(shader, source);
       gl.compileShader(shader);
-      if (!gl.getShaderParameter(shader, gl.COMPILE_STATUS)) {
-        console.error('Shader compile error:', gl.getShaderInfoLog(shader));
-        gl.deleteShader(shader);
-        return null;
-      }
       return shader;
     };
 
-    const vertexShader = compileShader(vertexShaderSource, gl.VERTEX_SHADER);
-    const fragmentShader = compileShader(fragmentShaderSource, gl.FRAGMENT_SHADER);
-    if (!vertexShader || !fragmentShader) return;
-
-    const program = gl.createProgram();
-    if (!program) return;
-    gl.attachShader(program, vertexShader);
-    gl.attachShader(program, fragmentShader);
-    gl.linkProgram(program);
-    gl.useProgram(program);
-
-    const vertices = new Float32Array([-1, -1, 1, -1, -1, 1, -1, 1, 1, -1, 1, 1]);
-    const vertexBuffer = gl.createBuffer();
-    gl.bindBuffer(gl.ARRAY_BUFFER, vertexBuffer);
-    gl.bufferData(gl.ARRAY_BUFFER, vertices, gl.STATIC_DRAW);
-
-    const aPosition = gl.getAttribLocation(program, 'aPosition');
-    gl.enableVertexAttribArray(aPosition);
-    gl.vertexAttribPointer(aPosition, 2, gl.FLOAT, false, 0, 0);
-
-    // Lokacje uniformów
-    const iResolutionLocation = gl.getUniformLocation(program, 'iResolution');
-    const iTimeLocation = gl.getUniformLocation(program, 'iTime');
-    const uHueLocation = gl.getUniformLocation(program, 'uHue');
-    const uXOffsetLocation = gl.getUniformLocation(program, 'uXOffset');
-    const uSpeedLocation = gl.getUniformLocation(program, 'uSpeed');
-    const uIntensityLocation = gl.getUniformLocation(program, 'uIntensity');
-    const uSizeLocation = gl.getUniformLocation(program, 'uSize');
-    const uRotationLocation = gl.getUniformLocation(program, 'uRotation'); // <--- NOWA LOKACJA
-
-    let rafId = null;
-    const startTime = performance.now();
-    const render = () => {
-      // Obsługa zmiany rozmiaru okna w trakcie animacji
-      if (canvas.width !== canvas.clientWidth || canvas.height !== canvas.clientHeight) {
-          resizeCanvas();
+    const start = () => {
+      pollId = null;
+      for (const shader of [vertexShader, fragmentShader]) {
+        if (!gl.getShaderParameter(shader, gl.COMPILE_STATUS)) {
+          console.error('Shader compile error:', gl.getShaderInfoLog(shader));
+          return;
+        }
       }
-      
-      gl.viewport(0, 0, canvas.width, canvas.height);
-      
-      // --- OBLICZANIE KĄTA ---
-      // Aby linia szła od Prawego Górnego do Lewego Dolnego rogu:
-      // Używamy funkcji atan(height / width).
-      // Znak minus jest potrzebny, ponieważ obracamy układ współrzędnych w przeciwną stronę, 
-      // aby obiekt (błyskawica) obrócił się we właściwą.
-      const aspectRatio = canvas.height / canvas.width;
-      const diagonalAngle = -Math.atan(aspectRatio);
+      gl.useProgram(program);
 
-      gl.uniform2f(iResolutionLocation, canvas.width, canvas.height);
-      const currentTime = performance.now();
-      gl.uniform1f(iTimeLocation, (currentTime - startTime) / 1000.0);
-      gl.uniform1f(uHueLocation, hue);
-      gl.uniform1f(uXOffsetLocation, xOffset);
-      gl.uniform1f(uSpeedLocation, speed);
-      gl.uniform1f(uIntensityLocation, intensity);
-      gl.uniform1f(uSizeLocation, size);
-      
-      // Przekazujemy obliczony kąt do shadera
-      gl.uniform1f(uRotationLocation, diagonalAngle);
-      
-      gl.drawArrays(gl.TRIANGLES, 0, 6);
-      rafId = requestAnimationFrame(render);
+      const vertices = new Float32Array([-1, -1, 1, -1, -1, 1, -1, 1, 1, -1, 1, 1]);
+      vertexBuffer = gl.createBuffer();
+      gl.bindBuffer(gl.ARRAY_BUFFER, vertexBuffer);
+      gl.bufferData(gl.ARRAY_BUFFER, vertices, gl.STATIC_DRAW);
+
+      const aPosition = gl.getAttribLocation(program, 'aPosition');
+      gl.enableVertexAttribArray(aPosition);
+      gl.vertexAttribPointer(aPosition, 2, gl.FLOAT, false, 0, 0);
+
+      // Lokacje uniformów
+      const iResolutionLocation = gl.getUniformLocation(program, 'iResolution');
+      const iTimeLocation = gl.getUniformLocation(program, 'iTime');
+      const uHueLocation = gl.getUniformLocation(program, 'uHue');
+      const uXOffsetLocation = gl.getUniformLocation(program, 'uXOffset');
+      const uSpeedLocation = gl.getUniformLocation(program, 'uSpeed');
+      const uIntensityLocation = gl.getUniformLocation(program, 'uIntensity');
+      const uSizeLocation = gl.getUniformLocation(program, 'uSize');
+      const uRotationLocation = gl.getUniformLocation(program, 'uRotation'); // <--- NOWA LOKACJA
+
+      const render = () => {
+        // Obsługa zmiany rozmiaru okna w trakcie animacji
+        if (canvas.width !== canvas.clientWidth || canvas.height !== canvas.clientHeight) {
+            resizeCanvas();
+        }
+        
+        gl.viewport(0, 0, canvas.width, canvas.height);
+        
+        // --- OBLICZANIE KĄTA ---
+        // Aby linia szła od Prawego Górnego do Lewego Dolnego rogu:
+        // Używamy funkcji atan(height / width).
+        // Znak minus jest potrzebny, ponieważ obracamy układ współrzędnych w przeciwną stronę, 
+        // aby obiekt (błyskawica) obrócił się we właściwą.
+        const aspectRatio = canvas.height / canvas.width;
+        const diagonalAngle = -Math.atan(aspectRatio);
+
+        gl.uniform2f(iResolutionLocation, canvas.width, canvas.height);
+        const currentTime = performance.now();
+        gl.uniform1f(iTimeLocation, (currentTime - startTime) / 1000.0);
+        gl.uniform1f(uHueLocation, hue);
+        gl.uniform1f(uXOffsetLocation, xOffset);
+        gl.uniform1f(uSpeedLocation, speed);
+        gl.uniform1f(uIntensityLocation, intensity);
+        gl.uniform1f(uSizeLocation, size);
+        
+        // Przekazujemy obliczony kąt do shadera
+        gl.uniform1f(uRotationLocation, diagonalAngle);
+        
+        gl.drawArrays(gl.TRIANGLES, 0, 6);
+        rafId = requestAnimationFrame(render);
+      };
+
+      // Draw only while the canvas is on screen; browsers already pause rAF in hidden tabs.
+      observer = new IntersectionObserver(([entry]) => {
+        if (entry.isIntersecting && rafId === null) {
+          rafId = requestAnimationFrame(render);
+        } else if (!entry.isIntersecting && rafId !== null) {
+          cancelAnimationFrame(rafId);
+          rafId = null;
+        }
+      });
+      observer.observe(canvas);
     };
 
-    // Draw only while the canvas is on screen; browsers already pause rAF in hidden tabs.
-    const observer = new IntersectionObserver(([entry]) => {
-      if (entry.isIntersecting && rafId === null) {
-        rafId = requestAnimationFrame(render);
-      } else if (!entry.isIntersecting && rafId !== null) {
-        cancelAnimationFrame(rafId);
-        rafId = null;
+    const setup = () => {
+      resizeCanvas();
+      gl = canvas.getContext('webgl');
+      if (!gl) {
+        console.error('WebGL not supported');
+        return;
       }
-    });
-    observer.observe(canvas);
+      const parallel = gl.getExtension('KHR_parallel_shader_compile');
+
+      vertexShader = compileShader(vertexShaderSource, gl.VERTEX_SHADER);
+      fragmentShader = compileShader(fragmentShaderSource, gl.FRAGMENT_SHADER);
+      if (!vertexShader || !fragmentShader) return;
+
+      program = gl.createProgram();
+      if (!program) return;
+      gl.attachShader(program, vertexShader);
+      gl.attachShader(program, fragmentShader);
+      gl.linkProgram(program);
+
+      if (!parallel) return start();
+      const poll = () => {
+        if (gl.getProgramParameter(program, parallel.COMPLETION_STATUS_KHR)) start();
+        else pollId = requestAnimationFrame(poll);
+      };
+      poll();
+    };
+
+    const near = new IntersectionObserver(([entry]) => {
+      if (!entry.isIntersecting) return;
+      near.disconnect();
+      setup();
+    }, { rootMargin: '600px 0px' });
+    near.observe(canvas);
 
     return () => {
-      observer.disconnect();
+      near.disconnect();
+      observer?.disconnect();
+      if (pollId !== null) cancelAnimationFrame(pollId);
       if (rafId !== null) cancelAnimationFrame(rafId);
+      if (!gl) return;
       // No loseContext(): the effect re-runs on the same canvas (Strict Mode, prop change) and a lost context stays lost.
       gl.deleteBuffer(vertexBuffer);
       gl.deleteProgram(program);

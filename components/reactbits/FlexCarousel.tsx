@@ -1,7 +1,8 @@
 'use client';
 
 /*
- * FlexCarousel from React Bits (https://reactbits.dev/components/flex-carousel), unmodified.
+ * FlexCarousel from React Bits (https://reactbits.dev/components/flex-carousel), with images decoded
+ * off the main thread (createImageBitmap) instead of in an <img> onload.
  * Copyright (c) 2026 David Haz. MIT + Commons Clause License Condition v1.0:
  * https://github.com/DavidHDev/react-bits/blob/main/LICENSE.md
  */
@@ -615,14 +616,12 @@ const FlexCarousel = ({
         image: [1, 1],
         dispose: () => {}
       };
-      const image = new Image();
-      image.crossOrigin = 'anonymous';
-      image.decoding = 'async';
-      image.onload = () => {
-        if (!alive || !slots.includes(slot)) return;
-        texture.image = image;
+      let cancelled = false;
+      const onLoad = (image: ImageBitmap) => {
+        if (cancelled || !alive || !slots.includes(slot)) return;
+        texture.image = image as unknown as HTMLImageElement;
         texture.update();
-        slot.image = [image.naturalWidth || 1, image.naturalHeight || 1];
+        slot.image = [image.width || 1, image.height || 1];
         slot.aspect = slot.image[0] / slot.image[1];
         try {
           const probe = document.createElement('canvas');
@@ -647,16 +646,21 @@ const FlexCarousel = ({
         dirty = true;
         start();
       };
-      image.onerror = () => {
-        if (!alive) return;
+      const onError = () => {
+        if (cancelled || !alive) return;
         slot.failed = true;
         dirty = true;
         start();
       };
-      image.src = item.src;
+      fetch(item.src, { headers: { Accept: 'image/avif,image/webp,*/*' } })
+        .then(response => {
+          if (!response.ok) throw new Error(response.statusText);
+          return response.blob();
+        })
+        .then(blob => createImageBitmap(blob, { imageOrientation: 'flipY' }))
+        .then(onLoad, onError);
       slot.dispose = () => {
-        image.onload = null;
-        image.onerror = null;
+        cancelled = true;
         gl.deleteTexture(texture.texture);
       };
       return slot;

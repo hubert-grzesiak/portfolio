@@ -1,7 +1,7 @@
 'use client';
 
 /*
- * DecryptedText from React Bits (https://reactbits.dev/text-animations/decrypted-text), imports switched from 'motion/react' to the installed 'framer-motion'.
+ * DecryptedText from React Bits (https://reactbits.dev/text-animations/decrypted-text), motion.span from 'motion/react' replaced with a plain span.
  * Copyright (c) 2026 David Haz. MIT + Commons Clause License Condition v1.0:
  * https://github.com/DavidHDev/react-bits/blob/main/LICENSE.md
  */
@@ -12,18 +12,17 @@ import {
   useMemo,
   useRef,
   useState,
+  type ComponentPropsWithoutRef,
   type CSSProperties,
   type MouseEvent as ReactMouseEvent
 } from 'react';
-import { motion } from 'framer-motion';
-import type { HTMLMotionProps } from 'framer-motion';
 
 const FADE_FLOOR = 0.16;
 const FADE_PEAK = 0.62;
 const FADE_LEAD = 6;
 const SETTLE = 'color 0.7s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.6s cubic-bezier(0.22, 1, 0.36, 1)';
 
-interface DecryptedTextProps extends HTMLMotionProps<'span'> {
+interface DecryptedTextProps extends ComponentPropsWithoutRef<'span'> {
   text: string;
   speed?: number;
   maxIterations?: number;
@@ -599,7 +598,7 @@ export default function DecryptedText({
       : {};
 
   return (
-    <motion.span
+    <span
       ref={containerRef}
       className={`inline-block whitespace-pre-wrap ${parentClassName}`}
       {...animateProps}
@@ -642,6 +641,6 @@ export default function DecryptedText({
           )
         )}
       </span>
-    </motion.span>
+    </span>
   );
 }

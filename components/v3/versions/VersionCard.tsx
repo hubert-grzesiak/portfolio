@@ -2,8 +2,9 @@
 
 import { ArrowUpRight } from "lucide-react";
 import Link from "next/link";
-import { useRef } from "react";
+import { useRef, useState } from "react";
 import HoloCard, { type HoloCardProps } from "@components/reactbits/HoloCard";
+import { useMedia } from "@components/v3/effects/useMedia";
 
 type VersionCardProps = {
   href: string;
@@ -29,6 +30,8 @@ const VersionCard = ({
   foil,
 }: VersionCardProps) => {
   const art = useRef<HTMLDivElement>(null);
+  const [intent, setIntent] = useState(false);
+  const noHover = useMedia("(hover: none)");
 
   // HoloCard only listens to pointer events: replay a hover for keyboard focus.
   const hover = (type: "pointermove" | "pointercancel") => {
@@ -47,7 +50,10 @@ const VersionCard = ({
   return (
     <Link
       href={href}
+      prefetch={intent || noHover ? null : false}
+      onPointerEnter={() => setIntent(true)}
       onFocus={(e) => {
+        setIntent(true);
         if (e.currentTarget.matches(":focus-visible")) hover("pointermove");
       }}
       onBlur={() => hover("pointercancel")}

@@ -4,8 +4,7 @@ import CopyButton from "@components/home/CopyButton";
 import Image from "next/image";
 import heroImage from "../../../public/svgs/hero-image.svg";
 import { cn } from "@lib/utils";
-import Lightning from "./Lightning"
-import Ballpit from './Ballpit'
+import Ballpit from "./LazyBallpit";
 const Hero = ({ className }: { className?: string }) => {
   return (
     <section

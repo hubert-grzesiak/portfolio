@@ -1,12 +1,14 @@
 'use client';
 
 /*
- * ElectricBorder from React Bits (https://reactbits.dev/animations/electric-border), unmodified.
+ * ElectricBorder from React Bits (https://reactbits.dev/animations/electric-border), modified: the shader is
+ * warmed with KHR_parallel_shader_compile before link() runs.
  * Copyright (c) 2026 David Haz. MIT + Commons Clause License Condition v1.0:
  * https://github.com/DavidHDev/react-bits/blob/main/LICENSE.md
  */
 
 import { useEffect, useRef, useState, type CSSProperties, type ReactNode } from 'react';
+import { warmProgram } from '@lib/webgl';
 
 export interface ElectricBorderProps {
   children?: ReactNode;
@@ -536,8 +538,8 @@ const ElectricBorder = ({
       stencil: false,
       powerPreference: 'default'
     });
-    const program = gl ? link(gl) : null;
-    if (!gl || !program) return;
+    if (!gl) return;
+    let program: Program | null = null;
 
     const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     const vao = gl.createVertexArray();
@@ -613,14 +615,14 @@ const ElectricBorder = ({
     };
 
     const render = (s: Settings, heatPower: number) => {
-      const u = program.uniforms;
+      const u = program!.uniforms;
       const width = size.width + MARGIN * 2;
       const height = size.height + MARGIN * 2;
       gl.viewport(0, 0, canvas.width, canvas.height);
       gl.clearColor(0, 0, 0, 0);
       gl.clear(gl.COLOR_BUFFER_BIT);
       if (power <= 0.001 && !sparks.length) return;
-      gl.useProgram(program.program);
+      gl.useProgram(program!.program);
       gl.uniform2f(u.uSize, width, height);
       gl.uniform1f(u.uRatio, size.ratio);
       gl.uniform2f(u.uCenter, width / 2, height / 2);
@@ -745,7 +747,7 @@ const ElectricBorder = ({
     };
 
     const wake = () => {
-      if (raf || lost || !visible || !pageVisible) return;
+      if (raf || lost || !visible || !pageVisible || !program) return;
       last = performance.now();
       raf = requestAnimationFrame(frame);
     };
@@ -820,9 +822,13 @@ const ElectricBorder = ({
     document.addEventListener('visibilitychange', onVisibility);
 
     resize();
-    wake();
+    const cancelWarm = warmProgram(gl, VERTEX, FRAGMENT, () => {
+      program = link(gl);
+      wake();
+    });
 
     return () => {
+      cancelWarm();
       cancelAnimationFrame(raf);
       wakeRef.current = null;
       resizeObserver.disconnect();
@@ -835,7 +841,7 @@ const ElectricBorder = ({
       canvas.removeEventListener('webglcontextrestored', onRestored);
       if (!gl.isContextLost()) {
         gl.deleteVertexArray(vao);
-        gl.deleteProgram(program.program);
+        if (program) gl.deleteProgram(program.program);
       }
     };
   }, [generation]);

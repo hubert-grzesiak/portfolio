@@ -1,7 +1,7 @@
 'use client';
 
 /*
- * HoloCard from React Bits (https://reactbits.dev/components/holo-card), unmodified.
+ * HoloCard from React Bits (https://reactbits.dev/components/holo-card); changed: async shader link via KHR_parallel_shader_compile, card art decoded with createImageBitmap, render loop stops when at rest.
  * Copyright (c) 2026 David Haz. MIT + Commons Clause License Condition v1.0:
  * https://github.com/DavidHDev/react-bits/blob/main/LICENSE.md
  */
@@ -335,12 +335,12 @@ const parseColor = (value: string): number[] => {
   return [1, 3, 5].map(i => Math.pow(parseInt(resolved.slice(i, i + 2), 16) / 255, 2.2));
 };
 
-const compile = (gl: WebGL2RenderingContext, type: number, source: string): WebGLShader | null => {
+const compile = (gl: WebGL2RenderingContext, type: number, source: string, check = true): WebGLShader | null => {
   const shader = gl.createShader(type);
   if (!shader) return null;
   gl.shaderSource(shader, source);
   gl.compileShader(shader);
-  if (gl.getShaderParameter(shader, gl.COMPILE_STATUS)) return shader;
+  if (!check || gl.getShaderParameter(shader, gl.COMPILE_STATUS)) return shader;
   gl.deleteShader(shader);
   return null;
 };
@@ -410,15 +410,48 @@ export default function HoloCard({
 
     const reduce = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches ?? false;
     const gl = canvas.getContext('webgl2', { alpha: true, premultipliedAlpha: true, antialias: false });
+    const parallel = gl?.getExtension('KHR_parallel_shader_compile') ?? null;
     let program: WebGLProgram | null = null;
     let texture: WebGLTexture | null = null;
     let buffer: WebGLBuffer | null = null;
     const uniforms: Record<string, WebGLUniformLocation | null> = {};
     let textureReady = false;
+    let programReady = false;
+    let poll = 0;
+    let current: string | undefined;
+
+    const link = () => {
+      if (!gl || !program) return;
+      if (!gl.getProgramParameter(program, gl.LINK_STATUS)) {
+        gl.deleteProgram(program);
+        program = null;
+        return;
+      }
+      for (const name of [
+        'uArt',
+        'uSize',
+        'uAspect',
+        'uTilt',
+        'uLight',
+        'uDistance',
+        'uPreset',
+        'uIntensity',
+        'uScale',
+        'uEdge',
+        'uFrame',
+        'uRadius',
+        'uGlare',
+        'uFoil',
+        'uReady'
+      ]) {
+        uniforms[name] = gl.getUniformLocation(program, name);
+      }
+      programReady = true;
+    };
 
     if (gl) {
-      const vertex = compile(gl, gl.VERTEX_SHADER, VERTEX);
-      const fragment = compile(gl, gl.FRAGMENT_SHADER, FRAGMENT);
+      const vertex = compile(gl, gl.VERTEX_SHADER, VERTEX, !parallel);
+      const fragment = compile(gl, gl.FRAGMENT_SHADER, FRAGMENT, !parallel);
       if (vertex && fragment) {
         program = gl.createProgram();
         gl.attachShader(program, vertex);
@@ -427,10 +460,7 @@ export default function HoloCard({
         gl.linkProgram(program);
         gl.deleteShader(vertex);
         gl.deleteShader(fragment);
-        if (!gl.getProgramParameter(program, gl.LINK_STATUS)) {
-          gl.deleteProgram(program);
-          program = null;
-        }
+        if (!parallel) link();
       }
       if (program) {
         buffer = gl.createBuffer();
@@ -445,25 +475,6 @@ export default function HoloCard({
         gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE);
         gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
         gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, 1, 1, 0, gl.RGBA, gl.UNSIGNED_BYTE, new Uint8Array([0, 0, 0, 0]));
-        for (const name of [
-          'uArt',
-          'uSize',
-          'uAspect',
-          'uTilt',
-          'uLight',
-          'uDistance',
-          'uPreset',
-          'uIntensity',
-          'uScale',
-          'uEdge',
-          'uFrame',
-          'uRadius',
-          'uGlare',
-          'uFoil',
-          'uReady'
-        ]) {
-          uniforms[name] = gl.getUniformLocation(program, name);
-        }
       }
     }
 
@@ -489,7 +500,7 @@ export default function HoloCard({
     let calm = 0;
 
     const draw = () => {
-      if (!gl || !program) return;
+      if (!gl || !programReady) return;
       const s = settingsRef.current!;
       const w = canvas.width;
       const h = canvas.height;
@@ -583,7 +594,7 @@ export default function HoloCard({
         Math.abs(state.tiltX - targetX) +
         Math.abs(state.tiltY - targetY);
       calm = motion > 0.02 ? 0 : calm + dt;
-      if (!visible || (!drifting && !pointer.inside && calm > 0.3)) return;
+      if (!visible || (!drifting && !pointer.inside && (calm > 0.3 || motion === 0))) return;
       raf = requestAnimationFrame(tick);
     };
 
@@ -607,32 +618,48 @@ export default function HoloCard({
       wake();
     };
 
+    const check = () => {
+      poll = 0;
+      if (!alive || !gl || !program || !parallel) return;
+      if (!gl.getProgramParameter(program, parallel.COMPLETION_STATUS_KHR)) {
+        poll = requestAnimationFrame(check);
+        return;
+      }
+      link();
+      if (textureReady && programReady) setReady(true);
+      draw();
+      wake();
+    };
+    check();
+
     loadRef.current = (src?: string) => {
       textureReady = false;
       setReady(false);
+      current = src;
       if (!src) return;
-      const img = new Image();
-      img.crossOrigin = 'anonymous';
-      img.decoding = 'async';
-      img.onload = () => {
-        if (!alive) return;
-        if (img.naturalWidth && img.naturalHeight) setRatio(img.naturalWidth / img.naturalHeight);
-        if (!gl || !program) return;
-        try {
-          gl.bindTexture(gl.TEXTURE_2D, texture);
-          gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL, false);
-          gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL, false);
-          gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, img);
-          gl.generateMipmap(gl.TEXTURE_2D);
-          textureReady = true;
-          setReady(true);
-          draw();
-          wake();
-        } catch {
-          textureReady = false;
-        }
-      };
-      img.src = src;
+      fetch(src, { cache: 'force-cache' })
+        .then(response => response.blob())
+        .then(blob => createImageBitmap(blob))
+        .then(bitmap => {
+          if (!alive || src !== current) return bitmap.close();
+          if (bitmap.width && bitmap.height) setRatio(bitmap.width / bitmap.height);
+          if (!gl || !program) return bitmap.close();
+          try {
+            gl.bindTexture(gl.TEXTURE_2D, texture);
+            gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL, false);
+            gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL, false);
+            gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, bitmap);
+            gl.generateMipmap(gl.TEXTURE_2D);
+            textureReady = true;
+            if (programReady) setReady(true);
+            draw();
+            wake();
+          } catch {
+            textureReady = false;
+          }
+          bitmap.close();
+        })
+        .catch(() => {});
     };
     loadRef.current(image);
 
@@ -648,6 +675,7 @@ export default function HoloCard({
     return () => {
       alive = false;
       cancelAnimationFrame(raf);
+      cancelAnimationFrame(poll);
       wakeRef.current = null;
       loadRef.current = null;
       resizeObserver.disconnect();

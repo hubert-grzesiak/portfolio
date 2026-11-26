@@ -1,7 +1,8 @@
 'use client';
 
 /*
- * GlassSurface from React Bits (https://reactbits.dev/components/glass-surface), unmodified.
+ * GlassSurface from React Bits (https://reactbits.dev/components/glass-surface), with the WebGL lens
+ * redrawn only when its offset from the backdrop changes, not on every scroll frame.
  * Copyright (c) 2026 David Haz. MIT + Commons Clause License Condition v1.0:
  * https://github.com/DavidHDev/react-bits/blob/main/LICENSE.md
  */
@@ -749,12 +750,10 @@ const GlassSurface = ({
       const width = Math.max(1, Math.round(layoutWidth * ratio));
       const height = Math.max(1, Math.round(layoutHeight * ratio));
       const signature = [
-        box.left,
-        box.top,
+        box.left - content.x,
+        box.top - content.y,
         box.width,
         box.height,
-        content.x,
-        content.y,
         content.width,
         content.height,
         width,

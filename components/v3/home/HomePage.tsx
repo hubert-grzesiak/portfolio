@@ -243,7 +243,7 @@ const SectionHeader = ({
 
 const HomePage = () => {
   return (
-    <main className="min-h-screen overflow-hidden text-white">
+    <main className="min-h-screen overflow-clip text-white">
       <section className="relative flex min-h-[100svh] flex-col overflow-hidden">
         {/* the mask fades the clip into the ambient backdrop instead of ending on a hard edge */}
         <LazyVideo
@@ -319,7 +319,7 @@ const HomePage = () => {
         id="about"
       >
         <OrbitRings className="pointer-events-none absolute -top-10 -right-32 -z-10 h-[340px] w-[340px] sm:-right-16 lg:right-[calc(50%-660px)] lg:h-[460px] lg:w-[460px]" />
-        <Reveal className="liquid-glass mx-auto max-w-[1120px] rounded-[32px] px-6 py-10 sm:px-12 sm:py-14 lg:px-16 lg:py-16">
+        <Reveal className="liquid-glass mx-auto max-w-[1120px] overflow-clip rounded-[32px] px-6 py-10 sm:px-12 sm:py-14 lg:px-16 lg:py-16">
           <p className={cn(eyebrow, "mb-6")}>About</p>
           <h2 className="font-display max-w-[920px] text-[34px] leading-[1.08] font-normal text-white sm:text-[44px] lg:text-[56px]">
             <ScrollWords

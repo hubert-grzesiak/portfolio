@@ -50,6 +50,8 @@ class x {
   #c = new e();
   #h = { elapsed: 0, delta: 0 };
   #l;
+  #onResize = this.#f.bind(this);
+  #onVisibility = this.#v.bind(this);
   constructor(e) {
     this.#e = { ...e };
     this.#m();
@@ -84,7 +86,7 @@ class x {
   }
   #g() {
     if (!(this.#e.size instanceof Object)) {
-      window.addEventListener('resize', this.#f.bind(this));
+      window.addEventListener('resize', this.#onResize);
       if (this.#e.size === 'parent' && this.canvas.parentNode) {
         this.#r = new ResizeObserver(this.#f.bind(this));
         this.#r.observe(this.canvas.parentNode);
@@ -96,13 +98,13 @@ class x {
       threshold: 0
     });
     this.#o.observe(this.canvas);
-    document.addEventListener('visibilitychange', this.#v.bind(this));
+    document.addEventListener('visibilitychange', this.#onVisibility);
   }
   #y() {
-    window.removeEventListener('resize', this.#f.bind(this));
+    window.removeEventListener('resize', this.#onResize);
     this.#r?.disconnect();
     this.#o?.disconnect();
-    document.removeEventListener('visibilitychange', this.#v.bind(this));
+    document.removeEventListener('visibilitychange', this.#onVisibility);
   }
   #u(e) {
     this.#s = e[0].isIntersecting;
@@ -255,10 +257,10 @@ function S(e) {
         document.body.addEventListener('pointerleave', L);
         document.body.addEventListener('click', C);
 
-        document.body.addEventListener('touchstart', TouchStart, { passive: false });
-        document.body.addEventListener('touchmove', TouchMove, { passive: false });
-        document.body.addEventListener('touchend', TouchEnd, { passive: false });
-        document.body.addEventListener('touchcancel', TouchEnd, { passive: false });
+        document.body.addEventListener('touchstart', TouchStart, { passive: true });
+        document.body.addEventListener('touchmove', TouchMove, { passive: true });
+        document.body.addEventListener('touchend', TouchEnd, { passive: true });
+        document.body.addEventListener('touchcancel', TouchEnd, { passive: true });
 
         R = true;
       }
@@ -665,6 +667,11 @@ function createBallpit(e, t = {}) {
   i.cameraMaxAspect = 1.5;
   i.resize();
   initialize(t);
+  i.renderer.compile(i.scene, i.camera);
+  let ready = false;
+  i.render = () => {
+    if (ready) i.renderer.render(i.scene, i.camera);
+  };
   const n = new y();
   const o = new w(new a(0, 0, 1), 0);
   const r = new a();
@@ -696,7 +703,8 @@ function createBallpit(e, t = {}) {
     i.scene.add(s);
   }
   i.onBeforeRender = e => {
-    if (!c) s.update(e);
+    ready ||= i.renderer.properties.get(s.material).currentProgram.isReady();
+    if (!c && ready) s.update(e);
   };
   i.onAfterResize = e => {
     s.config.maxX = e.wWidth / 2;

@@ -1,7 +1,8 @@
 'use client';
 
 /*
- * CircularGallery from React Bits (https://reactbits.dev/components/circular-gallery), unmodified.
+ * CircularGallery from React Bits (https://reactbits.dev/components/circular-gallery), with images decoded
+ * off the main thread (createImageBitmap) instead of in an <img> onload.
  * Copyright (c) 2026 David Haz. MIT + Commons Clause License Condition v1.0:
  * https://github.com/DavidHDev/react-bits/blob/main/LICENSE.md
  */
@@ -536,16 +537,11 @@ const CircularGallery = ({
       if (existing) return existing;
       const entry: TextureEntry = { texture: null, aspect: 1, ready: 0, loaded: false };
       textures.set(url, entry);
-      const image = new Image();
-      image.crossOrigin = 'anonymous';
-      image.decoding = 'async';
-      image.onload = () => {
-        if (!textures.has(url)) return;
+      const onLoad = (image: ImageBitmap) => {
+        if (!textures.has(url)) return image.close();
         const texture = gl.createTexture();
         gl.bindTexture(gl.TEXTURE_2D, texture);
-        gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL, true);
         gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, image);
-        gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL, false);
         gl.generateMipmap(gl.TEXTURE_2D);
         gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR_MIPMAP_LINEAR);
         gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
@@ -556,11 +552,18 @@ const CircularGallery = ({
           gl.texParameterf(gl.TEXTURE_2D, anisotropy.TEXTURE_MAX_ANISOTROPY_EXT, Math.min(8, max));
         }
         entry.texture = texture;
-        entry.aspect = image.naturalWidth / Math.max(1, image.naturalHeight);
+        entry.aspect = image.width / Math.max(1, image.height);
+        image.close();
         entry.loaded = true;
         wake();
       };
-      image.src = url;
+      fetch(url, { headers: { Accept: 'image/avif,image/webp,*/*' } })
+        .then(response => {
+          if (!response.ok) throw new Error(response.statusText);
+          return response.blob();
+        })
+        .then(blob => createImageBitmap(blob, { imageOrientation: 'flipY' }))
+        .then(onLoad, () => {});
       return entry;
     };
 

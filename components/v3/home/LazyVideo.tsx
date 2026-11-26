@@ -35,20 +35,6 @@ const LazyVideo = ({
   const [hasError, setHasError] = useState(false);
 
   useEffect(() => {
-    if (eager) {
-      // Attach sources after window load so the video stream does not compete
-      // with the poster (LCP), fonts and JS.
-      const load = () => setShouldLoad(true);
-
-      if (document.readyState === "complete") {
-        load();
-        return;
-      }
-
-      window.addEventListener("load", load, { once: true });
-      return () => window.removeEventListener("load", load);
-    }
-
     const video = videoRef.current;
 
     if (!video || !("IntersectionObserver" in window)) {
@@ -63,7 +49,7 @@ const LazyVideo = ({
 
         setIsVisible(nextVisible);
 
-        if (nextVisible) {
+        if (nextVisible && !eager) {
           setShouldLoad(true);
         }
       },
@@ -75,7 +61,24 @@ const LazyVideo = ({
 
     observer.observe(video);
 
-    return () => observer.disconnect();
+    if (!eager) {
+      return () => observer.disconnect();
+    }
+
+    // Attach sources after window load so the video stream does not compete
+    // with the poster (LCP), fonts and JS.
+    const load = () => setShouldLoad(true);
+
+    if (document.readyState === "complete") {
+      load();
+    } else {
+      window.addEventListener("load", load, { once: true });
+    }
+
+    return () => {
+      observer.disconnect();
+      window.removeEventListener("load", load);
+    };
   }, [eager, rootMargin]);
 
   useEffect(() => {
@@ -87,7 +90,7 @@ const LazyVideo = ({
 
     // Reduced motion: stay paused on the poster / first frame.
     if (
-      (eager || isVisible) &&
+      isVisible &&
       !window.matchMedia("(prefers-reduced-motion: reduce)").matches
     ) {
       void video.play().catch(() => undefined);
@@ -95,7 +98,7 @@ const LazyVideo = ({
     }
 
     video.pause();
-  }, [eager, isVisible, shouldLoad]);
+  }, [isVisible, shouldLoad]);
 
   if (hasError && poster) {
     return <img aria-hidden="true" alt="" className={className} src={poster} />;

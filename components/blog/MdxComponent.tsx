@@ -3,8 +3,7 @@ import type { ComponentProps } from "react";
 import * as runtime from "react/jsx-runtime";
 import { Callout } from "./Callout";
 import { CompareDemo } from "./CompareDemoLazy";
-import { FileTree } from "./mdx/FileTree";
-import { GlassDemo } from "./mdx/GlassDemo";
+import { FileTree, GlassDemo } from "./MdxLazy";
 
 const useMDXComponent = (code: string) => {
   const fn = new Function(code);

@@ -1,7 +1,8 @@
 'use client';
 
 /*
- * SpotlightCard from React Bits (https://reactbits.dev/components/spotlight-card), unmodified.
+ * SpotlightCard from React Bits (https://reactbits.dev/components/spotlight-card), with the frame loop
+ * stopped while the light is fully hidden.
  * Copyright (c) 2026 David Haz. MIT + Commons Clause License Condition v1.0:
  * https://github.com/DavidHDev/react-bits/blob/main/LICENSE.md
  */
@@ -208,6 +209,11 @@ const SpotlightCard = ({
         tx += (rect.width * (0.5 + 0.34 * Math.sin(state.time * 0.43)) - tx) * (drift / 0.6);
         ty += (rect.height * (0.5 + 0.3 * Math.sin(state.time * 0.61 + 1.3)) - ty) * (drift / 0.6);
         target = 0.6;
+      }
+      if (target === 0 && state.presence === 0 && state.flare === 0 && !state.pressed) {
+        state.x = tx;
+        state.y = ty;
+        return;
       }
       if (state.presence < 0.02 && target > 0 && !s.ambient) {
         state.x = tx;

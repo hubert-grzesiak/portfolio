@@ -2,7 +2,6 @@
 
 import dynamic from "next/dynamic";
 import { useId } from "react";
-import { hasWebGL2 } from "@lib/webgl";
 import { useMedia } from "./useMedia";
 
 const ElectricLogo = dynamic(
@@ -79,7 +78,7 @@ const ElectricMonogram = () => {
           opacity={0.85}
         />
       </svg>
-      {live && hasWebGL2() && (
+      {live && (
         <ElectricLogo
           arcs={0.6}
           bend={0.5}

@@ -1,6 +1,6 @@
-import GradientWaves from "@components/reactbits/GradientWaves";
 import Accent from "@components/v3/shared/Accent";
 import { DevilFruit } from "@components/v3/shared/Decor";
+import LazyGradientWaves from "@components/v3/shared/LazyGradientWaves";
 import { ArrowUpRight, Mail } from "lucide-react";
 import Link from "next/link";
 
@@ -13,7 +13,7 @@ const CallToAction = () => (
       aria-hidden="true"
       className="pointer-events-none absolute inset-x-0 bottom-0 -z-20 h-[80%] [mask-image:linear-gradient(to_bottom,transparent,black_40%,black_85%,transparent)]"
     >
-      <GradientWaves
+      <LazyGradientWaves
         horizonColor="#16206b"
         waveColor="#6a78ff"
         crestColor="#d6e2ff"

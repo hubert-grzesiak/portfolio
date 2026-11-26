@@ -1,7 +1,9 @@
 'use client';
 
 /*
- * ElectricLogo from React Bits (https://reactbits.dev/animations/electric-logo), unmodified.
+ * ElectricLogo from React Bits (https://reactbits.dev/animations/electric-logo), modified: shape tracing
+ * runs in a worker and is cached per src, the shader is warmed with KHR_parallel_shader_compile first, and
+ * a failed WebGL context is caught.
  * Copyright (c) 2026 David Haz. MIT + Commons Clause License Condition v1.0:
  * https://github.com/DavidHDev/react-bits/blob/main/LICENSE.md
  */
@@ -9,13 +11,13 @@
 import { useEffect, useRef } from 'react';
 import type { CSSProperties } from 'react';
 import { Renderer, Program, Mesh, Triangle, Texture } from 'ogl';
+import { warmProgram } from '@lib/webgl';
+import { CELL, traceCoverage, type Shape } from './electricLogoTrace';
 
 const BOLT = `data:image/svg+xml;charset=utf-8,${encodeURIComponent(
   '<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64"><path d="M39 3 12 37h17l-4 24 27-34H35z" fill="#fff"/></svg>'
 )}`;
 const RASTER = 560;
-const CELL = 4;
-const FAR = 1e20;
 const ARCS = 5;
 const PULSES = 3;
 const PIXEL_BUDGET = 4e6;
@@ -48,20 +50,6 @@ export interface ElectricLogoProps {
 
 type Settings = Required<Omit<ElectricLogoProps, 'src' | 'className' | 'style' | 'onRender'>> &
   Pick<ElectricLogoProps, 'onRender'>;
-
-interface Shape {
-  field: Float32Array;
-  edges: number[];
-  width: number;
-  height: number;
-  pad: number;
-  logoWidth: number;
-  logoHeight: number;
-  glow: Float32Array;
-  glowWidth: number;
-  glowHeight: number;
-  glowOffset: number;
-}
 
 interface Slot {
   shape: Shape | null;
@@ -104,102 +92,6 @@ const hexToRgb = (hex: string): Rgb => {
   return Number.isNaN(n) ? [1, 1, 1] : [((n >> 16) & 255) / 255, ((n >> 8) & 255) / 255, (n & 255) / 255];
 };
 
-const transformLine = (f: Float64Array, d: Float64Array, v: Int32Array, z: Float64Array, n: number) => {
-  let k = 0;
-  v[0] = 0;
-  z[0] = -FAR;
-  z[1] = FAR;
-  for (let q = 1; q < n; q++) {
-    let s = (f[q] + q * q - (f[v[k]] + v[k] * v[k])) / (2 * q - 2 * v[k]);
-    while (s <= z[k]) {
-      k--;
-      s = (f[q] + q * q - (f[v[k]] + v[k] * v[k])) / (2 * q - 2 * v[k]);
-    }
-    k++;
-    v[k] = q;
-    z[k] = s;
-    z[k + 1] = FAR;
-  }
-  k = 0;
-  for (let q = 0; q < n; q++) {
-    while (z[k + 1] < q) k++;
-    d[q] = (q - v[k]) * (q - v[k]) + f[v[k]];
-  }
-};
-
-const transformGrid = (grid: Float32Array, w: number, h: number) => {
-  const n = Math.max(w, h);
-  const f = new Float64Array(n);
-  const d = new Float64Array(n);
-  const v = new Int32Array(n);
-  const z = new Float64Array(n + 1);
-  for (let x = 0; x < w; x++) {
-    for (let y = 0; y < h; y++) f[y] = grid[y * w + x];
-    transformLine(f, d, v, z, h);
-    for (let y = 0; y < h; y++) grid[y * w + x] = d[y];
-  }
-  for (let y = 0; y < h; y++) {
-    for (let x = 0; x < w; x++) f[x] = grid[y * w + x];
-    transformLine(f, d, v, z, w);
-    for (let x = 0; x < w; x++) grid[y * w + x] = d[x];
-  }
-};
-
-const blurLine = (src: Float32Array, dst: Float32Array, offset: number, stride: number, n: number, r: number) => {
-  const scale = 1 / (2 * r + 1);
-  let sum = 0;
-  for (let i = 0; i <= r && i < n; i++) sum += src[offset + i * stride];
-  for (let i = 0; i < n; i++) {
-    dst[offset + i * stride] = sum * scale;
-    if (i + r + 1 < n) sum += src[offset + (i + r + 1) * stride];
-    if (i - r >= 0) sum -= src[offset + (i - r) * stride];
-  }
-};
-
-const blurGrid = (grid: Float32Array, w: number, h: number, r: number) => {
-  const tmp = new Float32Array(w * h);
-  for (let pass = 0; pass < 3; pass++) {
-    for (let y = 0; y < h; y++) blurLine(grid, tmp, y * w, 1, w, r);
-    for (let x = 0; x < w; x++) blurLine(tmp, grid, x, w, h, r);
-  }
-};
-
-const readCoverage = (data: Uint8ClampedArray, w: number, h: number) => {
-  const coverage = new Float32Array(w * h);
-  let clear = 0;
-  for (let i = 0; i < w * h; i++) if (data[i * 4 + 3] < 250) clear++;
-  if (clear > w * h * 0.01) {
-    for (let i = 0; i < w * h; i++) coverage[i] = data[i * 4 + 3] / 255;
-    return coverage;
-  }
-  let r = 0;
-  let g = 0;
-  let b = 0;
-  let n = 0;
-  const sample = (i: number) => {
-    r += data[i * 4];
-    g += data[i * 4 + 1];
-    b += data[i * 4 + 2];
-    n++;
-  };
-  for (let x = 0; x < w; x++) {
-    sample(x);
-    sample((h - 1) * w + x);
-  }
-  for (let y = 0; y < h; y++) {
-    sample(y * w);
-    sample(y * w + w - 1);
-  }
-  r /= n;
-  g /= n;
-  b /= n;
-  for (let i = 0; i < w * h; i++) {
-    const diff = Math.max(Math.abs(data[i * 4] - r), Math.abs(data[i * 4 + 1] - g), Math.abs(data[i * 4 + 2] - b));
-    coverage[i] = Math.min(1, Math.max(0, (diff - 24) / 48));
-  }
-  return coverage;
-};
-
 const sampleField = (shape: Shape, x: number, y: number) => {
   const { field, width, height } = shape;
   const cx = Math.min(Math.max(x, 0.5), width - 0.5);
@@ -214,7 +106,7 @@ const sampleField = (shape: Shape, x: number, y: number) => {
   return top + (bottom - top) * ty + Math.hypot(x - cx, y - cy);
 };
 
-const traceShape = (image: HTMLImageElement): Shape | null => {
+const rasterize = (image: HTMLImageElement) => {
   const iw = image.naturalWidth || image.width;
   const ih = image.naturalHeight || image.height;
   if (!iw || !ih) return null;
@@ -227,110 +119,54 @@ const traceShape = (image: HTMLImageElement): Shape | null => {
   const ctx = canvas.getContext('2d', { willReadFrequently: true });
   if (!ctx) return null;
   ctx.drawImage(image, 0, 0, w, h);
-  const coverage = readCoverage(ctx.getImageData(0, 0, w, h).data, w, h);
+  return { data: ctx.getImageData(0, 0, w, h).data, w, h };
+};
 
-  let left = w;
-  let top = h;
-  let right = -1;
-  let bottom = -1;
-  for (let y = 0; y < h; y++) {
-    for (let x = 0; x < w; x++) {
-      if (coverage[y * w + x] <= 0.01) continue;
-      if (x < left) left = x;
-      if (x > right) right = x;
-      if (y < top) top = y;
-      if (y > bottom) bottom = y;
-    }
+const traceShape = (image: HTMLImageElement): Shape | null => {
+  const raster = rasterize(image);
+  return raster && traceCoverage(raster.data, raster.w, raster.h);
+};
+
+const traces = new Map<string, Promise<Shape | null>>();
+
+const spawnTracer = () => {
+  try {
+    return new Worker(new URL('./electricLogoTrace.worker.ts', import.meta.url), { type: 'module' });
+  } catch {
+    return null;
   }
-  if (right < 0) return null;
+};
 
-  const logoWidth = right - left + 1;
-  const logoHeight = bottom - top + 1;
-  const pad = Math.ceil(Math.max(logoWidth, logoHeight) * 0.25) + 2;
-  const width = logoWidth + pad * 2;
-  const height = logoHeight + pad * 2;
-  const outer = new Float32Array(width * height);
-  const inner = new Float32Array(width * height);
-  for (let y = 0; y < height; y++) {
-    for (let x = 0; x < width; x++) {
-      const sx = x - pad + left;
-      const sy = y - pad + top;
-      const a = sx >= 0 && sy >= 0 && sx < w && sy < h ? coverage[sy * w + sx] : 0;
-      const i = y * width + x;
-      if (a >= 1) {
-        outer[i] = 0;
-        inner[i] = FAR;
-      } else if (a <= 0) {
-        outer[i] = FAR;
-        inner[i] = 0;
-      } else {
-        const e = 0.5 - a;
-        outer[i] = e > 0 ? e * e : 0;
-        inner[i] = e < 0 ? e * e : 0;
+const trace = (src: string) => {
+  const cached = traces.get(src);
+  if (cached) return cached;
+  const worker = spawnTracer();
+  const traced = new Promise<Shape | null>(resolve => {
+    const image = new Image();
+    image.crossOrigin = 'anonymous';
+    image.decoding = 'async';
+    const traceHere = () => {
+      worker?.terminate();
+      try {
+        resolve(traceShape(image));
+      } catch {
+        resolve(null);
       }
-    }
-  }
-  transformGrid(outer, width, height);
-  transformGrid(inner, width, height);
-
-  const field = new Float32Array(width * height);
-  for (let i = 0; i < width * height; i++) field[i] = Math.sqrt(outer[i]) - Math.sqrt(inner[i]);
-
-  const points: number[] = [];
-  for (let y = 1; y < height - 1; y++) {
-    for (let x = 1; x < width - 1; x++) {
-      const i = y * width + x;
-      const d = field[i];
-      if (d > 0) continue;
-      if (field[i - 1] <= 0 && field[i + 1] <= 0 && field[i - width] <= 0 && field[i + width] <= 0) continue;
-      const gx = field[i + 1] - field[i - 1];
-      const gy = field[i + width] - field[i - width];
-      const len = Math.hypot(gx, gy) || 1;
-      points.push(x + 0.5 - (d * gx) / len, y + 0.5 - (d * gy) / len);
-    }
-  }
-  const stride = Math.max(1, Math.ceil(points.length / 2 / 3000)) * 2;
-  const edges: number[] = [];
-  for (let i = 0; i < points.length; i += stride) edges.push(points[i], points[i + 1]);
-
-  const size = Math.max(logoWidth, logoHeight);
-  const glowPad = Math.ceil((size * 0.7) / CELL);
-  const glowWidth = Math.ceil(logoWidth / CELL) + glowPad * 2;
-  const glowHeight = Math.ceil(logoHeight / CELL) + glowPad * 2;
-  const tight = new Float32Array(glowWidth * glowHeight);
-  for (let y = 0; y < height; y++) {
-    const gy = Math.floor((y - pad) / CELL) + glowPad;
-    for (let x = 0; x < width; x++) {
-      const gx = Math.floor((x - pad) / CELL) + glowPad;
-      tight[gy * glowWidth + gx] += Math.exp(-Math.abs(field[y * width + x]) / 1.5) / (CELL * CELL);
-    }
-  }
-  const wide = tight.slice();
-  const tightRadius = Math.max(1, Math.round((size * 0.035) / CELL));
-  const wideRadius = Math.max(2, Math.round((size * 0.13) / CELL));
-  blurGrid(tight, glowWidth, glowHeight, tightRadius);
-  blurGrid(wide, glowWidth, glowHeight, wideRadius);
-  const tightNorm = (Math.sqrt(2 * Math.PI * (tightRadius * tightRadius + tightRadius)) * CELL) / 3;
-  const wideNorm = (Math.sqrt(2 * Math.PI * (wideRadius * wideRadius + wideRadius)) * CELL) / 3;
-  const glow = new Float32Array(glowWidth * glowHeight * 2);
-  for (let i = 0; i < glowWidth * glowHeight; i++) {
-    glow[i * 2] = tight[i] * tightNorm;
-    glow[i * 2 + 1] = wide[i] * wideNorm;
-  }
-
-  return {
-    field,
-    edges,
-    width,
-    height,
-    pad,
-    logoWidth,
-    logoHeight,
-    glow,
-    glowWidth,
-    glowHeight,
-    glowOffset: pad - glowPad * CELL
-  };
+    };
+    image.onload = () => {
+      const raster = worker && rasterize(image);
+      if (!worker || !raster) return traceHere();
+      worker.onmessage = (event: MessageEvent<Shape | null>) => {
+        worker.terminate();
+        resolve(event.data);
+      };
+      worker.onerror = traceHere;
+      worker.postMessage(raster, [raster.data.buffer]);
+    };
+    image.src = src;
+  });
+  traces.set(src, traced);
+  return traced;
 };
 
 const spawnArc = (shape: Shape, time: number, focus: Focus | null): Spark | null => {
@@ -711,23 +547,11 @@ const ElectricLogo = ({
 
   useEffect(() => {
     let alive = true;
-    const image = new Image();
-    image.crossOrigin = 'anonymous';
-    image.decoding = 'async';
-    image.onload = () => {
-      if (!alive) return;
-      let traced: Shape | null = null;
-      try {
-        traced = traceShape(image);
-      } catch {
-        traced = null;
-      }
-      if (traced) shapeRef.current = traced;
-    };
-    image.src = src || BOLT;
+    trace(src || BOLT).then(traced => {
+      if (alive && traced) shapeRef.current = traced;
+    });
     return () => {
       alive = false;
-      image.onload = null;
     };
   }, [src]);
 
@@ -735,12 +559,17 @@ const ElectricLogo = ({
     const container = containerRef.current;
     if (!container) return undefined;
 
-    const renderer = new Renderer({
-      dpr: Math.min(window.devicePixelRatio || 1, 2),
-      alpha: true,
-      premultipliedAlpha: true,
-      antialias: false
-    });
+    let renderer: Renderer;
+    try {
+      renderer = new Renderer({
+        dpr: Math.min(window.devicePixelRatio || 1, 2),
+        alpha: true,
+        premultipliedAlpha: true,
+        antialias: false
+      });
+    } catch {
+      return undefined;
+    }
     const gl = renderer.gl;
     const gl2 = gl as WebGL2RenderingContext;
     if (!renderer.isWebgl2) {
@@ -821,10 +650,7 @@ const ElectricLogo = ({
       uArcEnds: { value: arcEnds },
       uArcShape: { value: arcShape }
     };
-    const mesh = new Mesh(gl, {
-      geometry: new Triangle(gl),
-      program: new Program(gl, { vertex, fragment, uniforms, depthTest: false, depthWrite: false })
-    });
+    let mesh: Mesh | null = null;
 
     const reducedMotion = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches ?? false;
     const pointer = { x: 0, y: 0, over: false };
@@ -1036,7 +862,7 @@ const ElectricLogo = ({
         ink += ((s.theme === 'light' ? 1 : 0) - ink) * (1 - Math.exp(-dt / 0.25));
         uniforms.uFill.value = s.fill;
         uniforms.uInk.value = ink;
-        renderer.render({ scene: mesh });
+        renderer.render({ scene: mesh! });
         s.onRender?.(canvas);
       }
 
@@ -1044,7 +870,7 @@ const ElectricLogo = ({
     };
 
     const start = () => {
-      if (raf || !visible) return;
+      if (raf || !visible || !mesh) return;
       last = performance.now();
       raf = requestAnimationFrame(frame);
     };
@@ -1079,10 +905,17 @@ const ElectricLogo = ({
     intersectionObserver.observe(container);
 
     resize();
-    start();
+    const cancelWarm = warmProgram(gl, vertex, fragment, () => {
+      mesh = new Mesh(gl, {
+        geometry: new Triangle(gl),
+        program: new Program(gl, { vertex, fragment, uniforms, depthTest: false, depthWrite: false })
+      });
+      start();
+    });
 
     return () => {
       visible = false;
+      cancelWarm();
       cancelAnimationFrame(raf);
       resizeObserver.disconnect();
       intersectionObserver.disconnect();
