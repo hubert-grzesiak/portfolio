@@ -1,50 +1,59 @@
-import "@styles/Navbar.css";
 import "@styles/globals.css";
-import "@styles/Animation.scss";
-import "@styles/Post.css";
 import type { Metadata } from "next";
-import Navbar from "@components/Navbar";
-import { Inter } from "next/font/google";
+import React from "react";
 import { Analytics } from "@vercel/analytics/react";
+import { SpeedInsights } from "@vercel/speed-insights/next";
+import { cn } from "@lib/utils";
+import { Providers } from "@app/providers";
+import { siteConfig } from "@/config/site";
+import { instrumentSerif, inter } from "@lib/fonts";
 
 export const metadata: Metadata = {
-  title: "Hubert Grzesiak - Frontend Developer",
-  description:
-    "Welcome to my website! My name is Hubert Grzesiak, and I'm a passionate Frontend Developer. I specialize in technologies like React.js, Tailwind CSS, Next.js, and MongoDB. Explore my portfolio to see my projects and skills in action.",
-  twitter: {
-    card: "summary_large_image",
-    site: "@HubertGrzesiak",
+  metadataBase: new URL(siteConfig.url),
+  // No title template: every page title already carries the brand.
+  title: siteConfig.name,
+  description: siteConfig.description,
+  keywords: siteConfig.keywords,
+  authors: [{ name: siteConfig.author, url: siteConfig.url }],
+  creator: siteConfig.author,
+  publisher: siteConfig.author,
+  formatDetection: {
+    telephone: false,
+    email: false,
+    address: false,
   },
-  alternates: {
-    canonical: "https://hubertgrzesiak.com",
-  },
-  metadataBase: new URL("https://hubertgrzesiak.com/"),
-  openGraph: {
-    title: "Hubert Grzesiak - Frontend Developer",
-    description:
-      "Welcome to my website! My name is Hubert Grzesiak, and I'm a passionate Frontend Developer. I specialize in technologies like React.js, Tailwind CSS, Next.js, and MongoDB. Explore my portfolio to see my projects and skills in action.",
-    type: "website",
-    locale: "en_US",
-    url: "https://hubertgrzesiak.com",
-    siteName: "Hubert Grzesiak",
-    images: "https://hubertgrzesiak.com/opengraph-image.png",
+  robots: {
+    index: true,
+    follow: true,
+    googleBot: {
+      index: true,
+      follow: true,
+      "max-video-preview": -1,
+      "max-image-preview": "large",
+      "max-snippet": -1,
+    },
   },
 };
-const inter = Inter({ subsets: ["latin"] });
 
-const RootLayout = ({ children }: { children: React.ReactNode }) => (
-  <html lang="pl">
-    <body className={inter.className}>
-      <div className="main">
-        <div className="gradient" />
-      </div>
-      <main className="app">
-        <Navbar />
-        {children}
+const RootLayout = ({ children }: { children: React.ReactNode }) => {
+  return (
+    <html
+      lang="en"
+      className={cn("dark", inter.variable, instrumentSerif.variable)}
+      style={{ colorScheme: "dark" }}
+      suppressHydrationWarning
+    >
+      <head>
+        <link rel="describedby" href="/llms.txt" />
+        <link rel="sitemap" type="application/xml" href="/sitemap.xml" />
+      </head>
+      <body className="antialiased">
+        <Providers>{children}</Providers>
         <Analytics />
-      </main>
-    </body>
-  </html>
-);
+        <SpeedInsights />
+      </body>
+    </html>
+  );
+};
 
 export default RootLayout;

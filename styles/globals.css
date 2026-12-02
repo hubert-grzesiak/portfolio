@@ -1,45 +1,629 @@
-@tailwind base;
-@tailwind components;
-@tailwind utilities;
+@import "tailwindcss";
 
-.main {
-  width: 100vw;
-  min-height: 100vh;
-  position: fixed;
-  display: flex;
-  justify-content: center;
-  padding: 120px 24px 160px 24px;
-  pointer-events: none;
-  z-index: -10;
+@plugin "tailwindcss-animate";
+@plugin "@tailwindcss/typography";
+
+@custom-variant dark (&:where(.dark, .dark *));
+button:hover {
+  cursor: pointer;
+}
+@theme {
+  --font-sans:
+    var(--font-inter), ui-sans-serif, system-ui, -apple-system, "Segoe UI",
+    sans-serif;
+  --font-display: var(--font-instrument-serif), ui-serif, Georgia, serif;
+  --color-primary-light: #fea92e;
+  --color-primary-dark: #428dff;
+  --color-secondary-custom: #ffbe62;
+  --color-white-900: #ffffff;
+  --color-white-800: #f3f8ff;
+  --color-white-500: #6f74a7;
+  --color-black-200: #151e2c;
+  --color-black-300: #192333;
+  --color-black-400: #778295;
+
+  --color-border: hsl(var(--border));
+  --color-input: hsl(var(--input));
+  --color-ring: hsl(var(--ring));
+  --color-background: hsl(var(--background));
+  --color-foreground: hsl(var(--foreground));
+
+  --color-primary: hsl(var(--primary));
+  --color-primary-foreground: hsl(var(--primary-foreground));
+
+  --color-secondary: hsl(var(--secondary));
+  --color-secondary-foreground: hsl(var(--secondary-foreground));
+
+  --color-destructive: hsl(var(--destructive));
+  --color-destructive-foreground: hsl(var(--destructive-foreground));
+
+  --color-muted: hsl(var(--muted));
+  --color-muted-foreground: hsl(var(--muted-foreground));
+
+  --color-accent: hsl(var(--accent));
+  --color-accent-foreground: hsl(var(--accent-foreground));
+
+  --color-popover: hsl(var(--popover));
+  --color-popover-foreground: hsl(var(--popover-foreground));
+
+  --color-card: hsl(var(--card));
+  --color-card-foreground: hsl(var(--card-foreground));
+
+  --shadow-brutalismLight: 4px 4px 0px 0px #000;
+  --shadow-brutalismDark: 4px 4px 0px 0px #000;
+  --shadow-brutalismStraight: 0px 6px 0px 0px #000;
+  --shadow-customShadow: 0 5px 20px 0 #0000001a;
+  --shadow-serviceShadow: 0px 1px 20px 0px #e0ecff;
+  --shadow-serviceIconShadow: 10px 10px 26px 0px #0252cd47;
+  --shadow-serviceDarkShadow: 0px 1px 20px 0px #1f2e48;
+  --shadow-workShadow: 0px 10px 66px 0px #00000012;
+  --shadow-jobShadow: -25px 47px 66px 0px #00000014;
+  --shadow-otherCaseStudyCardLight: 0px 1px 20px 0px #e0ecff;
+  --shadow-otherCaseStudyCardDark: 0px 3px 30px 0px #1f2c41;
+
+  --radius-lg: var(--radius);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-sm: calc(var(--radius) - 4px);
+
+  --background-image-gradient-custom: linear-gradient(
+    180deg,
+    #ef93f9 100%,
+    #c168f6 100%
+  );
+
+  --animate-accordion-down: accordion-down 0.2s ease-out;
+  --animate-accordion-up: accordion-up 0.2s ease-out;
+  --animate-aurora: aurora 60s linear infinite;
+
+  @keyframes accordion-down {
+    from {
+      height: 0;
+    }
+    to {
+      height: var(--radix-accordion-content-height);
+    }
+  }
+  @keyframes accordion-up {
+    from {
+      height: var(--radix-accordion-content-height);
+    }
+    to {
+      height: 0;
+    }
+  }
+  @keyframes aurora {
+    from {
+      background-position:
+        50% 50%,
+        50% 50%;
+    }
+    to {
+      background-position:
+        350% 50%,
+        350% 50%;
+    }
+  }
 }
 
-.gradient {
-  height: fit-content;
-  z-index: 3;
-  width: 100%;
-  max-width: 640px;
-  background-image: radial-gradient(
-      at 27% 37%,
-      hsla(215, 98%, 61%, 1) 0px,
-      transparent 0%
-    ),
-    radial-gradient(at 97% 21%, hsla(125, 98%, 72%, 1) 0px, transparent 50%),
-    radial-gradient(at 52% 99%, hsla(354, 98%, 61%, 1) 0px, transparent 50%),
-    radial-gradient(at 10% 29%, hsla(256, 96%, 67%, 1) 0px, transparent 50%),
-    radial-gradient(at 97% 96%, hsla(38, 60%, 74%, 1) 0px, transparent 50%),
-    radial-gradient(at 33% 50%, hsla(222, 67%, 73%, 1) 0px, transparent 50%),
-    radial-gradient(at 79% 53%, hsla(343, 68%, 79%, 1) 0px, transparent 50%);
+@layer base {
+  :root {
+    --background: 0 0% 100%;
+    --foreground: 222.2 84% 4.9%;
+    --card: 0 0% 100%;
+    --card-foreground: 222.2 84% 4.9%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 222.2 84% 4.9%;
+    --primary: 222.2 47.4% 11.2%;
+    --primary-foreground: 210 40% 98%;
+    --secondary: 210 40% 96.1%;
+    --secondary-foreground: 222.2 47.4% 11.2%;
+    --muted: 210 40% 96.1%;
+    --muted-foreground: 215.4 16.3% 46.9%;
+    --accent: 210 40% 96.1%;
+    --accent-foreground: 222.2 47.4% 11.2%;
+    --destructive: 0 84.2% 60.2%;
+    --destructive-foreground: 210 40% 98%;
+    --border: 214.3 31.8% 91.4%;
+    --input: 214.3 31.8% 91.4%;
+    --ring: 222.2 84% 4.9%;
+    --radius: 0.5rem;
+    --chart-1: 12 76% 61%;
+    --chart-2: 173 58% 39%;
+    --chart-3: 197 37% 24%;
+    --chart-4: 43 74% 66%;
+    --chart-5: 27 87% 67%;
+  }
+
+  .dark {
+    --background: 222.2 84% 4.9%;
+    --foreground: 210 40% 98%;
+    --card: 222.2 84% 4.9%;
+    --card-foreground: 210 40% 98%;
+    --popover: 222.2 84% 4.9%;
+    --popover-foreground: 210 40% 98%;
+    --primary: 210 40% 98%;
+    --primary-foreground: 222.2 47.4% 11.2%;
+    --secondary: 217.2 32.6% 17.5%;
+    --secondary-foreground: 210 40% 98%;
+    --muted: 217.2 32.6% 17.5%;
+    --muted-foreground: 215 20.2% 65.1%;
+    --accent: 217.2 32.6% 17.5%;
+    --accent-foreground: 210 40% 98%;
+    --destructive: 0 62.8% 30.6%;
+    --destructive-foreground: 210 40% 98%;
+    --border: 217.2 32.6% 17.5%;
+    --input: 217.2 32.6% 17.5%;
+    --ring: 212.7 26.8% 83.9%;
+    --chart-1: 220 70% 50%;
+    --chart-2: 160 60% 45%;
+    --chart-3: 30 80% 55%;
+    --chart-4: 280 65% 60%;
+    --chart-5: 340 75% 55%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  body {
+    @apply bg-background text-foreground;
+  }
+}
+
+@property --glass-x {
+  syntax: "<length-percentage>";
+  inherits: false;
+  initial-value: 25%;
+}
+
+@property --glass-y {
+  syntax: "<length-percentage>";
+  inherits: false;
+  initial-value: -30%;
+}
+
+@layer components {
+  /*
+   * Liquid glass (Apple-style): tinted translucent fill + blur/saturate,
+   * a lens-like specular rim (::before) and a soft sheen that follows the
+   * pointer (::after, --glass-x/--glass-y set by GlassPointer).
+   * Tint with [--glass-fill:...] instead of bg-* utilities (they would drop the
+   * top gradient). Glass needs something colourful behind it: AmbientBackdrop.
+   * Keep filter/opacity<1/mask off ancestors: they make a backdrop root and the
+   * blur then only sees that ancestor's content.
+   */
+  .liquid-glass,
+  .liquid-glass-strong {
+    --glass-fill: rgb(255 255 255 / 0.055);
+    --glass-blur: 18px;
+    --glass-saturate: 180%;
+    --glass-brightness: 1.1;
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    background:
+      linear-gradient(
+        180deg,
+        rgb(255 255 255 / 0.07),
+        rgb(255 255 255 / 0) 55%
+      ),
+      var(--glass-fill);
+    /* 180% saturate is what apple.com's own nav uses; it restores colour the blur drains */
+    -webkit-backdrop-filter: blur(var(--glass-blur))
+      saturate(var(--glass-saturate)) brightness(var(--glass-brightness));
+    backdrop-filter: blur(var(--glass-blur)) saturate(var(--glass-saturate))
+      brightness(var(--glass-brightness));
+    /* lips + inner falloffs fake lensing: edges read thicker and brighter than the middle */
+    box-shadow:
+      inset 0 1px 0 rgb(255 255 255 / 0.18),
+      inset 0 -1px 0 rgb(255 255 255 / 0.05),
+      inset 0 10px 22px -16px rgb(255 255 255 / 0.22),
+      inset 0 -14px 24px -20px rgb(255 255 255 / 0.12),
+      0 1px 2px rgb(0 0 0 / 0.35),
+      0 18px 48px -18px rgb(0 0 0 / 0.7);
+  }
+
+  /* nav, menus, modal: darker tint and more blur so text stays legible over anything */
+  .liquid-glass-strong {
+    /* fill alone keeps white text >= 6.7:1 over a white backdrop (sheen + glow lower the worst case to ~4.9:1) */
+    --glass-fill: rgb(14 15 20 / 0.68);
+    --glass-blur: 24px;
+    --glass-saturate: 160%;
+    --glass-brightness: 1;
+  }
+
+  /* glass on glass: the parent already blurred the page, skip the second pass */
+  :is(.liquid-glass, .liquid-glass-strong) :is(.liquid-glass, .liquid-glass-strong) {
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
+
+  .liquid-glass::before,
+  .liquid-glass-strong::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 2;
+    border-radius: inherit;
+    padding: 1px;
+    background: linear-gradient(
+      135deg,
+      rgb(255 255 255 / 0.55),
+      rgb(255 255 255 / 0.12) 26%,
+      rgb(255 255 255 / 0.03) 52%,
+      rgb(255 255 255 / 0.14) 80%,
+      rgb(255 255 255 / 0.32)
+    );
+    -webkit-mask:
+      linear-gradient(#000 0 0) content-box,
+      linear-gradient(#000 0 0);
+    -webkit-mask-composite: xor;
+    mask:
+      linear-gradient(#000 0 0) content-box exclude,
+      linear-gradient(#000 0 0);
+    pointer-events: none;
+  }
+
+  .liquid-glass::after,
+  .liquid-glass-strong::after {
+    --glass-x: inherit;
+    --glass-y: inherit;
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    border-radius: inherit;
+    background: radial-gradient(
+      circle 22rem at var(--glass-x, 25%) var(--glass-y, -30%),
+      rgb(255 255 255 / 0.13),
+      transparent 70%
+    );
+    pointer-events: none;
+  }
+
+  @supports not (
+    (backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))
+  ) {
+    .liquid-glass,
+    .liquid-glass-strong {
+      --glass-fill: rgb(26 28 38 / 0.94);
+    }
+  }
+
+  @media (prefers-reduced-transparency: reduce) {
+    .liquid-glass,
+    .liquid-glass-strong {
+      --glass-fill: rgb(22 24 32 / 0.97);
+      -webkit-backdrop-filter: none;
+      backdrop-filter: none;
+    }
+  }
+
+  @media (prefers-contrast: more) {
+    .liquid-glass::before,
+    .liquid-glass-strong::before {
+      background: rgb(255 255 255 / 0.6);
+    }
+  }
+
+  /* Fixed coloured light behind the whole live site, so glass has something to refract. */
+  .ambient-backdrop {
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    background:
+      radial-gradient(60vw 55vh at 10% 6%, rgb(64 104 255 / 0.3), transparent 70%),
+      radial-gradient(48vw 48vh at 94% 20%, rgb(146 96 255 / 0.24), transparent 70%),
+      radial-gradient(56vw 50vh at 80% 92%, rgb(30 190 235 / 0.16), transparent 70%),
+      radial-gradient(42vw 40vh at 4% 82%, rgb(255 120 92 / 0.1), transparent 70%),
+      #030408;
+  }
+
+  /*
+   * One Piece intro (components/v3/shared/FruitIntro.tsx). Two stacked layers: the light sketch
+   * (pathLength=1, so stroke-dashoffset 1 -> 0 draws each line) and the finished fruit, which fades
+   * in under it. Only the sketch repaints per frame; every other step is opacity/transform, which
+   * the compositor runs smoothly even while the page is still hydrating. The first 0.45 s (JS boot
+   * and hydration, the main-thread-heavy part) only shows a glow and a scale-in, both composited;
+   * the line drawing starts after it.
+   */
+  .fruit-intro {
+    position: fixed;
+    inset: 0;
+    z-index: 100;
+    display: grid;
+    place-items: center;
+    background: #030408;
+    pointer-events: none;
+    will-change: opacity;
+    animation: fruit-fade-out 0.45s cubic-bezier(0.4, 0, 0.2, 1) 2.05s forwards;
+  }
+
+  .fruit-intro__stage {
+    position: relative;
+    width: min(42vw, 190px);
+    aspect-ratio: 1;
+    will-change: transform;
+    animation:
+      fruit-intro-in 0.5s cubic-bezier(0.22, 1, 0.36, 1) both,
+      fruit-intro-pop 0.45s cubic-bezier(0.4, 0, 0.2, 1) 2.05s forwards;
+  }
+
+  /* soft glow that carries the first half second */
+  .fruit-intro__stage::before {
+    content: "";
+    position: absolute;
+    inset: -35%;
+    background: radial-gradient(
+      closest-side,
+      rgb(255 80 120 / 0.22),
+      transparent
+    );
+    will-change: opacity;
+    animation: fruit-fade-in 0.6s ease-out both;
+  }
+
+  .fruit-intro__final,
+  .fruit-intro__sketch {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    will-change: opacity;
+  }
+
+  .fruit-intro__final {
+    opacity: 0;
+    animation: fruit-fade-in 0.45s cubic-bezier(0.4, 0, 0.2, 1) 1.5s forwards;
+  }
+
+  .fruit-intro__sketch {
+    animation: fruit-fade-out 0.35s cubic-bezier(0.4, 0, 0.2, 1) 1.65s forwards;
+  }
+
+  .fruit-intro [data-draw] {
+    stroke-dasharray: 1;
+    stroke-dashoffset: 1;
+    animation: fruit-draw var(--d, 0.6s) cubic-bezier(0.45, 0, 0.25, 1)
+      var(--t, 0s) forwards;
+  }
+
+  @keyframes fruit-draw {
+    to {
+      stroke-dashoffset: 0;
+    }
+  }
+
+  @keyframes fruit-fade-in {
+    to {
+      opacity: 1;
+    }
+  }
+
+  @keyframes fruit-fade-out {
+    to {
+      opacity: 0;
+      visibility: hidden;
+    }
+  }
+
+  @keyframes fruit-intro-in {
+    from {
+      opacity: 0;
+      transform: scale(0.9);
+    }
+  }
+
+  @keyframes fruit-intro-pop {
+    to {
+      transform: scale(1.06);
+    }
+  }
+
+  html[data-fruit-seen] .fruit-intro {
+    display: none;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .fruit-intro {
+      display: none;
+    }
+  }
+
+  .scroll-words {
+    view-timeline-name: --scroll-words;
+  }
+
+  @supports (animation-timeline: view()) {
+    .scroll-word {
+      animation: scroll-word linear both;
+      animation-timeline: --scroll-words;
+    }
+  }
+
+  @keyframes scroll-word {
+    from {
+      opacity: 0.55;
+    }
+  }
+
+  /* film grain keeps the large gradients from banding */
+  .ambient-backdrop::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    opacity: 0.08;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .6 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  }
+}
+
+.text-gradient {
+  @apply text-[#fea92e];
+}
+html {
+  scroll-behavior: smooth;
+  color-scheme: dark;
+  background: #000;
+  scrollbar-color: #5f6368 #050505;
+}
+
+body {
+  background: transparent;
+}
+
+::-webkit-scrollbar {
+  width: 12px;
+  height: 12px;
+}
+
+::-webkit-scrollbar-track {
+  background: #050505;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #5f6368;
+  border: 3px solid #050505;
+  border-radius: 999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #7b8086;
+}
+.highlighted-text {
+  background: linear-gradient(to right, #fea92e, #fea92e);
+  background-size: 100% 28px;
+  background-repeat: no-repeat;
+  background-position: 0 93%;
+  padding: 0 2px;
+}
+
+.highlighted-text-skill {
+  background: linear-gradient(to right, #fea92e, #fea92e);
+  background-size: 100% 15px;
+  background-repeat: no-repeat;
+  background-position: 0 100%;
+  padding: 0 2px;
+}
+
+.highlighted-text-service {
+  background: linear-gradient(to right, #fea92e, #fea92e);
+  background-size: 100% 15px;
+  background-repeat: no-repeat;
+  background-position: 0 90%;
+  padding: 0 2px;
+}
+
+.animated-text {
+  font-weight: bold;
+  position: relative;
+  padding: 0;
+}
+
+.animated-text:after {
+  content: attr(data-h2);
   position: absolute;
-  content: "";
-  width: 100%;
-  height: 100%;
-  filter: blur(100px) saturate(150%);
-  top: 80px;
-  opacity: 0.15;
+  top: 0;
+  left: 0;
+  right: 0;
+  color: transparent;
+  background: repeating-linear-gradient(
+    -45deg,
+    #71b7e6,
+    #69a6ce,
+    #b98acc,
+    #ee8176,
+    #b98acc,
+    #69a6ce,
+    #9b59b6
+  );
+  background-clip: text;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-size: 400%;
+  text-shadow: 1px 1px 2px rgba(255, 255, 255, 0.25);
+  animation: animateTextBackground 10s ease-in-out infinite;
+}
+@keyframes animateTextBackground {
+  0% {
+    background-position: 0 0;
+  }
+  25% {
+    background-position: 100% 0;
+  }
+  50% {
+    background-position: 100% 100%;
+  }
+  75% {
+    background-position: 0 100%;
+  }
+  100% {
+    background-position: 0 0;
+  }
 }
 
-@media screen and (max-width: 640px) {
-  .main {
-    padding: 0;
+@layer utilities {
+  .brutalism {
+    @apply border-border shadow-brutalismLight border !border-black;
+  }
+  .brutalismv2 {
+    @apply shadow-brutalismStraight border border-black;
+  }
+  .mainPhotoLightDim {
+    @apply bg-gradient-to-l from-transparent to-[#f3f8ff];
+  }
+
+  .dark .mainPhotoDarkDim {
+    @apply bg-gradient-to-l from-transparent to-[#192333];
+  }
+
+  .overlayLight {
+    @apply bg-[#0252CD]/10 backdrop-blur-[5px];
+  }
+
+  .dark .overlayDark {
+    @apply bg-[#428DFF]/10 backdrop-blur-[5px];
+  }
+}
+
+
+.contact-modal-content {
+  z-index: 1100;
+  transform-origin: center center;
+  will-change: opacity, transform, translate;
+}
+
+.contact-modal-content[data-state="open"] {
+  animation: contact-modal-enter 280ms cubic-bezier(0.16, 1, 0.3, 1) both !important;
+}
+
+.contact-modal-content[data-state="closed"] {
+  animation: contact-modal-exit 180ms ease-in both !important;
+}
+
+@keyframes contact-modal-enter {
+  from {
+    opacity: 0;
+    translate: -50% calc(-50% + 24px);
+    transform: scale(0.985);
+  }
+  to {
+    opacity: 1;
+    translate: -50% -50%;
+    transform: scale(1);
+  }
+}
+
+@keyframes contact-modal-exit {
+  from {
+    opacity: 1;
+    translate: -50% -50%;
+    transform: scale(1);
+  }
+  to {
+    opacity: 0;
+    translate: -50% calc(-50% + 16px);
+    transform: scale(0.985);
   }
 }

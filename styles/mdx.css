@@ -1,0 +1,167 @@
+/* Post body on the dark liquid-glass canvas. Unlayered on purpose: it beats the layered prose defaults. */
+.blog-prose {
+  --tw-prose-body: rgb(255 255 255 / 0.75);
+  --tw-prose-headings: #fff;
+  --tw-prose-lead: rgb(255 255 255 / 0.75);
+  --tw-prose-links: #fff;
+  --tw-prose-bold: #fff;
+  --tw-prose-counters: rgb(255 255 255 / 0.6);
+  --tw-prose-bullets: rgb(255 255 255 / 0.4);
+  --tw-prose-hr: rgb(255 255 255 / 0.12);
+  --tw-prose-quotes: rgb(255 255 255 / 0.85);
+  --tw-prose-quote-borders: rgb(143 178 255 / 0.6);
+  --tw-prose-captions: rgb(255 255 255 / 0.6);
+  --tw-prose-kbd: #fff;
+  --tw-prose-code: #fff;
+  --tw-prose-pre-code: #e1e4e8;
+  --tw-prose-pre-bg: transparent;
+  --tw-prose-th-borders: rgb(255 255 255 / 0.2);
+  --tw-prose-td-borders: rgb(255 255 255 / 0.1);
+}
+
+.blog-prose :is(h2, h3, h4) {
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  /* clears the fixed navbar when jumping from the table of contents */
+  scroll-margin-top: 7rem;
+}
+
+.blog-prose a:not(.subheading-anchor) {
+  font-weight: 500;
+  text-decoration-color: rgb(255 255 255 / 0.3);
+  text-underline-offset: 4px;
+  transition: text-decoration-color 0.2s;
+}
+
+.blog-prose a:not(.subheading-anchor):hover {
+  text-decoration-color: #fff;
+}
+
+.blog-prose a:focus-visible {
+  border-radius: 4px;
+  outline: 2px solid rgb(255 255 255 / 0.7);
+  outline-offset: 2px;
+}
+
+.subheading-anchor {
+  color: inherit;
+  text-decoration: none;
+}
+
+.subheading-anchor:hover {
+  text-decoration: underline;
+  text-decoration-color: rgb(255 255 255 / 0.3);
+  text-underline-offset: 6px;
+}
+
+.blog-prose :not(pre) > code {
+  padding: 0.15em 0.4em;
+  border-radius: 6px;
+  background: rgb(255 255 255 / 0.08);
+  box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.1);
+  font-size: 0.875em;
+  font-weight: 500;
+}
+
+.blog-prose :not(pre) > code::before,
+.blog-prose :not(pre) > code::after {
+  content: none;
+}
+
+.blog-prose > img,
+.blog-prose p > img {
+  border-radius: 20px;
+  box-shadow:
+    0 0 0 1px rgb(255 255 255 / 0.1),
+    0 18px 48px -18px rgb(0 0 0 / 0.7);
+}
+
+/* Code blocks: a recessed glass well, darker than the page, shadowed at the top with a light lip below. */
+.blog-prose pre {
+  margin-block: 1.75em;
+  padding: 1rem 0;
+  border: 1px solid rgb(255 255 255 / 0.08);
+  border-radius: 20px;
+  background:
+    linear-gradient(180deg, rgb(0 0 0 / 0.3), rgb(0 0 0 / 0.12)),
+    rgb(8 10 18 / 0.6);
+  -webkit-backdrop-filter: blur(14px) saturate(140%);
+  backdrop-filter: blur(14px) saturate(140%);
+  box-shadow:
+    inset 0 2px 12px rgb(0 0 0 / 0.55),
+    inset 0 -1px 0 rgb(255 255 255 / 0.07),
+    0 1px 0 rgb(255 255 255 / 0.05);
+  color: #e1e4e8;
+  font-size: 13px;
+  line-height: 1.8;
+  overflow-x: auto;
+}
+
+@media (min-width: 640px) {
+  .blog-prose pre {
+    font-size: 14px;
+  }
+}
+
+@media (prefers-reduced-transparency: reduce) {
+  .blog-prose pre {
+    background: rgb(12 14 22);
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
+}
+
+figure[data-rehype-pretty-code-figure] code {
+  /* as wide as the longest line, so highlighted rows span the whole scroll width */
+  min-width: 100%;
+  width: max-content;
+  border: 0;
+  padding: 0;
+}
+
+figure[data-rehype-pretty-code-figure] [data-line] {
+  border-left: 2px solid transparent;
+  padding-inline: 1.25rem;
+}
+
+figure[data-rehype-pretty-code-figure] code[data-line-numbers] {
+  counter-reset: line;
+}
+
+figure[data-rehype-pretty-code-figure] code[data-line-numbers] > [data-line]::before {
+  counter-increment: line;
+  content: counter(line);
+  display: inline-block;
+  width: 1rem;
+  margin-right: 1.25rem;
+  text-align: right;
+  color: rgb(255 255 255 / 0.5);
+}
+
+figure[data-rehype-pretty-code-figure] [data-highlighted-line] {
+  border-left-color: rgb(143 178 255);
+  background: rgb(120 150 255 / 0.12);
+}
+
+[data-rehype-pretty-code-figure] [data-highlighted-chars] {
+  border-radius: 4px;
+  background: rgb(255 255 255 / 0.12);
+  box-shadow: 0 0 0 3px rgb(255 255 255 / 0.12);
+}
+
+[data-rehype-pretty-code-figure] [data-chars-id] {
+  border-bottom: 2px solid;
+  padding: 0.25rem;
+  box-shadow: none;
+}
+
+/* GFM task lists: the checkbox is the marker */
+.blog-prose .contains-task-list {
+  list-style: none;
+  padding-left: 0;
+}
+
+.blog-prose .task-list-item input {
+  margin: 0 0.5em 0 0;
+  accent-color: #8fb2ff;
+}
