@@ -31,6 +31,7 @@ const MobileMenu = ({
             <div className="mb-[30px]">
               <Image
                 src={LogoBlack}
+                sizes="30px"
                 alt="Hubert Grzesiak logo"
                 className="max-h-[30px] max-w-[30px] shrink-0 hover:cursor-pointer"
                 onClick={() => {

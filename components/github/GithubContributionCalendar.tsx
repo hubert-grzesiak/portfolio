@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useRef, useState } from "react";
+import { useRef, useState } from "react";
 import dynamic from "next/dynamic";
 import { useInView } from "framer-motion";
 import { Github, ArrowUpRight } from "lucide-react";
@@ -29,7 +29,7 @@ export default function GithubContributionCalendar({
   showHeader = true,
 }: GithubContributionCalendarProps) {
   const region = useRef<HTMLDivElement>(null);
-  const near = useInView(region, { once: true, margin: "400px 0px" });
+  const near = useInView(region, { once: true, margin: "600px 0px" });
   const [selectedYear, setSelectedYear] = useState<Year>("last");
 
   const years: { label: string; value: Year }[] = [
@@ -110,7 +110,7 @@ export default function GithubContributionCalendar({
         role="region"
         aria-label="GitHub contribution calendar"
       >
-        <div className="flex min-w-[700px] justify-center py-2 text-white/70">
+        <div className="flex min-h-[182px] min-w-[700px] justify-center py-2 text-white/70">
           {near ? (
             <GitHubCalendar
               username="hubert-grzesiak"

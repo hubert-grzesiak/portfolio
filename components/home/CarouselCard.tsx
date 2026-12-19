@@ -29,6 +29,7 @@ const CarouselCard: FC<Props> = ({
     >
       <Image
         src={image}
+        sizes="(min-width: 768px) 328px, 200px"
         width={328}
         height={328}
         className="h-[200px] w-[200px] self-start rounded-[16px] object-cover md:h-[328px] md:w-[328px]"

@@ -14,7 +14,7 @@ const Hero = ({ className }: { className?: string }) => {
         className,
       )}
     >
-      <Image src={GradientImage} fill alt="bg" className="rounded-[20px]" />
+      <Image src={GradientImage} fill alt="" sizes="100vw" loading="eager" className="rounded-[20px]" />
       <div className="relative mx-auto flex w-full max-w-[1270px] flex-col items-center md:mb-[37px] md:flex-row md:pl-[30px] md:pt-[114px] lg:mb-[43px] lg:pt-[119px]">
         <div className="w-full max-w-[580px]">
           <Typography
@@ -47,6 +47,7 @@ const Hero = ({ className }: { className?: string }) => {
         <div className="relative h-[345px] w-[345px] shrink-0 translate-y-[20px] md:ml-[55px] md:h-[489px] md:w-[489px] lg:ml-[40px] lg:h-[632px] lg:w-[632px]">
           <Image
             src={heroImage}
+            loading="eager"
             alt="hero image"
             className="h-[345px] w-[345px] shrink-0 md:h-[489px] md:w-[489px] lg:h-[632px] lg:w-[632px]"
           />

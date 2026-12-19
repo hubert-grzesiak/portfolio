@@ -1,7 +1,9 @@
 "use client";
 
 import type { FlexCarouselItem } from "@components/reactbits/FlexCarousel";
-import { hasWebGL2 } from "@lib/webgl";
+import { useMedia } from "@components/v3/effects/useMedia";
+import { useGalleryWebGL } from "@components/v3/effects/useGalleryWebGL";
+import { useInView } from "framer-motion";
 import { Pause, Play } from "lucide-react";
 import dynamic from "next/dynamic";
 import Image, { getImageProps, type StaticImageData } from "next/image";
@@ -50,59 +52,18 @@ const items: FlexCarouselItem[] = screens.map(({ image, title, subtitle }) => ({
 // WebGL carousel, which pauses itself off screen and in hidden tabs.
 const ScreensStrip = () => {
   const ref = useRef<HTMLDivElement>(null);
-  const [webgl, setWebgl] = useState(false);
-  const [near, setNear] = useState(false);
-  const [inView, setInView] = useState(false);
-  const [narrow, setNarrow] = useState(false);
+  const inView = useInView(ref, { margin: "-40% 0px" });
+  const narrow = useMedia("(max-width: 639px)");
+  const webgl = useGalleryWebGL(ref);
+  const showFallback = webgl === false;
   const [playing, setPlaying] = useState(true);
-
-  useEffect(() => {
-    const motion = window.matchMedia("(prefers-reduced-motion: reduce)");
-    const small = window.matchMedia("(max-width: 639px)");
-    const sync = () => {
-      setWebgl(!motion.matches && hasWebGL2());
-      setNarrow(small.matches);
-    };
-    sync();
-    motion.addEventListener("change", sync);
-    small.addEventListener("change", sync);
-    return () => {
-      motion.removeEventListener("change", sync);
-      small.removeEventListener("change", sync);
-    };
-  }, []);
-
-  useEffect(() => {
-    const el = ref.current;
-    if (!webgl || !el) return;
-    // mount ahead of time; autoplay (which keeps the render loop running) only while the strip is mid-viewport,
-    // so it is idle by the time the CTA waves further down come into view
-    const mount = new IntersectionObserver(
-      ([entry]) => entry.isIntersecting && setNear(true),
-      {
-        rootMargin: "600px 0px",
-      },
-    );
-    const play = new IntersectionObserver(
-      ([entry]) => setInView(entry.isIntersecting),
-      {
-        rootMargin: "-40% 0px",
-      },
-    );
-    mount.observe(el);
-    play.observe(el);
-    return () => {
-      mount.disconnect();
-      play.disconnect();
-    };
-  }, [webgl]);
 
   // ARIA carousel pattern: no live announcements while it rotates on its own
   useEffect(() => {
     ref.current
       ?.querySelector("[aria-live]")
       ?.setAttribute("aria-live", playing && inView ? "off" : "polite");
-  }, [playing, inView, near]);
+  }, [playing, inView, webgl]);
 
   return (
     <>
@@ -114,7 +75,7 @@ const ScreensStrip = () => {
           aria-hidden="true"
           className="pointer-events-none absolute inset-x-0 top-[12%] bottom-[12%] -z-10 bg-[radial-gradient(45%_55%_at_50%_50%,rgb(86_120_255/0.2),transparent_70%),radial-gradient(30%_40%_at_78%_60%,rgb(150_110_255/0.14),transparent_70%),radial-gradient(28%_40%_at_20%_40%,rgb(70_200_255/0.1),transparent_70%)]"
         />
-        {webgl && near && (
+        {webgl && (
           <FlexCarousel
             items={items}
             preset="arch"
@@ -137,18 +98,18 @@ const ScreensStrip = () => {
         <ul
           aria-label="Selected screens"
           className={
-            webgl
+            !showFallback
               ? "sr-only"
               : `flex h-full snap-x snap-mandatory [scrollbar-width:none] items-center gap-4 overflow-x-auto [mask-image:linear-gradient(to_right,transparent,#000_7%,#000_93%,transparent)] px-[7vw] focus-visible:outline-2 focus-visible:-outline-offset-4 focus-visible:outline-white/70`
           }
-          tabIndex={webgl ? undefined : 0}
+          tabIndex={showFallback ? 0 : undefined}
         >
           {screens.map(({ image, title, subtitle }) => (
             <li
               className="flex h-1/2 shrink-0 snap-center flex-col items-center"
               key={image.src}
             >
-              {!webgl && (
+              {showFallback && (
                 <Image
                   src={image}
                   alt=""

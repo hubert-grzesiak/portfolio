@@ -54,6 +54,7 @@ export const FloatingNav = ({ className }: { className?: string }) => {
         <div className="mx-auto flex items-center justify-between px-6 md:px-[30px] lg:max-w-[1270px]">
           <Image
             src={LogoBlack}
+            sizes="48px"
             alt="Hubert Grzesiak logo"
             className="h-[48px] w-[48px] shrink-0 hover:cursor-pointer"
             onClick={() => router.push("/")}

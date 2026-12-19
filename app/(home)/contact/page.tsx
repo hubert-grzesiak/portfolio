@@ -2,7 +2,6 @@ import React from "react";
 import type { Metadata } from "next";
 import { Mail } from "lucide-react";
 import ContactForm from "@components/contact/ContactForm";
-import PanelCurrent from "@components/v3/effects/PanelCurrent";
 import Accent from "@components/v3/shared/Accent";
 import { GlassOrb } from "@components/v3/shared/Decor";
 
@@ -51,7 +50,7 @@ const Contact = () => {
           </p>
         </header>
 
-        <div className="relative isolate">
+        <div className="group relative isolate">
           {/* Orbs peek out from behind the panel corners (off the text) so the glass refracts them. */}
           <GlassOrb
             hue="violet"
@@ -98,7 +97,10 @@ const Contact = () => {
               <ContactForm />
             </div>
           </div>
-          <PanelCurrent />
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-0 rounded-[32px] shadow-[0_0_0_1px_#c7d2fe,0_0_8px_#a5b4fc,0_0_26px_#8b5cf699] opacity-40 group-focus-within:opacity-100 motion-safe:transition-opacity motion-safe:duration-500 pointer-fine:opacity-80"
+          />
         </div>
       </div>
     </main>

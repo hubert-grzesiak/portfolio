@@ -1,6 +1,6 @@
+import ContactWaves from "@components/v3/effects/ContactWaves";
 import Accent from "@components/v3/shared/Accent";
 import { DevilFruit } from "@components/v3/shared/Decor";
-import LazyGradientWaves from "@components/v3/shared/LazyGradientWaves";
 import { ArrowUpRight, Mail } from "lucide-react";
 import Link from "next/link";
 
@@ -9,21 +9,7 @@ import Link from "next/link";
 const CallToAction = () => (
   <section className="relative isolate px-5 py-16 sm:px-6 lg:py-24">
     <DevilFruit className="pointer-events-none absolute top-2 right-[7%] -z-10 hidden h-64 w-64 rotate-12 opacity-80 sm:block" />
-    <div
-      aria-hidden="true"
-      className="pointer-events-none absolute inset-x-0 bottom-0 -z-20 h-[80%] [mask-image:linear-gradient(to_bottom,transparent,black_40%,black_85%,transparent)]"
-    >
-      <LazyGradientWaves
-        horizonColor="#16206b"
-        waveColor="#6a78ff"
-        crestColor="#d6e2ff"
-        quality="low"
-        dpr={1.5}
-        speed={0.3}
-        opacity={0.8}
-        grain={0.15}
-      />
-    </div>
+    <ContactWaves />
 
     <div className="liquid-glass mx-auto max-w-[1120px] rounded-[32px] px-6 py-12 sm:px-12 sm:py-16">
       <p className="mb-5 text-[12px] leading-none font-semibold tracking-[0.2em] text-white/60 uppercase">

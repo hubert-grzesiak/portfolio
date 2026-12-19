@@ -13,6 +13,7 @@ export function Tag({ tag, current, count, href }: TagProps) {
   return (
     <Link
       href={href ?? `/tags/${slug(tag)}`}
+      prefetch={false}
       aria-current={current ? "page" : undefined}
       className={cn(
         "inline-flex items-center gap-1.5 rounded-full px-3 py-1.5 text-[12px] leading-4 font-medium transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white/70",

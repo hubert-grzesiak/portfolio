@@ -1,36 +1,23 @@
 "use client";
 
-import { hasWebGL2 } from "@lib/webgl";
-import { useInView } from "framer-motion";
+import { useGalleryWebGL } from "@components/v3/effects/useGalleryWebGL";
 import dynamic from "next/dynamic";
 import Image, { getImageProps, type StaticImageData } from "next/image";
-import { useEffect, useRef, useSyncExternalStore } from "react";
+import { useEffect, useRef } from "react";
 
+export type Screen = { src: StaticImageData; title: string; alt: string };
+
+const LABEL = "Project screenshots";
 const CircularGallery = dynamic(
   () => import("@components/reactbits/CircularGallery"),
   { ssr: false },
 );
 
-export type Screen = { src: StaticImageData; title: string; alt: string };
-
-const MOTION_OK = "(prefers-reduced-motion: no-preference)";
-const LABEL = "Project screenshots";
-
-const subscribe = (onChange: () => void) => {
-  const media = window.matchMedia(MOTION_OK);
-  media.addEventListener("change", onChange);
-  return () => media.removeEventListener("change", onChange);
-};
-
-const motionOk = () => window.matchMedia(MOTION_OK).matches;
-
 // Server HTML, no-WebGL and reduced-motion visitors keep a native scroll-snap row of real images;
 // the WebGL gallery replaces it after hydration inside the same fixed-height box, so nothing shifts.
 const ScreensGallery = ({ screens }: { screens: Screen[] }) => {
   const box = useRef<HTMLDivElement>(null);
-  const motion = useSyncExternalStore(subscribe, motionOk, () => false);
-  const near = useInView(box, { once: true, margin: "1000px 0px" });
-  const gallery = motion && near && hasWebGL2();
+  const gallery = useGalleryWebGL(box);
 
   useEffect(() => {
     const node = box.current;
@@ -51,7 +38,7 @@ const ScreensGallery = ({ screens }: { screens: Screen[] }) => {
 
   return (
     <div ref={box} className="h-[300px] sm:h-[520px]">
-      {motion && !near ? null : gallery ? (
+      {gallery === undefined ? null : gallery ? (
         <CircularGallery
           aria-label={LABEL}
           bend={1.4}

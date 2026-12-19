@@ -17,6 +17,7 @@ const ResumePortrait = () => (
     name=""
     title=""
     showUserInfo={false}
+    intro={false}
     radius={14}
     holo={0.6}
     glare={0.45}

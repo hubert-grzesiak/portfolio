@@ -64,6 +64,7 @@ const V3Navbar = ({ className, inHero = false }: V3NavbarProps) => {
       <div className="liquid-glass-strong pointer-events-auto mx-auto flex max-w-[1120px] items-center justify-between gap-4 rounded-full p-2 sm:pr-2 sm:pl-2.5">
         <Link
           href="/"
+          prefetch={inHero ? false : null}
           className={cn(
             "flex min-w-max items-center gap-3 rounded-full text-[15px] leading-none font-semibold tracking-[-0.01em] text-white sm:text-[16px]",
             focusRing,
@@ -73,7 +74,8 @@ const V3Navbar = ({ className, inHero = false }: V3NavbarProps) => {
             src={LogoBlack}
             alt=""
             className="h-10 w-10 shrink-0 rounded-full object-contain"
-            priority
+            sizes="40px"
+            preload
           />
           <span className="sr-only sm:not-sr-only sm:pr-2">Hubert Grzesiak</span>
         </Link>
@@ -93,6 +95,7 @@ const V3Navbar = ({ className, inHero = false }: V3NavbarProps) => {
                     focusRing,
                   )}
                   href={link.href}
+                  prefetch={inHero && link.href.startsWith("/#") ? false : null}
                   aria-current={active ? "page" : undefined}
                 >
                   {link.label}
@@ -157,6 +160,7 @@ const V3Navbar = ({ className, inHero = false }: V3NavbarProps) => {
                     "focus-visible:outline-offset-[-2px]",
                   )}
                   href={link.href}
+                  prefetch={inHero && link.href.startsWith("/#") ? false : null}
                   aria-current={active ? "page" : undefined}
                   onClick={() => setOpen(false)}
                 >

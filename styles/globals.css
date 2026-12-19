@@ -325,9 +325,7 @@ button:hover {
    * One Piece intro (components/v3/shared/FruitIntro.tsx). Two stacked layers: the light sketch
    * (pathLength=1, so stroke-dashoffset 1 -> 0 draws each line) and the finished fruit, which fades
    * in under it. Only the sketch repaints per frame; every other step is opacity/transform, which
-   * the compositor runs smoothly even while the page is still hydrating. The first 0.45 s (JS boot
-   * and hydration, the main-thread-heavy part) only shows a glow and a scale-in, both composited;
-   * the line drawing starts after it.
+   * the compositor can run while the page hydrates.
    */
   .fruit-intro {
     position: fixed;
@@ -338,7 +336,7 @@ button:hover {
     background: #030408;
     pointer-events: none;
     will-change: opacity;
-    animation: fruit-fade-out 0.45s cubic-bezier(0.4, 0, 0.2, 1) 2.05s forwards;
+    animation: fruit-fade-out 0.25s cubic-bezier(0.4, 0, 0.2, 1) 0.9s forwards;
   }
 
   .fruit-intro__stage {
@@ -347,11 +345,11 @@ button:hover {
     aspect-ratio: 1;
     will-change: transform;
     animation:
-      fruit-intro-in 0.5s cubic-bezier(0.22, 1, 0.36, 1) both,
-      fruit-intro-pop 0.45s cubic-bezier(0.4, 0, 0.2, 1) 2.05s forwards;
+      fruit-intro-in 0.25s cubic-bezier(0.22, 1, 0.36, 1) both,
+      fruit-intro-pop 0.25s cubic-bezier(0.4, 0, 0.2, 1) 0.9s forwards;
   }
 
-  /* soft glow that carries the first half second */
+  /* Soft glow behind the sketch */
   .fruit-intro__stage::before {
     content: "";
     position: absolute;
@@ -362,7 +360,7 @@ button:hover {
       transparent
     );
     will-change: opacity;
-    animation: fruit-fade-in 0.6s ease-out both;
+    animation: fruit-fade-in 0.3s ease-out both;
   }
 
   .fruit-intro__final,
@@ -376,18 +374,18 @@ button:hover {
 
   .fruit-intro__final {
     opacity: 0;
-    animation: fruit-fade-in 0.45s cubic-bezier(0.4, 0, 0.2, 1) 1.5s forwards;
+    animation: fruit-fade-in 0.22s cubic-bezier(0.4, 0, 0.2, 1) 0.65s forwards;
   }
 
   .fruit-intro__sketch {
-    animation: fruit-fade-out 0.35s cubic-bezier(0.4, 0, 0.2, 1) 1.65s forwards;
+    animation: fruit-fade-out 0.18s cubic-bezier(0.4, 0, 0.2, 1) 0.72s forwards;
   }
 
   .fruit-intro [data-draw] {
     stroke-dasharray: 1;
     stroke-dashoffset: 1;
-    animation: fruit-draw var(--d, 0.6s) cubic-bezier(0.45, 0, 0.25, 1)
-      var(--t, 0s) forwards;
+    animation: fruit-draw calc(var(--d) * 0.44) cubic-bezier(0.45, 0, 0.25, 1)
+      calc(var(--t) * 0.44) forwards;
   }
 
   @keyframes fruit-draw {
@@ -447,6 +445,36 @@ button:hover {
     from {
       opacity: 0.55;
     }
+  }
+
+  .blog-topic:not(:first-child) {
+    opacity: 0;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .blog-topic:not(:only-child) {
+      animation:
+        topic-in 0.4s ease-out var(--start) both,
+        topic-out 0.35s ease-in calc(var(--start) + 1.8s) forwards;
+    }
+
+    .blog-topic:first-child:not(:only-child) {
+      animation-name: none, topic-out;
+    }
+
+    .blog-topic:last-child:not(:only-child) {
+      animation-name: topic-in, none;
+    }
+  }
+
+  @keyframes topic-in {
+    from { opacity: 0; transform: translateY(40%); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  @keyframes topic-out {
+    from { opacity: 1; transform: translateY(0); }
+    to { opacity: 0; transform: translateY(-40%); }
   }
 
   /* film grain keeps the large gradients from banding */

@@ -1,5 +1,6 @@
 "use client"
 import { useRef, useEffect } from 'react';
+import { useInView } from "framer-motion";
 import './Lightning.css';
 
 const Lightning = ({ 
@@ -10,10 +11,11 @@ const Lightning = ({
   size = 1 
 }) => {
   const canvasRef = useRef(null);
+  const near = useInView(canvasRef, { once: true, margin: "500px 0px" });
 
   useEffect(() => {
     const canvas = canvasRef.current;
-    if (!canvas) return;
+    if (!canvas || !near || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
 
     const resizeCanvas = () => {
       // Ustawiamy rozdzielczość canvasu na rzeczywiste wymiary elementu
@@ -261,7 +263,7 @@ const Lightning = ({
       gl.deleteShader(vertexShader);
       gl.deleteShader(fragmentShader);
     };
-  }, [hue, xOffset, speed, intensity, size]);
+  }, [near, hue, xOffset, speed, intensity, size]);
 
   return <canvas ref={canvasRef} className="lightning-container rounded-[19px]" />;
 };

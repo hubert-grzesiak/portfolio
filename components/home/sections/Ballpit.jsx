@@ -9,12 +9,11 @@ import {
   MathUtils as o,
   Vector2 as r,
   Vector3 as a,
-  MeshPhysicalMaterial as c,
-  ShaderChunk as h,
+  MeshPhongMaterial,
+  DirectionalLight,
   Color as l,
   Object3D as m,
   InstancedMesh as d,
-  PMREMGenerator as p,
   SphereGeometry as g,
   AmbientLight as f,
   PointLight as u,
@@ -22,7 +21,6 @@ import {
   Raycaster as y,
   Plane as w
 } from 'three';
-import { RoomEnvironment as z } from 'three/examples/jsm/environments/RoomEnvironment.js';
 
 class x {
   #e;
@@ -31,7 +29,7 @@ class x {
   cameraMinAspect;
   cameraMaxAspect;
   cameraFov;
-  maxPixelRatio;
+  maxPixelRatio = 1.25;
   minPixelRatio;
   scene;
   renderer;
@@ -102,18 +100,18 @@ class x {
   }
   #y() {
     window.removeEventListener('resize', this.#onResize);
+    clearTimeout(this.#a);
     this.#r?.disconnect();
     this.#o?.disconnect();
     document.removeEventListener('visibilitychange', this.#onVisibility);
   }
   #u(e) {
     this.#s = e[0].isIntersecting;
-    this.#s ? this.#w() : this.#z();
+    this.#v();
   }
   #v() {
-    if (this.#s) {
-      document.hidden ? this.#z() : this.#w();
-    }
+    if (this.#s && !document.hidden) this.#w();
+    else this.#z();
   }
   #f() {
     if (this.#a) clearTimeout(this.#a);
@@ -329,7 +327,6 @@ function L() {
 
 function TouchStart(e) {
   if (e.touches.length > 0) {
-    // e.preventDefault();
     A.x = e.touches[0].clientX;
     A.y = e.touches[0].clientY;
 
@@ -350,7 +347,6 @@ function TouchStart(e) {
 
 function TouchMove(e) {
   if (e.touches.length > 0) {
-    // e.preventDefault();
     A.x = e.touches[0].clientX;
     A.y = e.touches[0].clientY;
 
@@ -464,13 +460,13 @@ class W {
       for (let jdx = idx + 1; jdx < t.count; jdx++) {
         const otherBase = 3 * jdx;
         O.fromArray(s, otherBase);
-        N.fromArray(o, otherBase);
         const otherRadius = n[jdx];
         _.copy(O).sub(I);
-        const dist = _.length();
+        const distanceSq = _.lengthSq();
         const sumRadius = radius + otherRadius;
-        if (dist < sumRadius) {
-          const overlap = sumRadius - dist;
+        if (distanceSq < sumRadius * sumRadius) {
+          N.fromArray(o, otherBase);
+          const overlap = sumRadius - Math.sqrt(distanceSq);
           j.copy(_)
             .normalize()
             .multiplyScalar(0.5 * overlap);
@@ -522,36 +518,6 @@ class W {
   }
 }
 
-class Y extends c {
-  constructor(e) {
-    super(e);
-    this.uniforms = {
-      thicknessDistortion: { value: 0.1 },
-      thicknessAmbient: { value: 0 },
-      thicknessAttenuation: { value: 0.1 },
-      thicknessPower: { value: 2 },
-      thicknessScale: { value: 10 }
-    };
-    this.defines.USE_UV = '';
-    this.onBeforeCompile = e => {
-      Object.assign(e.uniforms, this.uniforms);
-      e.fragmentShader =
-        '\n        uniform float thicknessPower;\n        uniform float thicknessScale;\n        uniform float thicknessDistortion;\n        uniform float thicknessAmbient;\n        uniform float thicknessAttenuation;\n      ' +
-        e.fragmentShader;
-      e.fragmentShader = e.fragmentShader.replace(
-        'void main() {',
-        '\n        void RE_Direct_Scattering(const in IncidentLight directLight, const in vec2 uv, const in vec3 geometryPosition, const in vec3 geometryNormal, const in vec3 geometryViewDir, const in vec3 geometryClearcoatNormal, inout ReflectedLight reflectedLight) {\n          vec3 scatteringHalf = normalize(directLight.direction + (geometryNormal * thicknessDistortion));\n          float scatteringDot = pow(saturate(dot(geometryViewDir, -scatteringHalf)), thicknessPower) * thicknessScale;\n          #ifdef USE_COLOR\n            vec3 scatteringIllu = (scatteringDot + thicknessAmbient) * vColor;\n          #else\n            vec3 scatteringIllu = (scatteringDot + thicknessAmbient) * diffuse;\n          #endif\n          reflectedLight.directDiffuse += scatteringIllu * thicknessAttenuation * directLight.color;\n        }\n\n        void main() {\n      '
-      );
-      const t = h.lights_fragment_begin.replaceAll(
-        'RE_Direct( directLight, geometryPosition, geometryNormal, geometryViewDir, geometryClearcoatNormal, material, reflectedLight );',
-        '\n          RE_Direct( directLight, geometryPosition, geometryNormal, geometryViewDir, geometryClearcoatNormal, material, reflectedLight );\n          RE_Direct_Scattering(directLight, vUv, geometryPosition, geometryNormal, geometryViewDir, geometryClearcoatNormal, reflectedLight);\n        '
-      );
-      e.fragmentShader = e.fragmentShader.replace('#include <lights_fragment_begin>', t);
-      if (this.onBeforeCompile2) this.onBeforeCompile2(e);
-    };
-  }
-}
-
 const X = {
   count: 200,
   colors: [0, 0, 0],
@@ -559,10 +525,8 @@ const X = {
   ambientIntensity: 1,
   lightIntensity: 200,
   materialParams: {
-    metalness: 0.5,
-    roughness: 0.5,
-    clearcoat: 1,
-    clearcoatRoughness: 0.15
+    shininess: 38,
+    specular: 0xb8b8b8
   },
   minSize: 0.5,
   maxSize: 1,
@@ -581,13 +545,10 @@ const X = {
 const U = new m();
 
 class Z extends d {
-  constructor(e, t = {}) {
+  constructor(t = {}) {
     const i = { ...X, ...t };
-    const s = new z();
-    const n = new p(e, 0.04).fromScene(s).texture;
-    const o = new g();
-    const r = new Y({ envMap: n, ...i.materialParams });
-    r.envMapRotation.x = -Math.PI / 2;
+    const o = new g(1, 24, 16);
+    const r = new MeshPhongMaterial(i.materialParams);
     super(o, r, i.count);
     this.config = i;
     this.physics = new W(i);
@@ -595,6 +556,12 @@ class Z extends d {
     this.setColors(i.colors);
   }
   #S() {
+    // Two fixed highlights avoid rendering a reflection map during navigation.
+    const key = new DirectionalLight(0xffffff, 3);
+    key.position.set(-3, 5, 3);
+    const rim = new DirectionalLight(0xffebce, 4);
+    rim.position.set(3, -2, -3);
+    this.add(key, rim);
     this.ambientLight = new f(this.config.ambientColor, this.config.ambientIntensity);
     this.add(this.ambientLight);
     this.light = new u(this.config.colors[0], this.config.lightIntensity);
@@ -699,7 +666,7 @@ function createBallpit(e, t = {}) {
       i.clear();
       i.scene.remove(s);
     }
-    s = new Z(i.renderer, e);
+    s = new Z(e);
     i.scene.add(s);
   }
   i.onBeforeRender = e => {
@@ -734,7 +701,8 @@ const Ballpit = ({ className = '', followCursor = true, ...props }) => {
 
   useEffect(() => {
     const canvas = canvasRef.current;
-    if (!canvas) return;
+    if (!canvas || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    if (!canvas.getContext("webgl2", { antialias: true, alpha: true })) return;
 
     spheresInstanceRef.current = createBallpit(canvas, { followCursor, ...props });
 

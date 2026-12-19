@@ -1,10 +1,10 @@
 "use client";
 
+import { useState } from "react";
 import { ArrowUpRight } from "lucide-react";
+import Image from "next/image";
 import Link from "next/link";
-import { useRef, useState } from "react";
-import HoloCard, { type HoloCardProps } from "@components/reactbits/HoloCard";
-import { useMedia } from "@components/v3/effects/useMedia";
+import TiltStage from "@components/v3/home/TiltStage";
 
 type VersionCardProps = {
   href: string;
@@ -13,12 +13,9 @@ type VersionCardProps = {
   title: string;
   description: string;
   image: string;
-  preset: HoloCardProps["preset"];
   foil: string;
 };
 
-// SSR renders the card art as a plain <img> (HoloCard's own); WebGL starts in an effect.
-// idle={false}: no drift loop, so each card draws once and only animates while hovered or focused.
 const VersionCard = ({
   href,
   label,
@@ -26,52 +23,37 @@ const VersionCard = ({
   title,
   description,
   image,
-  preset,
   foil,
 }: VersionCardProps) => {
-  const art = useRef<HTMLDivElement>(null);
   const [intent, setIntent] = useState(false);
-  const noHover = useMedia("(hover: none)");
-
-  // HoloCard only listens to pointer events: replay a hover for keyboard focus.
-  const hover = (type: "pointermove" | "pointercancel") => {
-    const card = art.current?.firstElementChild;
-    if (!card) return;
-    const r = card.getBoundingClientRect();
-    card.dispatchEvent(
-      new PointerEvent(type, {
-        bubbles: true,
-        clientX: r.left + r.width * 0.72,
-        clientY: r.top + r.height * 0.3,
-      }),
-    );
-  };
-
   return (
     <Link
       href={href}
-      prefetch={intent || noHover ? null : false}
+      prefetch={intent ? null : false}
       onPointerEnter={() => setIntent(true)}
-      onFocus={(e) => {
-        setIntent(true);
-        if (e.currentTarget.matches(":focus-visible")) hover("pointermove");
-      }}
-      onBlur={() => hover("pointercancel")}
-      className="group flex flex-col items-center rounded-[28px] p-2 sm:last:col-span-2 lg:last:col-span-1 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white/70"
+      onFocus={() => setIntent(true)}
+      className="group flex flex-col items-center rounded-[28px] p-2 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white/70 sm:last:col-span-2 lg:last:col-span-1"
     >
-      <div ref={art} aria-hidden="true" className="flex w-full justify-center">
-        <HoloCard
-          image={image}
-          preset={preset}
-          foilColor={foil}
-          width={320}
-          radius={18}
-          intensity={0.35}
-          edgeSparkle={0.25}
-          glare={0.45}
-          tiltMax={12}
-          idle={false}
-        />
+      <div
+        aria-hidden="true"
+        className="relative aspect-[458/640] w-full max-w-[320px]"
+      >
+        <TiltStage>
+          <Image
+            src={image}
+            alt=""
+            width={458}
+            height={640}
+            sizes="320px"
+            className="h-full w-full object-cover"
+          />
+          <span
+            className="pointer-events-none absolute inset-0 opacity-20 mix-blend-screen transition-opacity group-hover:opacity-60 group-focus-visible:opacity-60"
+            style={{
+              background: `linear-gradient(125deg, ${foil}, transparent 40%, ${foil} 55%, transparent 75%)`,
+            }}
+          />
+        </TiltStage>
       </div>
 
       <div className="mt-8 w-full max-w-[320px]">

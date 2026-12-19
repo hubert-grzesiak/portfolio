@@ -5,7 +5,6 @@ import ProjectCard from "@components/case-studies/ProjectCard";
 import ScreensGallery, {
   type Screen,
 } from "@components/case-studies/ScreensGallery";
-import HeroShards from "@components/v3/effects/HeroShards";
 import Accent from "@components/v3/shared/Accent";
 import CallToAction from "@components/v3/shared/CallToAction";
 import { GlassOrb, OrbitRings } from "@components/v3/shared/Decor";
@@ -65,11 +64,16 @@ const screens: Screen[] = [
 const Page = () => (
   <main>
     <header className="relative isolate overflow-x-clip px-5 pt-32 pb-12 sm:px-6 sm:pt-40 lg:pb-16">
-      <HeroShards
-        className="pointer-events-none absolute inset-x-0 top-0 -z-10 h-[680px]"
-        fallback={
-          <OrbitRings className="pointer-events-none absolute top-16 -right-32 -z-10 h-[420px] w-[420px] opacity-70 sm:right-0 lg:h-[520px] lg:w-[520px]" />
-        }
+      <OrbitRings className="pointer-events-none absolute top-16 -right-32 -z-10 h-[420px] w-[420px] opacity-70 sm:right-0 lg:hidden" />
+      {/* Pre-rendered AeroShards frame. Keep the text side clear. */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute top-0 right-0 -z-10 hidden h-[680px] w-3/5 bg-size-[100%_100%] motion-safe:animate-in motion-safe:fade-in motion-safe:duration-1000 lg:block lg:bg-[url('/images/case-shards.webp')]"
+        style={{
+          maskImage:
+            "radial-gradient(ellipse 77% 50% at 70% 50%, #000 30%, transparent 100%), linear-gradient(transparent 80px, #000 200px), linear-gradient(to right, transparent, #000 15%)",
+          maskComposite: "intersect",
+        }}
       />
       <div className="mx-auto max-w-[1120px]">
         <p className={eyebrow}>Selected work</p>

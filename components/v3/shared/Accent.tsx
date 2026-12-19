@@ -14,7 +14,6 @@ import { useEffect, useId, useRef, useState } from "react";
 const DRAW = 1100; // ms per letter outline
 const STAGGER = 70; // ms between letters
 const WIPE = 650; // ms for the fill to flood in
-const INTRO_WAIT = 2300; // the first-visit FruitIntro overlay covers the page this long
 
 // The resting look (server HTML, reduced motion, and after the draw): tinted fill + thin outline.
 // The SVG overlay below draws exactly this, then is removed so the heading text is not duplicated.
@@ -44,8 +43,9 @@ const Accent = ({ children }: { children: string }) => {
       seen.disconnect();
       const cs = getComputedStyle(el);
       const size = parseFloat(cs.fontSize);
-      const intro = document.querySelector(".fruit-intro");
-      const introShowing = intro !== null && getComputedStyle(intro).display !== "none";
+      // Start drawing as the first-visit overlay begins fading, even on a slow load.
+      const intro = document.querySelector(".fruit-intro")?.getAnimations()[0];
+      const fade = intro?.effect?.getComputedTiming();
       setBox({
         w: el.offsetWidth,
         h: el.offsetHeight,
@@ -58,7 +58,7 @@ const Accent = ({ children }: { children: string }) => {
           letterSpacing: cs.letterSpacing,
           whiteSpace: "pre",
         },
-        wait: introShowing ? Math.max(0, INTRO_WAIT - performance.now()) : 0,
+        wait: fade ? Math.max(0, (fade.delay ?? 0) - Number(fade.localTime)) : 0,
       });
     });
     seen.observe(el);

@@ -90,7 +90,7 @@ export default function AboutPage() {
             </p>
           </div>
           {/* lg: the strap hangs from the top of the page (behind the navbar); -mb keeps the empty bottom of the box out of the row height */}
-          <AboutBadge className="h-[440px] sm:h-[480px] lg:-mt-40 lg:-mb-16 lg:h-[540px]" />
+          <AboutBadge year={new Date().getFullYear()} className="h-[440px] sm:h-[480px] lg:-mt-40 lg:-mb-16 lg:h-[540px]" />
         </div>
       </header>
 

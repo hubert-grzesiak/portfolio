@@ -22,7 +22,6 @@ const versions = [
     description:
       "The current dark, video-led version with a contact modal and updated services.",
     image: "/images/versions/v3.jpg",
-    preset: "stars",
     foil: "#a9bcff",
   },
   {
@@ -33,7 +32,6 @@ const versions = [
     description:
       "The previous experimental layout with brutalist cards and gradient backgrounds.",
     image: "/images/versions/v2.jpg",
-    preset: "bursts",
     foil: "#c8b4ff",
   },
   {
@@ -44,7 +42,6 @@ const versions = [
     description:
       "The preserved version of the earlier homepage with the original section structure.",
     image: "/images/versions/v1.jpg",
-    preset: "rainbow",
     foil: "#9fe6ff",
   },
 ] as const;
