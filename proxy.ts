@@ -12,6 +12,7 @@ const HOMEPAGE_MARKDOWN = `# Hubert Grzesiak — Frontend Developer & Web Optimi
   - [Pallets Service](https://hubertgrzesiak.com/case-studies/pallets-service): Trilingual Astro rebuild of a pallet manufacturer website (before/after).
   - [Restly](https://hubertgrzesiak.com/case-studies/restly): Fullstack vacation rental platform.
 - [Technical Blog](https://hubertgrzesiak.com/blog): In-depth technical guides.
+- [News](https://hubertgrzesiak.com/news) and [RSS](https://hubertgrzesiak.com/news/feed.xml) for AI, GTA 6 and tech updates.
 - [Developer Portal & API Docs](https://hubertgrzesiak.com/developers): Machine-readable endpoints, quickstart, and sandbox.
 - [OpenAPI Specification](https://hubertgrzesiak.com/openapi.json): OpenAPI 3.1.0 specification for agents and tool calling.
 - [Resume](https://hubertgrzesiak.com/resume): Professional history and technical proficiencies.

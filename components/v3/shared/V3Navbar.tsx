@@ -19,6 +19,7 @@ const navLinks = [
   { label: "Work", href: "/#work" },
   { label: "Case Studies", href: "/case-studies" },
   { label: "Blog", href: "/blog" },
+  { label: "News", href: "/news" },
   { label: "Versions", href: "/versions" },
   { label: "Contact", href: "/contact" },
 ];
@@ -88,14 +89,14 @@ const V3Navbar = ({ className, inHero = false }: V3NavbarProps) => {
               <li key={link.href}>
                 <Link
                   className={cn(
-                    "block rounded-full px-3.5 py-2 text-[14px] font-medium transition-colors",
+                    "block rounded-full px-2.5 py-2 xl:px-3.5 text-[14px] font-medium transition-colors",
                     active
                       ? "liquid-glass text-white [--glass-fill:rgb(255_255_255/0.12)]"
                       : "text-white/70 hover:bg-white/[0.07] hover:text-white",
                     focusRing,
                   )}
                   href={link.href}
-                  prefetch={inHero && link.href.startsWith("/#") ? false : null}
+                  prefetch={link.href === "/news" || (inHero && link.href.startsWith("/#")) ? false : null}
                   aria-current={active ? "page" : undefined}
                 >
                   {link.label}
@@ -160,7 +161,7 @@ const V3Navbar = ({ className, inHero = false }: V3NavbarProps) => {
                     "focus-visible:outline-offset-[-2px]",
                   )}
                   href={link.href}
-                  prefetch={inHero && link.href.startsWith("/#") ? false : null}
+                  prefetch={link.href === "/news" || (inHero && link.href.startsWith("/#")) ? false : null}
                   aria-current={active ? "page" : undefined}
                   onClick={() => setOpen(false)}
                 >

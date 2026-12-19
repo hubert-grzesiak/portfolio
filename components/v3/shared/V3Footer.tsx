@@ -7,6 +7,7 @@ const links = [
   { label: "About", href: "/about" },
   { label: "Case Studies", href: "/case-studies" },
   { label: "Blog", href: "/blog" },
+  { label: "News", href: "/news" },
   { label: "Developers", href: "/developers" },
   { label: "Resume", href: "/resume" },
   { label: "Contact", href: "/contact" },
@@ -37,7 +38,7 @@ const V3Footer = () => (
         <ul className="flex flex-wrap gap-x-5 gap-y-2 text-[14px] text-white/70">
           {links.map((link) => (
             <li key={link.href}>
-              <Link className="transition-colors hover:text-white" href={link.href}>
+              <Link className="transition-colors hover:text-white" prefetch={link.href === "/news" ? false : null} href={link.href}>
                 {link.label}
               </Link>
             </li>

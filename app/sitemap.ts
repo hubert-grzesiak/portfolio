@@ -1,3 +1,4 @@
+import { archives, stories } from "@/lib/news";
 import { posts } from "#site/content";
 import { slug } from "github-slugger";
 import type { MetadataRoute } from "next";
@@ -50,5 +51,14 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     priority: 0.5,
   }));
 
-  return [...routes, ...blogs, ...tags];
+  const news = stories.map(({ slug, date }) => ({
+    url: `${baseUrl}/news/${slug}`,
+    lastModified: new Date(date),
+  }));
+  const listings = Array.from(archives.keys(), (path) => ({
+    url: baseUrl + path,
+    changeFrequency: "daily" as const,
+  }));
+
+  return [...routes, ...blogs, ...tags, ...listings, ...news];
 }

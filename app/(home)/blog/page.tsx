@@ -59,6 +59,9 @@ export default async function BlogPage() {
         <p className="text-[13px] text-white/60">
           {sortedPosts.length} articles · {Object.keys(tags).length} topics
         </p>
+        <Link href="/news" prefetch={false} className="inline-flex items-center gap-1 text-[13px] font-medium text-violet-200 hover:text-white">
+          AI, GTA 6 &amp; tech news <ArrowRight size={14} aria-hidden />
+        </Link>
       </BlogHero>
 
       <div className="mx-auto max-w-[1120px] px-5 pb-16 sm:px-6 lg:pb-24">
