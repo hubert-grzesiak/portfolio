@@ -2,20 +2,14 @@
   {
     "topic": "ai",
     "date": "2026-12-18",
-    "title": "How we built Intelligent UI in ChatGPT",
-    "url": "https://openai.com/index/how-we-built-intelligent-ui/"
-  },
-  {
-    "topic": "ai",
-    "date": "2026-12-18",
     "title": "Introducing GPT-Live-1.2 with full-duplex video",
     "url": "https://openai.com/index/introducing-gpt-live-1-2/"
   },
   {
-    "topic": "gta-6",
+    "topic": "ai",
     "date": "2026-12-18",
-    "title": "GTA 6: Gallivanter Baller ST-D vehicle location",
-    "url": "https://www.videogameschronicle.com/guide/gta-6-gallivanter-baller-st-d-vehicle-location/"
+    "title": "How a small wealth firm puts ChatGPT, Codex, and dots to work",
+    "url": "https://openai.com/business/customer-stories/abundance-wealth-counselors/"
   },
   {
     "topic": "gta-6",
@@ -24,15 +18,21 @@
     "url": "https://www.videogameschronicle.com/guide/gta-6-all-1010-mural-locations-secret-mission-walkthrough/"
   },
   {
-    "topic": "tech",
+    "topic": "gta-6",
     "date": "2026-12-18",
-    "title": "GitHub Copilot models deprecated on December 18, 2026",
-    "url": "https://blog.github.com/changelog/2026-12-18-github-copilot-models-deprecated-on-december-18-2026/"
+    "title": "Grand Theft Auto 6 complete walkthrough hub",
+    "url": "https://www.videogameschronicle.com/guide/grand-theft-auto-6-complete-walkthrough-hub/"
   },
   {
     "topic": "tech",
     "date": "2026-12-18",
     "title": "GitHub Apps now trust Actions workflows as credentials",
     "url": "https://blog.github.com/changelog/2026-12-18-github-apps-now-trust-actions-workflows-as-credentials/"
+  },
+  {
+    "topic": "tech",
+    "date": "2026-12-18",
+    "title": "Gemini Helium in GitHub Copilot",
+    "url": "https://blog.github.com/changelog/2026-12-18-gemini-helium-in-github-copilot/"
   }
 ]
