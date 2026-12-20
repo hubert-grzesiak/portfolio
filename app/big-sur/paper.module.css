@@ -1,0 +1,601 @@
+.stage,
+.shade {
+  position: fixed;
+  inset: 0;
+  z-index: 1090;
+}
+
+.shade {
+  background: rgb(44 31 25 / 38%);
+  backdrop-filter: blur(7px);
+}
+
+.stage {
+  --form-error: #912b18;
+  --site-ink: #292f34;
+  --site-paper: #fffaf0;
+  --inset: clamp(10px, 2.2vw, 22px);
+  color-scheme: light;
+  color: var(--site-ink);
+  z-index: 1091;
+  width: min(810px, 94vw);
+  height: fit-content;
+  margin: auto;
+  outline: none;
+  font-family: var(--font-inter), sans-serif;
+}
+
+.paper {
+  padding: var(--inset);
+  background:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='165' height='165'%3E%3Cfilter id='paper'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.79' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' opacity='.125' filter='url(%23paper)'/%3E%3C/svg%3E"),
+    linear-gradient(112deg, #fffdf6, #fff9e9 59%, #fbefd8);
+  box-shadow:
+    inset 0 0 0 1px #fff9ea,
+    0 2px 3px #24190629,
+    0 24px 70px -12px #291b1266;
+  border: 1px solid #443831;
+}
+
+.frame {
+  position: relative;
+  border: 1.6px solid #413f3a;
+  border-radius: clamp(18px, 3vw, 33px);
+  overflow: hidden;
+}
+
+.scroll {
+  max-height: calc(94dvh - 2 * var(--inset) - 6px);
+  overflow: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+  scrollbar-color: #b09475 transparent;
+  padding: clamp(24px, 4vw, 44px) clamp(22px, 5vw, 52px) clamp(24px, 4vw, 40px);
+}
+
+.close {
+  position: absolute;
+  top: 9px;
+  right: 9px;
+  z-index: 1;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: #fff8e9de;
+}
+.close:hover {
+  background: #eee1cd;
+}
+
+.header {
+  position: relative;
+  margin-bottom: clamp(24px, 4.2vh, 38px);
+}
+
+.airmail {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.21em;
+  text-transform: uppercase;
+  color: #314a61;
+}
+.airmail::before {
+  content: "";
+  width: 48px;
+  height: 10px;
+  transform: skew(-29deg);
+  background: repeating-linear-gradient(
+    90deg,
+    #b4412b 0 7px,
+    transparent 7px 13px,
+    #355875 13px 20px,
+    transparent 20px 26px
+  );
+}
+
+.title {
+  font:
+    400 clamp(50px, 7.5vw, 78px)/1 var(--font-instrument-serif),
+    Georgia,
+    serif;
+  margin-top: 10px;
+  letter-spacing: -0.024em;
+}
+
+.postage {
+  position: absolute;
+  right: 25px;
+  top: -8px;
+  width: 205px;
+  height: 117px;
+  pointer-events: none;
+  filter: drop-shadow(0 1px 1px #5d473438);
+}
+
+.stamp {
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 98px;
+  height: 118px;
+  background: #fffef7;
+  mask:
+    radial-gradient(circle 2.3px at 50% 0, transparent 85%, black) 0 0 / 8px
+      100%,
+    radial-gradient(circle 2.3px at 50% 100%, transparent 85%, black) 0 0 / 8px
+      100%,
+    radial-gradient(circle 2.3px at 0 50%, transparent 85%, black) 0 0 / 100%
+      8px,
+    radial-gradient(circle 2.3px at 100% 50%, transparent 85%, black) 0 0 / 100%
+      8px;
+  mask-composite: intersect;
+  padding: 8px;
+  transform: rotate(7deg);
+}
+.stamp span {
+  display: block;
+  width: 100%;
+  height: 100%;
+  padding-top: 2px;
+  background:
+    linear-gradient(#38251182, transparent 30%),
+    url("/big-sur/golden-gate.webp") 90% 50% / cover;
+  text-align: center;
+  color: #fff9e6;
+  font:
+    18px/1.1 var(--font-instrument-serif),
+    serif;
+}
+.postmark {
+  width: 170px;
+  position: absolute;
+  top: 35px;
+  left: 0;
+  transform: rotate(-12deg);
+  fill: none;
+  stroke: #45413c;
+  opacity: 0.8;
+}
+.postmark text {
+  fill: #45413c;
+  stroke: none;
+  font:
+    700 7.6px var(--font-inter),
+    sans-serif;
+  letter-spacing: 1.5px;
+  text-anchor: middle;
+}
+
+.letter {
+  position: relative;
+}
+.form {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 24px 36px;
+}
+.form > div {
+  margin: 0;
+}
+.form > div:has(textarea),
+.form > div:last-child {
+  grid-column: 1 / -1;
+}
+.form .label {
+  font-size: 14px;
+  font-weight: 550;
+  color: #474645;
+  margin: 0;
+}
+.form .field {
+  font-size: 16px;
+  border-radius: 0;
+  border: none;
+  box-shadow: none;
+  padding: 0;
+  background: transparent;
+  color: #202e45;
+  line-height: 36px;
+  height: 36px;
+  border-bottom: 1px solid #66584973;
+}
+.form textarea.field {
+  height: 108px;
+  min-height: 108px;
+  resize: vertical;
+  background-image: repeating-linear-gradient(
+    transparent 0 35px,
+    #66584973 35px 36px
+  );
+}
+.form .field:focus {
+  outline: none;
+  box-shadow: 0 1px 0 #314a61;
+  border-color: #314a61;
+}
+.form .field[aria-invalid] {
+  border-color: var(--form-error);
+}
+.form .send {
+  background: #253e53;
+  color: #fff9e9;
+  width: auto;
+  gap: 14px;
+}
+.form .send:hover {
+  background: #384f62;
+}
+.address {
+  position: absolute;
+  left: 0;
+  bottom: 12px;
+  font-size: 14px;
+  color: #433c34;
+  text-decoration: underline;
+  text-decoration-color: #a99887;
+  text-underline-offset: 4px;
+}
+
+@media (max-width: 650px) {
+  .scroll {
+    padding: 28px 20px 22px;
+  }
+  .form {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 17px;
+  }
+  .form .send {
+    width: 100%;
+  }
+  .address {
+    position: static;
+    display: block;
+    text-align: center;
+    font-size: 13px;
+    margin-top: 18px;
+    overflow-wrap: anywhere;
+  }
+  .title {
+    font-size: clamp(38px, 11vw, 53px);
+  }
+  .postage {
+    transform-origin: right top;
+    transform: scale(0.57);
+    top: 1px;
+    right: 18px;
+  }
+  .postmark {
+    top: 60px;
+    left: 34px;
+  }
+  .close {
+    top: 1px;
+    right: 1px;
+    background: #fff8e9;
+  }
+}
+@media (max-width: 400px) {
+  .postage {
+    transform: scale(0.48);
+    top: 8px;
+    right: 12px;
+  }
+  .postmark {
+    left: 50px;
+  }
+}
+@media (max-width: 345px) {
+  .postmark {
+    display: none;
+  }
+}
+
+.flight {
+  display: none;
+  position: absolute;
+  pointer-events: none;
+  inset: 0;
+  margin: auto;
+  width: var(--sheet-width);
+  height: var(--sheet-height);
+}
+/* Scale the plane independently so the distance to the launch point never shrinks. */
+.airframe {
+  position: absolute;
+  inset: 0;
+  perspective: 900px;
+  filter: drop-shadow(0 12px 12px #29120b33);
+}
+
+/* Keep the original silhouette for the first beat of takeoff. */
+.airframe::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: url("/big-sur/plane.webp") center / contain no-repeat;
+}
+
+.wings,
+.far,
+.near {
+  position: absolute;
+  inset: 0;
+  transform-style: preserve-3d;
+}
+
+.keel,
+.far::before,
+.near::before,
+.far::after,
+.near::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+}
+
+.keel {
+  background: linear-gradient(130deg, #646976, #e1dee1);
+  clip-path: polygon(16% 50%, 100% 50%, 14% 98%);
+  transform: rotateX(-63deg);
+}
+
+.far {
+  transform: rotateX(-16deg);
+}
+
+.near {
+  transform: rotateX(21deg);
+}
+
+.far::before {
+  background: linear-gradient(160deg, #fffdf6, #ececf0 36%, #b4b1b2 59%);
+  clip-path: polygon(6% 18%, 100% 50%, 16% 50%);
+}
+
+.near::before {
+  background: linear-gradient(
+    166deg,
+    #918e91 40%,
+    #dad9dd 53%,
+    #fff8e9 74%,
+    #ffcf99
+  );
+  clip-path: polygon(17% 50%, 100% 50%, 28% 87%);
+}
+
+/* Each folded corner pivots along the diagonal from tail to nose. */
+.far::after {
+  transform-origin: left top;
+  clip-path: polygon(0 0, 100% 0, 100% 50.3%);
+  background: linear-gradient(195deg, #fffcf3 60%, #eedbc2);
+}
+.near::after {
+  transform-origin: left bottom;
+  clip-path: polygon(0 100%, 100% 49.7%, 100% 100%);
+  background: linear-gradient(345deg, #fff7e6 60%, #f6e5d0);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .stage[data-flight="true"] .flight {
+    display: block;
+    animation:
+      swoop 1.5s linear both,
+      lift 1.5s linear both;
+  }
+  .airframe {
+    animation: approach 1.5s linear both;
+  }
+  .airframe::after {
+    animation: leave 135ms 35ms ease-in both;
+  }
+  .flight .wings {
+    animation: bank 1.5s linear both;
+  }
+  .flight .keel {
+    animation: tuck 240ms 1s ease-in-out both;
+  }
+  .flight .far {
+    animation: flatten 390ms 1.05s ease-in-out both;
+  }
+  .flight .near {
+    animation: flatten 350ms 1.09s ease-in-out both;
+  }
+  .flight .far::before {
+    animation: spreadTop 235ms 990ms ease-in-out both;
+  }
+  .flight .near::before {
+    animation: spreadBottom 215ms 1.01s ease-in-out both;
+  }
+  .flight .far::after {
+    animation: openTop 285ms 1.185s cubic-bezier(0.36, 0.1, 0.25, 1) both;
+  }
+  .flight .near::after {
+    animation: openBottom 275ms 1.215s cubic-bezier(0.36, 0.1, 0.25, 1) both;
+  }
+  .stage[data-flight="true"] .paper {
+    animation: settle 530ms 1.41s cubic-bezier(0.3, 0.02, 0.22, 1) backwards;
+  }
+  .stage[data-flight="true"] .frame {
+    animation: ink 320ms 1.575s ease-out backwards;
+  }
+  .shade[data-flight="true"] {
+    animation: soften 1.5s ease-in-out both;
+  }
+  .stage[data-state="closed"],
+  .shade[data-state="closed"] {
+    animation: leave 180ms ease-in both;
+  }
+}
+
+/* The climb crests before the horizontal turn, so the nose keeps moving. */
+@keyframes lift {
+  0% {
+    translate: 0 var(--y);
+    animation-timing-function: cubic-bezier(0.3, 0.12, 0.58, 1);
+  }
+  26% {
+    translate: 0 clamp(-38vh, calc(var(--y) - 16vh), -13vh);
+    animation-timing-function: cubic-bezier(0.38, 0, 0.49, 1);
+  }
+  71% {
+    translate: 0 1.6vh;
+    animation-timing-function: ease-in-out;
+  }
+  94%,
+  100% {
+    translate: 0 0;
+  }
+}
+@keyframes swoop {
+  0% {
+    transform: translateX(var(--x));
+    animation-timing-function: cubic-bezier(0.32, 0.08, 0.56, 1);
+  }
+  34% {
+    transform: translateX(calc(var(--x) + min(11vw, 175px)));
+    animation-timing-function: cubic-bezier(0.36, 0, 0.4, 1);
+  }
+  79%,
+  100% {
+    transform: translateX(0);
+  }
+}
+@keyframes approach {
+  0% {
+    scale: var(--size);
+    animation-timing-function: ease-in;
+  }
+  34% {
+    scale: calc(var(--size) * 1.3);
+    animation-timing-function: cubic-bezier(0.34, 0.08, 0.3, 0.9);
+  }
+  76% {
+    scale: 0.85;
+    animation-timing-function: ease-out;
+  }
+  95% {
+    opacity: 1;
+    scale: 1;
+  }
+  100% {
+    scale: 1;
+    opacity: 0;
+    visibility: hidden;
+  }
+}
+@keyframes bank {
+  0% {
+    opacity: 0;
+    transform: rotateZ(-26deg) rotateX(0deg) rotateY(0deg) rotateX(0deg);
+    animation-timing-function: ease-in-out;
+  }
+  9% {
+    opacity: 1;
+  }
+  19% {
+    transform: rotateZ(-39deg) rotateX(-7deg) rotateY(-7deg) rotateX(-16deg);
+    animation-timing-function: ease-in;
+  }
+  34% {
+    transform: rotateZ(-11deg) rotateX(-26deg) rotateY(-83deg) rotateX(-62deg);
+    animation-timing-function: ease-out;
+  }
+  55% {
+    transform: rotateZ(-24deg) rotateX(-9deg) rotateY(-168deg) rotateX(-7deg);
+    animation-timing-function: ease-in-out;
+  }
+  79% {
+    transform: rotateZ(5deg) rotateX(13deg) rotateY(-183deg) rotateX(0deg);
+    animation-timing-function: ease-in-out;
+  }
+  100% {
+    transform: rotateZ(-3deg) rotateX(0deg) rotateY(-180deg) rotateX(0deg);
+  }
+}
+@keyframes tuck {
+  to {
+    transform: rotateX(-90deg);
+    opacity: 0;
+  }
+}
+@keyframes flatten {
+  to {
+    transform: rotateX(0);
+  }
+}
+@keyframes spreadTop {
+  to {
+    clip-path: polygon(0 0, 100% 50%, 0 50.3%);
+  }
+}
+@keyframes spreadBottom {
+  to {
+    clip-path: polygon(0 49.7%, 100% 50%, 0 100%);
+  }
+}
+@keyframes openTop {
+  from {
+    opacity: 0;
+    transform: rotate3d(3.2, 1, 0, -98deg);
+  }
+  30% {
+    opacity: 1;
+  }
+  to {
+    transform: rotate3d(3.2, 1, 0, 0deg);
+  }
+}
+@keyframes openBottom {
+  from {
+    opacity: 0;
+    transform: rotate3d(3.2, -1, 0, 98deg);
+  }
+  30% {
+    opacity: 1;
+  }
+  to {
+    transform: rotate3d(3.2, -1, 0, 0deg);
+  }
+}
+@keyframes settle {
+  from {
+    visibility: hidden;
+  }
+  0%,
+  15% {
+    transform: rotate(-3deg) scale(var(--sheet-x), var(--sheet-y));
+  }
+  to {
+    visibility: visible;
+    transform: rotate(0) scale(1);
+  }
+}
+@keyframes ink {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+@keyframes soften {
+  0% {
+    opacity: 0;
+  }
+  32% {
+    opacity: 0.06;
+  }
+  100% {
+    opacity: 1;
+  }
+}
+@keyframes leave {
+  to {
+    opacity: 0;
+  }
+}

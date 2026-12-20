@@ -2,17 +2,19 @@
 
 import { DashboardTableOfContents } from "@components/blog/toc";
 import type { TableOfContents } from "@/lib/toc";
-import { useEffect, useState } from "react";
+import { useCallback, useState } from "react";
 
 type TocItem = NonNullable<TableOfContents["items"]>[number];
 
 export function ClientSideTableOfContents() {
   const [items, setItems] = useState<TocItem[]>([]);
 
-  useEffect(() => {
+  const collectHeadings = useCallback((panel: HTMLDivElement | null) => {
+    const article = panel?.closest("main")?.querySelector("article");
+    if (!article) return;
     // rehype-autolink-headings wraps each heading's text in .subheading-anchor; h3+ nest under the previous h2
     const toc: TocItem[] = [];
-    document
+    article
       .querySelectorAll<HTMLAnchorElement>(".subheading-anchor")
       .forEach((anchor) => {
         const item = {
@@ -29,5 +31,9 @@ export function ClientSideTableOfContents() {
     setItems(toc);
   }, []);
 
-  return <DashboardTableOfContents toc={{ items }} />;
+  return (
+    <div ref={collectHeadings} className="mt-4 min-h-0 overflow-y-auto">
+      <DashboardTableOfContents toc={{ items }} />
+    </div>
+  );
 }

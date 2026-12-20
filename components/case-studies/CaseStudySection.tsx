@@ -3,7 +3,7 @@ import { cn } from "@lib/utils";
 import { useId, type ReactNode } from "react";
 
 export const eyebrow =
-  "text-[12px] leading-none font-semibold tracking-[0.2em] text-white/60 uppercase";
+  "text-[12px] leading-none font-semibold tracking-[0.2em] text-ink/70 uppercase";
 
 // Shell shared by every case-study section: eyebrow + h2 on the transparent canvas, revealed on scroll.
 // Children may include absolutely positioned decor with -z-10; the content box is the containing block.
@@ -35,7 +35,7 @@ const CaseStudySection = ({
         <p className={eyebrow}>{label}</p>
         <h2
           id={headingId}
-          className="mt-4 max-w-[760px] text-[34px] leading-[1.05] font-semibold tracking-[-0.03em] text-white sm:text-[48px]"
+          className="mt-4 max-w-[760px] text-[34px] leading-[1.05] font-semibold tracking-[-0.03em] text-ink sm:text-[48px]"
         >
           {title}
         </h2>

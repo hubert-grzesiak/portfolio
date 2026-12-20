@@ -38,6 +38,7 @@ export const metadata: Metadata = {
 const RootLayout = ({ children }: { children: React.ReactNode }) => {
   return (
     <html
+      data-scroll-behavior="smooth"
       lang="en"
       className={cn("dark", inter.variable, instrumentSerif.variable)}
       style={{ colorScheme: "dark" }}

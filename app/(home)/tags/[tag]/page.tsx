@@ -79,7 +79,7 @@ export default async function TagPage({ params }: TagPageProps) {
   const totalPostsCount = posts.filter((p) => p.published).length;
 
   return (
-    <main className="overflow-x-clip text-white">
+    <main className="overflow-x-clip text-ink">
       <BlogHero
         eyebrow="Category"
         title={readableTitle}
@@ -101,7 +101,7 @@ export default async function TagPage({ params }: TagPageProps) {
               ))}
             </ul>
           ) : (
-            <p className="liquid-glass rounded-[28px] px-6 py-12 text-center text-white/70">
+            <p className="liquid-glass rounded-[28px] px-6 py-12 text-center text-ink/70">
               No articles found in this category yet.
             </p>
           )}
@@ -122,7 +122,7 @@ export default async function TagPage({ params }: TagPageProps) {
             </div>
             <Link
               href="/tags"
-              className="mt-6 inline-flex items-center gap-1.5 text-[13px] font-medium text-white/70 transition-colors hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white/70"
+              className="mt-6 inline-flex items-center gap-1.5 text-[13px] font-medium text-ink/70 transition-colors hover:text-ink focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink/70"
             >
               Browse all topics
               <ArrowRight className="h-4 w-4" aria-hidden="true" />

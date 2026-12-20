@@ -4,8 +4,6 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { Code2, Database, Gauge, Wrench } from "lucide-react";
 import GithubContributionCalendar from "@components/github/GithubContributionCalendar";
-import Accent from "@components/v3/shared/Accent";
-import { GlassOrb, OrbitRings } from "@components/v3/shared/Decor";
 import Reveal from "@components/v3/home/Reveal";
 import AboutBadge from "@components/v3/about/AboutBadge";
 import MagicBento from "@components/reactbits/MagicBento";
@@ -29,10 +27,10 @@ export const metadata: Metadata = {
 
 // Reading column inside glass: white headings, 70% body, quiet markers, underlined links.
 const prose =
-  "prose prose-invert max-w-none prose-headings:font-semibold prose-headings:tracking-[-0.03em] prose-headings:text-white prose-h2:mt-0 prose-h2:mb-5 prose-h2:text-[28px] prose-h2:leading-[1.1] sm:prose-h2:text-[34px] prose-p:text-white/70 prose-li:text-white/70 prose-li:marker:text-white/40 prose-strong:font-semibold prose-strong:text-white prose-a:text-white prose-a:decoration-white/30 prose-a:underline-offset-4 hover:prose-a:decoration-white";
+  "prose max-w-none prose-headings:font-semibold prose-headings:tracking-[-0.03em] prose-headings:text-ink prose-h2:mt-0 prose-h2:mb-5 prose-h2:text-[28px] prose-h2:leading-[1.1] sm:prose-h2:text-[34px] prose-p:text-ink/70 prose-li:text-ink/70 prose-li:marker:text-ink/40 prose-strong:font-semibold prose-strong:text-ink prose-a:text-ink prose-a:decoration-ink/30 prose-a:underline-offset-4 hover:prose-a:decoration-ink";
 
 const sectionTitle =
-  "text-[34px] leading-[1.05] font-semibold tracking-[-0.03em] text-white sm:text-[48px]";
+  "text-[34px] leading-[1.05] font-semibold tracking-[-0.03em] text-ink sm:text-[48px]";
 
 const competencies = [
   {
@@ -64,7 +62,7 @@ const bentoGlass = {
   "--mb-highlight": "transparent",
   // the glass's outer depth shadow, moved to the card (its overflow:hidden would clip it)
   "--mb-shadow":
-    "0 1px 2px rgb(0 0 0 / 0.35), 0 18px 48px -18px rgb(0 0 0 / 0.7)",
+    "0 1px 2px rgb(71 40 14 / 0.12), 0 18px 48px -18px rgb(71 40 14 / 0.2)",
   "--mb-pad": "0px",
   "--mb-glow-alpha": 1,
   "--mb-spot-alpha": 0.16,
@@ -75,16 +73,15 @@ export default function AboutPage() {
   return (
     <main className="overflow-x-clip pb-16 lg:pb-24">
       <header className="relative isolate px-5 pt-32 pb-12 sm:px-6 sm:pt-40 lg:pb-16">
-        <OrbitRings className="pointer-events-none absolute top-16 -right-32 -z-10 h-[420px] w-[420px] opacity-70 sm:right-0 lg:h-[520px] lg:w-[520px]" />
         <div className="mx-auto grid max-w-[1120px] gap-8 lg:grid-cols-[minmax(0,1fr)_320px]">
           <div>
-            <p className="mb-5 text-[12px] leading-none font-semibold tracking-[0.2em] text-white/60 uppercase">
+            <p className="mb-5 text-[12px] leading-none font-semibold tracking-[0.2em] text-ink/70 uppercase">
               About
             </p>
-            <h1 className="max-w-[820px] font-display text-[52px] leading-[0.95] text-white sm:text-[76px] lg:text-[96px]">
-              About <Accent>Hubert Grzesiak</Accent>
+            <h1 className="max-w-[820px] font-display text-[52px] leading-[0.95] text-ink sm:text-[76px] lg:text-[96px]">
+              Hubert Grzesiak
             </h1>
-            <p className="mt-6 max-w-[620px] text-[17px] leading-8 text-white/70">
+            <p className="mt-6 max-w-[620px] text-[17px] leading-8 text-ink/70">
               Software Engineer specializing in React, Next.js, Core Web Vitals
               optimization, and modern product engineering.
             </p>
@@ -96,10 +93,6 @@ export default function AboutPage() {
 
       <article className="mx-auto max-w-[1120px] space-y-16 px-5 sm:px-6 lg:space-y-24">
         <div className="relative isolate">
-          <GlassOrb
-            hue="violet"
-            className="pointer-events-none absolute -top-24 -right-16 -z-10 hidden h-72 w-72 xl:block"
-          />
           <div className="liquid-glass rounded-[32px] px-6 py-10 sm:px-12 sm:py-14">
             <div className={`mx-auto max-w-[720px] space-y-14 ${prose}`}>
               <section>
@@ -177,7 +170,7 @@ export default function AboutPage() {
 
         <Reveal>
           <section aria-labelledby="competencies-title">
-            <p className="mb-4 text-[12px] leading-none font-semibold tracking-[0.2em] text-white/60 uppercase">
+            <p className="mb-4 text-[12px] leading-none font-semibold tracking-[0.2em] text-ink/70 uppercase">
               Toolkit
             </p>
             <h2 id="competencies-title" className={sectionTitle}>
@@ -188,20 +181,20 @@ export default function AboutPage() {
               columns={2}
               gap={16}
               radius={28}
-              glowColor="#aab8ff"
+              glowColor="#ffc982"
               spotlightRadius={320}
               style={bentoGlass}
               items={competencies.map(({ title, icon: Icon, text }) => ({
                 id: title,
                 content: (
                   <div className="liquid-glass flex-1 rounded-[28px] p-6 select-text sm:p-8">
-                    <span className="mb-6 grid h-11 w-11 place-items-center rounded-full bg-white/10 text-white shadow-[inset_0_1px_0_rgb(255_255_255/0.18)]">
+                    <span className="mb-6 grid h-11 w-11 place-items-center rounded-full bg-ink/10 text-ink shadow-[inset_0_1px_0_rgb(255_255_255/0.18)]">
                       <Icon className="h-5 w-5" aria-hidden="true" />
                     </span>
-                    <h3 className="text-[22px] font-semibold tracking-[-0.02em] text-white">
+                    <h3 className="text-[22px] font-semibold tracking-[-0.02em] text-ink">
                       {title}
                     </h3>
-                    <p className="mt-3 text-[15px] leading-7 text-white/70">
+                    <p className="mt-3 text-[15px] leading-7 text-ink/70">
                       {text}
                     </p>
                   </div>
@@ -213,7 +206,7 @@ export default function AboutPage() {
 
         <Reveal>
           <section aria-labelledby="github-title">
-            <p className="mb-4 text-[12px] leading-none font-semibold tracking-[0.2em] text-white/60 uppercase">
+            <p className="mb-4 text-[12px] leading-none font-semibold tracking-[0.2em] text-ink/70 uppercase">
               Open source
             </p>
             <h2 id="github-title" className={`mb-10 ${sectionTitle}`}>

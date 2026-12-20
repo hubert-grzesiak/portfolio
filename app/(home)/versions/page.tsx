@@ -1,6 +1,4 @@
 import type { Metadata } from "next";
-import Accent from "@components/v3/shared/Accent";
-import { GlassOrb } from "@components/v3/shared/Decor";
 import VersionCard from "@components/v3/versions/VersionCard";
 
 export const metadata: Metadata = {
@@ -16,11 +14,21 @@ export const metadata: Metadata = {
 const versions = [
   {
     label: "Current",
-    version: "v3",
+    version: "v4",
     href: "/",
+    title: "San Francisco",
+    description:
+      "Golden Gate at sunset, drifting fog and illustrated postcards from the American West.",
+    image: "/images/versions/v4.jpg",
+    foil: "#ffce95",
+  },
+  {
+    label: "Archive",
+    version: "v3",
+    href: "/v3",
     title: "Cinematic portfolio",
     description:
-      "The current dark, video-led version with a contact modal and updated services.",
+      "A full-screen film, floating glass panels and an animated introduction.",
     image: "/images/versions/v3.jpg",
     foil: "#a9bcff",
   },
@@ -28,9 +36,9 @@ const versions = [
     label: "Archive",
     version: "v2",
     href: "/v2",
-    title: "Brutalist gradient version",
+    title: "Brutalist gradients",
     description:
-      "The previous experimental layout with brutalist cards and gradient backgrounds.",
+      "Bold cards, bright gradients and an experiment with brutalist design.",
     image: "/images/versions/v2.jpg",
     foil: "#c8b4ff",
   },
@@ -40,7 +48,7 @@ const versions = [
     href: "/v1",
     title: "Original portfolio",
     description:
-      "The preserved version of the earlier homepage with the original section structure.",
+      "The first homepage, with my early projects and the original layout.",
     image: "/images/versions/v1.jpg",
     foil: "#9fe6ff",
   },
@@ -49,29 +57,20 @@ const versions = [
 const VersionsPage = () => {
   return (
     <main className="relative isolate overflow-x-clip px-5 pt-32 pb-16 sm:px-6 sm:pt-40 lg:pb-24">
-      {/* Decor stays off the text: one orb beside the heading. */}
-      <GlassOrb
-        hue="violet"
-        className="pointer-events-none absolute top-[150px] right-[4%] -z-10 hidden h-64 w-64 xl:block"
-      />
-
       <section className="mx-auto max-w-[1120px]">
-        <p className="mb-5 text-[12px] leading-none font-semibold tracking-[0.2em] text-white/60 uppercase">
-          Portfolio archive
+        <p className="mb-5 text-[12px] leading-none font-semibold tracking-[0.2em] text-ink/70 uppercase">
+          Design archive
         </p>
-        <h1 className="max-w-[900px] font-display text-[52px] leading-[0.95] text-white sm:text-[76px] lg:text-[96px]">
-          {/* one text node incl. the space: a separate " " node before an inline-flex drops it from the accessible name */}
-          {"Previous versions, kept as a visible "}
-          <Accent>design history.</Accent>
+        <h1 className="font-display max-w-[900px] text-[52px] leading-[0.95] text-ink sm:text-[76px] lg:text-[96px]">
+          Portfolio versions
         </h1>
-        <p className="mt-6 max-w-[620px] text-[17px] leading-8 text-white/70">
-          The current homepage is v3. Older directions stay available here for
-          comparison and reference.
+        <p className="mt-6 max-w-[620px] text-[17px] leading-8 text-ink/70">
+          Explore all four designs, from my first homepage to San Francisco.
         </p>
       </section>
 
       <section
-        className="mx-auto mt-12 grid max-w-[1120px] gap-x-4 gap-y-12 sm:grid-cols-2 lg:mt-16 lg:grid-cols-3"
+        className="mx-auto mt-12 grid max-w-[1120px] gap-x-4 gap-y-12 sm:grid-cols-2 lg:mt-16 lg:grid-cols-4"
         aria-label="Versions"
       >
         {versions.map((item) => (

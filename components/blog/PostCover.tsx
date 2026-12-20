@@ -45,14 +45,14 @@ const icons: Record<string, LucideIcon> = {
   "web-development": Globe,
 };
 
-// Tuned to sit next to the blue/violet/cyan ambient light; one warm pair for variety.
+// Sky, horizon, distant hills, sea and foreground ink.
 const palettes = [
-  ["#4f7cff", "#9b6bff", "#2fd0f0"],
-  ["#7d4dff", "#ff6fb1", "#4f7cff"],
-  ["#1fb6e0", "#3b6bff", "#b18cff"],
-  ["#ff8a4c", "#ff4f8b", "#7d4dff"],
-  ["#2ad4a8", "#1fb6e0", "#4f62ff"],
-  ["#ffb547", "#ff6a5c", "#9b6bff"],
+  ["#f79768", "#ffda8c", "#d06a46", "#678697", "#293f55"],
+  ["#85b9d1", "#ffe4b2", "#ac7465", "#55939b", "#29495a"],
+  ["#d9b1b8", "#ffc589", "#bc6763", "#8d8398", "#493e5b"],
+  ["#ed8961", "#ffd9af", "#ca7051", "#5a8597", "#234562"],
+  ["#93b7c8", "#ffdfa6", "#bc805d", "#689893", "#334552"],
+  ["#fcbd76", "#ffe5aa", "#cf7349", "#ad6761", "#5e3842"],
 ];
 
 // FNV-1a: the same slug always yields the same artwork, on server and client.
@@ -78,35 +78,24 @@ interface PostCoverProps {
   className?: string;
 }
 
-/** Decorative per-post artwork: soft liquid gradient plus a glass disc with an icon for the post's topic. */
+// Give each topic its own sun stamp and each story a stable coastline.
 export function PostCover({ slug, tags, className }: PostCoverProps) {
   const id = useId();
   const seed = hash(slug);
   const range = seededRange(seed);
-  const colors = palettes[seed % palettes.length];
+  const [sky, horizon, hills, sea, ink] = palettes[seed % palettes.length];
   // hasOwn, not `in`: a tag like "constructor" must not hit Object.prototype
   const topic = tags
     ?.map((tag) => tag.toLowerCase())
     .find((tag) => Object.hasOwn(icons, tag));
   const Icon = topic ? icons[topic] : BookOpen;
-  const blobs = colors.map((color, i) => ({
-    color,
-    cx: range(i * 130, i * 130 + 140),
-    cy: range(10, 240),
-    r: range(150, 230),
-  }));
-  const wave = (top: number) =>
-    `M0 ${range(top, top + 40)} C${range(80, 160)} ${range(top - 50, top + 30)} ${range(240, 320)} ${range(top, top + 80)} 400 ${range(top - 20, top + 40)} V250 H0Z`;
-  const bubbles = Array.from({ length: 5 }, () => ({
-    cx: range(20, 380),
-    cy: range(20, 230),
-    r: range(3, 11),
-  }));
+  const headland = range(40, 145);
+  const shore = range(70, 180);
 
   return (
     <div
       aria-hidden="true"
-      className={cn("relative overflow-hidden bg-[#070912]", className)}
+      className={cn("relative overflow-hidden", className)}
     >
       <svg
         viewBox="0 0 400 250"
@@ -115,73 +104,40 @@ export function PostCover({ slug, tags, className }: PostCoverProps) {
         focusable="false"
       >
         <defs>
-          {blobs.map((blob, i) => (
-            <radialGradient key={i} id={`${id}-b${i}`}>
-              <stop offset="0%" stopColor={blob.color} stopOpacity="0.9" />
-              <stop offset="100%" stopColor={blob.color} stopOpacity="0" />
-            </radialGradient>
-          ))}
-        </defs>
-        {blobs.map((blob, i) => (
-          <circle
-            key={i}
-            cx={blob.cx}
-            cy={blob.cy}
-            r={blob.r}
-            fill={`url(#${id}-b${i})`}
-          />
-        ))}
-        <path
-          d={wave(120)}
-          fill="#fff"
-          fillOpacity="0.05"
-          stroke="#fff"
-          strokeOpacity="0.16"
-        />
-        <path
-          d={wave(170)}
-          fill="#fff"
-          fillOpacity="0.06"
-          stroke="#fff"
-          strokeOpacity="0.12"
-        />
-        {bubbles.map((bubble, i) => (
-          <circle
-            key={i}
-            {...bubble}
-            fill="#fff"
-            fillOpacity="0.06"
-            stroke="#fff"
-            strokeOpacity="0.28"
-          />
-        ))}
-      </svg>
-      {/* separate SVG sized by the cover's height, so the disc stays modest on wide banners */}
-      <svg
-        viewBox="0 0 80 80"
-        className="absolute top-1/2 left-1/2 aspect-square h-[38%] -translate-x-1/2 -translate-y-1/2"
-        focusable="false"
-      >
-        <defs>
-          <radialGradient id={`${id}-disc`} cx="35%" cy="25%" r="80%">
-            <stop offset="0%" stopColor="#fff" stopOpacity="0.32" />
-            <stop offset="100%" stopColor="#fff" stopOpacity="0.06" />
-          </radialGradient>
-          <linearGradient id={`${id}-rim`} x1="0" y1="0" x2="1" y2="1">
-            <stop offset="0%" stopColor="#fff" stopOpacity="0.85" />
-            <stop offset="50%" stopColor="#fff" stopOpacity="0.08" />
-            <stop offset="100%" stopColor="#fff" stopOpacity="0.4" />
+          <linearGradient id={id} x2="0" y2="1">
+            <stop stopColor={sky} />
+            <stop offset="63%" stopColor={horizon} />
           </linearGradient>
         </defs>
-        <circle cx="40" cy="40" r="40" fill={`url(#${id}-disc)`} />
-        <circle
-          cx="40"
-          cy="40"
-          r="39.5"
-          fill="none"
-          stroke={`url(#${id}-rim)`}
+        <rect width="400" height="250" fill={`url(#${id})`} />
+        <path
+          d="M0 74q74 -12 130 0H0 M246 51q60 -8 136 0Z M25 94q23 -5 76 0Z"
+          fill="#fff3cd"
+          opacity=".55"
         />
-        <Icon x={22} y={22} size={36} color="#fff" strokeWidth={1.5} />
+        <circle cx="200" cy="111" r="44" fill="#fff5ce" />
+        <Icon x={178} y={89} size={44} color={ink} strokeWidth={1.35} />
+        <path
+          d={`M0 126 Q${headland} 137 162 163 H400 V111 Q337 108 291 141 L237 163 H0Z`}
+          fill={hills}
+        />
+        <path d="M0 163H400V250H0Z" fill={sea} />
+        <path
+          d="M158 163h88l-42 4 25 3-44 3 39 3-28 2 23 3-53 2 33-4-30-4 35-5Z M178 191l55-4-8 4Z M32 195l100-5-23 4Z M237 175l58-4-15 4Z M139 204l113-3-66 6Z"
+          fill={horizon}
+          opacity=".82"
+        />
+        <path
+          d={`M0 149l${headland} 19 36 11L0 182z M400 135l-${shore / 2} 31 -21 19 51 9 6 13 -${shore} 19 -29 24H400Z M0 206L32 215L${shore} 239L178 250H0Z`}
+          fill={ink}
+        />
+        <path
+          d="M278 85q6-2 12 4 2-6 10-7 M303 69q5 0 9 4 3-5 8-5"
+          fill="none"
+          stroke={ink}
+          strokeWidth="1.5"
+          strokeLinecap="round"
+        />
       </svg>
     </div>
   );

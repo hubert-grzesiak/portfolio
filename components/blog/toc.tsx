@@ -89,7 +89,7 @@ function Tree({ tree, level = 1, activeItem }: TreeProps) {
   return tree?.items?.length && level < 3 ? (
     <ul
       className={cn("m-0 list-none", {
-        "space-y-0.5 border-l border-white/10": level === 1,
+        "space-y-0.5 border-l border-ink/10": level === 1,
       })}
     >
       {tree.items.map((item, index) => {
@@ -100,11 +100,11 @@ function Tree({ tree, level = 1, activeItem }: TreeProps) {
               href={item.url}
               aria-current={active ? "location" : undefined}
               className={cn(
-                "-ml-px block rounded-r-lg border-l py-1.5 pr-2 text-[13px] leading-snug transition-colors focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-white/70",
+                "-ml-px block rounded-r-lg border-l py-1.5 pr-2 text-[13px] leading-snug transition-colors focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-ink/70",
                 level === 1 ? "pl-4" : "pl-7",
                 active
-                  ? "border-white bg-white/[0.07] font-medium text-white"
-                  : "border-transparent text-white/60 hover:text-white",
+                  ? "border-ink bg-ink/[0.07] font-medium text-ink"
+                  : "border-transparent text-ink/70 hover:text-ink",
               )}
             >
               {item.title}

@@ -1,7 +1,5 @@
 import React from "react";
 import type { Metadata } from "next";
-import Accent from "@components/v3/shared/Accent";
-import { GlassOrb } from "@components/v3/shared/Decor";
 
 export const metadata: Metadata = {
   title: "Privacy Policy | Hubert Grzesiak",
@@ -25,25 +23,20 @@ export default function PrivacyPage() {
 
   return (
     <main className="relative isolate overflow-x-clip px-5 pt-32 pb-16 sm:px-6 sm:pt-40 lg:pb-24">
-      {/* Orb peeks out behind the panel's right edge (off the text) so the glass refracts it. */}
-      <GlassOrb
-        hue="cyan"
-        className="pointer-events-none absolute top-[420px] left-[calc(50%+380px)] -z-10 hidden h-80 w-80 lg:block"
-      />
       <header className="mx-auto mb-12 max-w-[880px] lg:mb-16">
-        <p className="mb-5 text-[12px] leading-none font-semibold tracking-[0.2em] text-white/60 uppercase">
+        <p className="mb-5 text-[12px] leading-none font-semibold tracking-[0.2em] text-ink/70 uppercase">
           Legal
         </p>
-        <h1 className="font-display text-[52px] leading-[0.95] text-white sm:text-[76px] lg:text-[96px]">
-          Privacy <Accent>Policy</Accent>
+        <h1 className="font-display text-[52px] leading-[0.95] text-ink sm:text-[76px] lg:text-[96px]">
+          Privacy Policy
         </h1>
-        <p className="mt-6 text-[14px] text-white/60">
+        <p className="mt-6 text-[14px] text-ink/70">
           Last updated: <time dateTime="2026-09-17">{lastUpdated}</time>
         </p>
       </header>
 
       <article className="liquid-glass mx-auto max-w-[880px] rounded-[32px] px-6 py-10 sm:px-12 sm:py-14">
-        <div className="prose prose-invert max-w-none space-y-12 prose-headings:font-semibold prose-headings:tracking-[-0.02em] prose-headings:text-white prose-h2:mt-0 prose-h2:mb-4 prose-h2:text-[22px] prose-h2:leading-[1.2] sm:prose-h2:text-[26px] prose-p:text-white/70 prose-li:text-white/70 prose-li:marker:text-white/40 prose-strong:font-semibold prose-strong:text-white prose-code:rounded-md prose-code:bg-white/10 prose-code:px-1.5 prose-code:py-0.5 prose-code:font-medium prose-code:text-white prose-code:before:content-none prose-code:after:content-none prose-a:text-white prose-a:decoration-white/30 prose-a:underline-offset-4 hover:prose-a:decoration-white">
+        <div className="prose max-w-none space-y-12 prose-headings:font-semibold prose-headings:tracking-[-0.02em] prose-headings:text-ink prose-h2:mt-0 prose-h2:mb-4 prose-h2:text-[22px] prose-h2:leading-[1.2] sm:prose-h2:text-[26px] prose-p:text-ink/70 prose-li:text-ink/70 prose-li:marker:text-ink/40 prose-strong:font-semibold prose-strong:text-ink prose-code:rounded-md prose-code:bg-ink/10 prose-code:px-1.5 prose-code:py-0.5 prose-code:font-medium prose-code:text-ink prose-code:before:content-none prose-code:after:content-none prose-a:text-ink prose-a:decoration-ink/30 prose-a:underline-offset-4 hover:prose-a:decoration-ink">
           <section>
             <h2>1. Introduction and Overview</h2>
             <p>

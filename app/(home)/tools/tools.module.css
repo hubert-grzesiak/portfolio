@@ -1,8 +1,8 @@
 .page {
-  --edge: #ffffff20;
-  --dim: #b2b8c9;
-  --blue: #afc5ff;
-  color: #fafaff;
+  --edge: #63422436;
+  --dim: #5a534d;
+  --accent: var(--site-accent);
+  color: var(--site-ink);
   max-width: 1168px;
   padding: clamp(116px, 14vh, 165px) 24px 80px;
   margin: auto;
@@ -19,14 +19,11 @@
   margin: 12px 0;
   overflow-wrap: anywhere;
 }
-.intro em {
-  color: #bacaff;
-}
 .intro p {
   font-size: clamp(15px, 2vw, 17px);
-  color: #c0c5d5;
+  color: var(--dim);
   line-height: 1.55;
-  max-width: 680px;
+  max-width: 540px;
 }
 .back,
 .guide a,
@@ -35,7 +32,7 @@
   align-items: center;
   gap: 7px;
   width: fit-content;
-  color: var(--blue);
+  color: var(--accent);
   font-size: 14px;
 }
 .back:hover,
@@ -43,7 +40,7 @@
   text-decoration: underline;
 }
 .page :focus-visible {
-  outline: 2px solid var(--blue);
+  outline: 2px solid var(--accent);
   outline-offset: 3px;
 }
 .cards {
@@ -62,9 +59,9 @@
   display: block;
   border-radius: 24px;
   border: 1px solid var(--edge);
-  background: linear-gradient(130deg, #212431, #11141efc 70%);
+  background: #fffdf7ec;
   box-shadow:
-    0 12px 50px #0003,
+    0 8px 26px #96592411,
     inset 0 1px #ffffff10;
 }
 .card {
@@ -73,13 +70,13 @@
   transition: border-color 0.15s;
 }
 .card:hover {
-  border-color: #adbeff95;
+  border-color: #bf7344;
 }
 .caption {
   padding: 16px 14px 14px;
 }
 .tag {
-  color: var(--blue);
+  color: var(--accent);
   font-size: 11px;
   letter-spacing: 0.13em;
   font-weight: 650;
@@ -100,7 +97,7 @@
   color: var(--dim);
 }
 .card:hover svg {
-  color: white;
+  color: var(--accent);
 }
 .caption p {
   color: var(--dim);
@@ -119,13 +116,13 @@
   color: #fff;
   font-size: 16px;
   box-shadow: inset 0 0 0 1px #ffffff12;
-  background: radial-gradient(ellipse at 75% 15%, #40649d, #16224b 73%);
+  background: radial-gradient(ellipse at 75% 15%, #edb675, #ac5a38 73%);
 }
 .art > div,
 .glass {
   width: min(80%, 258px);
   border: 1px solid #ffffff3a;
-  background: #0b1123c9;
+  background: #302738c9;
   border-radius: 15px;
   box-shadow: 0 12px 30px #04071b42;
   padding: 16px 21px;
@@ -142,7 +139,7 @@
 }
 .snippet strong {
   display: block;
-  color: #a6c3ff;
+  color: #ffe0ab;
   font-weight: 500;
   margin: 5px 0;
 }
@@ -199,7 +196,7 @@
   color: #ffb7a3;
 }
 .art[data-tool="code-beautifier"] {
-  background: linear-gradient(135deg, #292758, #6a4fb5);
+  background: linear-gradient(135deg, #82422d, #d2844c);
 }
 .code,
 .utm {
@@ -227,7 +224,7 @@
 }
 .result {
   border-left: 1px solid var(--edge);
-  background: #080b1359;
+  background: #faeddc8a;
   border-radius: 0 24px 24px 0;
 }
 .fields label {
@@ -243,11 +240,11 @@
   padding: 11px 13px;
   border-radius: 10px;
   border: 1px solid var(--edge);
-  background: #090c15;
+  background: #fffdfa;
   margin-top: 7px;
   font-weight: 400;
   line-height: 1.55;
-  color: white;
+  color: var(--site-ink);
 }
 .fields textarea {
   resize: vertical;
@@ -260,7 +257,7 @@
   cursor: pointer;
 }
 .fields input {
-  accent-color: var(--blue);
+  accent-color: var(--accent);
 }
 .fields input[type="checkbox"] {
   margin-right: 8px;
@@ -298,7 +295,7 @@
 .workspace button {
   padding: 10px 15px;
   border-radius: 11px;
-  background: #c4d2ff;
+  background: #ffcf91;
   color: #12172a;
   display: flex;
   gap: 7px;
@@ -307,7 +304,7 @@
   font-size: 13px;
 }
 .workspace button:enabled:hover {
-  background: #e2e8ff;
+  background: #ffb364;
 }
 .workspace button:disabled {
   opacity: 0.55;
@@ -315,7 +312,7 @@
 }
 .output {
   margin: 0;
-  color: #d4deff;
+  color: #613718;
   white-space: pre-wrap;
   overflow-wrap: anywhere;
   max-height: 330px;
@@ -326,7 +323,7 @@
     monospace;
 }
 .error {
-  color: #ffc49c;
+  color: #9c3620;
   font-size: 14px;
 }
 .preview {
@@ -392,7 +389,7 @@
 .guide p {
   font-size: 15px;
   line-height: 1.75;
-  color: #b9c0d1;
+  color: var(--dim);
   margin-top: 12px;
 }
 .guide a {
@@ -400,7 +397,7 @@
   margin-top: 14px;
   font-size: 14px;
   font-weight: 550;
-  color: var(--blue);
+  color: var(--accent);
 }
 .guide a:hover {
   text-decoration: underline;
@@ -458,7 +455,7 @@
 }
 .social {
   border: 1px solid var(--edge);
-  background: #151824;
+  background: #fffdfa;
   display: grid;
   overflow-wrap: anywhere;
   gap: 3px;
@@ -481,7 +478,8 @@
   display: grid;
   place-items: center;
   min-height: 84px;
-  background: linear-gradient(135deg, #45518f, #553269);
+  color: #fff;
+  background: linear-gradient(135deg, #754637, #915631);
   border-radius: 14px 14px 0 0;
 }
 .summary > div {
@@ -506,13 +504,13 @@
 .categories a {
   padding: 9px 16px;
   font-size: 14px;
-  color: #dce6ff;
-  background: #ffffff09;
+  color: var(--site-ink);
+  background: #fffbf3d9;
   border: 1px solid var(--edge);
   border-radius: 24px;
 }
 .categories a:hover {
-  background: #ffffff17;
+  background: #fff;
 }
 .group {
   margin-top: 42px;
@@ -528,13 +526,13 @@
   background: linear-gradient(120deg, #054052, #227c7b);
 }
 .art[data-tool="ai-prompt-builder"] {
-  background: linear-gradient(130deg, #48235b, #a34a87);
+  background: linear-gradient(130deg, #553830, #be6e40);
 }
 .art[data-tool="seo-audit"] {
-  background: linear-gradient(130deg, #30395e, #147c83);
+  background: linear-gradient(130deg, #94523b, #d58450);
 }
 .art[data-tool="open-graph-image-generator"] {
-  background: linear-gradient(135deg, #9c503a, #633b69);
+  background: linear-gradient(135deg, #9c503a, #663926);
 }
 .art[data-tool="css-gradient-generator"] {
   background:
@@ -542,7 +540,7 @@
     radial-gradient(circle at 95% 100%, #77e4eb, transparent 62%), #7137c4;
 }
 .art[data-tool="github-readme-generator"] {
-  background: linear-gradient(135deg, #286284, #453564);
+  background: linear-gradient(135deg, #436789, #695563);
 }
 .art .tokens {
   display: flex;
@@ -632,12 +630,12 @@
   padding: 20px;
   border: 1px solid var(--edge);
   border-radius: 16px;
-  background: #0d1122;
+  background: #fffaf3;
   overflow-wrap: anywhere;
 }
 .stat strong,
 .readme h2 {
-  color: #c6d6ff;
+  color: #87330f;
   font-size: 22px;
   display: block;
   font-weight: 600;
@@ -649,7 +647,7 @@
 }
 .readme p {
   margin: 6px 0;
-  color: #d0d6ed;
+  color: var(--dim);
   white-space: pre-line;
 }
 .artboard {

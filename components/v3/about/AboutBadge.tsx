@@ -24,7 +24,7 @@ export default function AboutBadge({
       >
         <span
           aria-hidden="true"
-          className="flex h-[25%] w-8 items-center justify-center overflow-hidden bg-linear-to-r from-[#1a2052] via-[#333987] to-[#1a2052] text-[10px] font-semibold tracking-[.2em] whitespace-nowrap text-white/75 [writing-mode:vertical-rl] max-lg:[mask-image:linear-gradient(to_bottom,transparent,#000_70%)]"
+          className="flex h-[25%] w-8 items-center justify-center overflow-hidden bg-linear-to-r from-[#5f3d2c] via-[#a15e39] to-[#5f3d2c] text-[10px] font-semibold tracking-[.2em] whitespace-nowrap text-white/75 [writing-mode:vertical-rl] max-lg:[mask-image:linear-gradient(to_bottom,transparent,#000_70%)]"
         >
           HUBERT GRZESIAK
         </span>
@@ -33,7 +33,7 @@ export default function AboutBadge({
           type="button"
           aria-label="Flip Hubert Grzesiak's badge"
           aria-pressed={flipped}
-          className="relative -mt-1 h-[280px] w-[200px] cursor-grab touch-pan-y rounded-2xl select-none [transform-style:preserve-3d] focus-visible:outline-2 focus-visible:outline-offset-4 active:cursor-grabbing aria-pressed:rotate-y-180 motion-safe:transition-transform motion-safe:duration-500"
+          className="relative -mt-1 text-white h-[280px] w-[200px] cursor-grab touch-pan-y rounded-2xl select-none [transform-style:preserve-3d] focus-visible:outline-2 focus-visible:outline-offset-4 active:cursor-grabbing aria-pressed:rotate-y-180 motion-safe:transition-transform motion-safe:duration-500"
           onPointerDown={(event) => {
             if (!event.isPrimary || event.button !== 0) return;
             drag.current = { start: event.clientX, moved: false };
@@ -53,7 +53,7 @@ export default function AboutBadge({
             if (event.detail === 0 || !drag.current.moved) setFlipped(!flipped);
           }}
         >
-          <span className="absolute inset-0 flex flex-col items-center rounded-2xl bg-linear-to-br from-[#283468] via-[#10142c] to-[#433269] px-7 pt-7 shadow-xl ring-1 ring-white/15 backface-hidden">
+          <span className="absolute inset-0 flex flex-col items-center rounded-2xl bg-linear-to-br from-[#886447] via-[#302c2b] to-[#855b2f] px-7 pt-7 shadow-xl ring-1 ring-white/15 backface-hidden">
             <span className="mb-2 flex w-full justify-between text-[7px] tracking-widest text-white/70">
               <span>PORTFOLIO</span>
               <span>{year}</span>
@@ -74,8 +74,8 @@ export default function AboutBadge({
               Software Engineer
             </span>
           </span>
-          <span className="absolute inset-0 flex rotate-y-180 flex-col items-center justify-center rounded-2xl bg-linear-to-bl from-[#283468] via-[#10142c] to-[#433269] shadow-xl ring-1 ring-white/15 backface-hidden">
-            <span className="font-display text-8xl text-indigo-100">HG</span>
+          <span className="absolute inset-0 flex rotate-y-180 flex-col items-center justify-center rounded-2xl bg-linear-to-bl from-[#886447] via-[#302c2b] to-[#855b2f] shadow-xl ring-1 ring-white/15 backface-hidden">
+            <span className="font-display text-8xl text-amber-100">HG</span>
             <span className="mt-6 text-xs text-white/70">
               hubertgrzesiak.com
             </span>

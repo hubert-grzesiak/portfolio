@@ -6,7 +6,7 @@ import ProjectOtherCaseStudies from "@components/case-studies/sections/ProjectOt
 import ProjectProblemStatement from "@components/case-studies/sections/ProjectProblemStatement";
 import ProjectProcess from "@components/case-studies/sections/ProjectProcess";
 import ProjectTechStack from "@components/case-studies/sections/ProjectTechStack";
-import CallToAction from "@components/v3/shared/CallToAction";
+import ContactBanner from "@/app/big-sur/ContactBanner";
 import type { Metadata } from "next";
 import Image from "next/image";
 import restlyDesktop from "../../../../public/images/projects/restly-bg-project.png";
@@ -80,8 +80,8 @@ function Page() {
       </ProjectHero>
 
       <CaseStudySection label="Overview" title="About the project">
-        <div className="max-w-[720px] space-y-6 text-[17px] leading-8 text-white/70">
-          <p className="text-[20px] leading-8 text-white/90">
+        <div className="max-w-[720px] space-y-6 text-[17px] leading-8 text-ink/70">
+          <p className="text-[20px] leading-8 text-ink/90">
             The Restly platform is built around the goal of providing travelers
             with exceptional, budget-friendly accommodation options across the
             globe. It connects hosts and guests, offering more than just a place
@@ -130,7 +130,7 @@ function Page() {
         learnings={learnings}
       />
       <ProjectOtherCaseStudies currentSlug="restly" />
-      <CallToAction />
+      <ContactBanner />
     </main>
   );
 }

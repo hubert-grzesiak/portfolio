@@ -17,12 +17,12 @@ const BrowserFrame = ({
       className="flex items-center gap-3 px-2.5 pt-1 pb-2 sm:px-3 sm:pb-2.5"
     >
       <span className="flex w-12 shrink-0 gap-1.5">
-        <span className="h-2.5 w-2.5 rounded-full bg-white/25" />
-        <span className="h-2.5 w-2.5 rounded-full bg-white/25" />
-        <span className="h-2.5 w-2.5 rounded-full bg-white/25" />
+        <span className="h-2.5 w-2.5 rounded-full bg-ink/25" />
+        <span className="h-2.5 w-2.5 rounded-full bg-ink/25" />
+        <span className="h-2.5 w-2.5 rounded-full bg-ink/25" />
       </span>
       {url && (
-        <span className="mx-auto truncate rounded-full bg-white/[0.07] px-4 py-1 text-[11px] text-white/60 sm:text-[12px]">
+        <span className="mx-auto truncate rounded-full bg-ink/[0.07] px-4 py-1 text-[11px] text-ink/70 sm:text-[12px]">
           {url}
         </span>
       )}

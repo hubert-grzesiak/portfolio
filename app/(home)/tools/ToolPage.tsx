@@ -27,7 +27,6 @@ export function toolMetadata(slug?: ToolSlug): Metadata {
 
 export function ToolHeader({ slug }: { slug?: ToolSlug }) {
   const name = slug ? catalog[slug].name : "Free tools";
-  const split = name.lastIndexOf(" ");
   const schema = slug
     ? {
         "@type": "WebApplication",
@@ -77,9 +76,7 @@ export function ToolHeader({ slug }: { slug?: ToolSlug }) {
           All tools
         </Link>
       )}
-      <h1 className="font-display">
-        {name.slice(0, split)} <em>{name.slice(split + 1)}</em>
-      </h1>
+      <h1 className="font-display">{name}</h1>
       <p>
         {slug
           ? catalog[slug].description

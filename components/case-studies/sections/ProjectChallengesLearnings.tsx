@@ -15,7 +15,7 @@ const ProjectChallengesLearnings = ({
       items: challenges,
       icon: Mountain,
       bullet: ArrowRight,
-      accent: "text-red-300",
+      accent: "text-red-800",
       rim: "shadow-[inset_0_0_0_1px_rgb(248_113_113/0.24)] bg-[radial-gradient(90%_55%_at_0%_0%,rgb(248_113_113/0.13),transparent_70%)]",
     },
     {
@@ -23,7 +23,7 @@ const ProjectChallengesLearnings = ({
       items: learnings,
       icon: Lightbulb,
       bullet: Check,
-      accent: "text-emerald-300",
+      accent: "text-emerald-800",
       rim: "shadow-[inset_0_0_0_1px_rgb(52_211_153/0.24)] bg-[radial-gradient(90%_55%_at_0%_0%,rgb(52_211_153/0.11),transparent_70%)]",
     },
   ].filter((panel) => panel.items.length > 0);
@@ -54,7 +54,7 @@ const ProjectChallengesLearnings = ({
               >
                 <Icon className="h-5 w-5" aria-hidden="true" />
               </span>
-              <h3 className="text-[22px] font-semibold tracking-[-0.02em] text-white">
+              <h3 className="text-[22px] font-semibold tracking-[-0.02em] text-ink">
                 {title}
               </h3>
             </div>
@@ -66,7 +66,7 @@ const ProjectChallengesLearnings = ({
             >
               {items.map((item) => (
                 <li
-                  className="flex gap-3 text-[15px] leading-7 text-white/70"
+                  className="flex gap-3 text-[15px] leading-7 text-ink/70"
                   key={item}
                 >
                   <Bullet

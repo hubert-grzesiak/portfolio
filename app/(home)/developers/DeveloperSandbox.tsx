@@ -45,11 +45,11 @@ export function DeveloperSandbox() {
     >
       <h2
         id="sandbox-title"
-        className="mb-3 text-[22px] font-semibold tracking-[-0.02em] text-white sm:text-[26px]"
+        className="mb-3 text-[22px] font-semibold tracking-[-0.02em] text-ink sm:text-[26px]"
       >
         Interactive API Sandbox
       </h2>
-      <p className="mb-6 text-[15px] leading-7 text-white/70">
+      <p className="mb-6 text-[15px] leading-7 text-ink/70">
         Test public endpoints directly in your browser. All GET endpoints are open and CORS-enabled for web applications and autonomous agents.
       </p>
 
@@ -62,7 +62,7 @@ export function DeveloperSandbox() {
             id="sandbox-endpoint"
             value={selectedEndpoint}
             onChange={(e) => setSelectedEndpoint(e.target.value)}
-            className="h-12 w-full appearance-none rounded-full border border-white/12 bg-white/[0.045] pr-11 pl-5 font-mono text-[13px] text-white shadow-[inset_0_1px_0_rgb(255_255_255/0.1),inset_0_-1px_0_rgb(0_0_0/0.25)] outline-none transition-[border-color,background-color,box-shadow] duration-200 hover:border-white/20 focus:border-white/40 focus:bg-white/[0.07] focus:shadow-[inset_0_1px_0_rgb(255_255_255/0.14),0_0_0_4px_rgb(125_155_255/0.22)] [&_option]:bg-neutral-900 [&_option]:text-white"
+            className="h-12 w-full appearance-none rounded-full border border-ink/12 bg-ink/[0.045] pr-11 pl-5 font-mono text-[13px] text-ink shadow-[inset_0_1px_0_rgb(255_255_255/0.1),inset_0_-1px_0_rgb(0_0_0/0.25)] outline-none transition-[border-color,background-color,box-shadow] duration-200 hover:border-ink/20 focus:border-ink/40 focus:bg-ink/[0.07] focus:shadow-[inset_0_1px_0_rgb(255_255_255/0.14),0_0_0_4px_rgb(125_155_255/0.22)] [&_option]:bg-paper [&_option]:text-ink"
           >
             {ENDPOINTS.map((ep) => (
               <option key={ep.path} value={ep.path}>
@@ -71,7 +71,7 @@ export function DeveloperSandbox() {
             ))}
           </select>
           <ChevronDown
-            className="pointer-events-none absolute top-1/2 right-4 h-4 w-4 -translate-y-1/2 text-white/60"
+            className="pointer-events-none absolute top-1/2 right-4 h-4 w-4 -translate-y-1/2 text-ink/70"
             aria-hidden="true"
           />
         </div>
@@ -79,7 +79,7 @@ export function DeveloperSandbox() {
         <button
           onClick={handleTest}
           disabled={isLoading}
-          className="inline-flex h-12 items-center justify-center gap-2 rounded-full bg-white px-6 text-[15px] font-semibold text-black transition-colors hover:bg-white/90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white/70 disabled:cursor-not-allowed disabled:opacity-60"
+          className="inline-flex h-12 items-center justify-center gap-2 rounded-full bg-ink px-6 text-[15px] font-semibold text-paper transition-colors hover:bg-ink/90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink/70 disabled:cursor-not-allowed disabled:opacity-60"
         >
           <Play className="h-4 w-4" aria-hidden="true" />
           {isLoading ? "Executing..." : "Send Request"}
@@ -89,12 +89,12 @@ export function DeveloperSandbox() {
       <div aria-live="polite">
         {status !== null && (
           <div className="mb-3 flex items-center gap-2 font-mono text-[13px]">
-            <span className="text-white/60">HTTP Status:</span>
+            <span className="text-ink/70">HTTP Status:</span>
             <span
               className={`rounded-full px-2.5 py-0.5 font-bold ring-1 ring-inset ${
                 ok
-                  ? "bg-emerald-400/15 text-emerald-300 ring-emerald-300/25"
-                  : "bg-rose-400/15 text-rose-300 ring-rose-300/25"
+                  ? "bg-emerald-400/15 text-emerald-800 ring-emerald-300/25"
+                  : "bg-rose-400/15 text-rose-800 ring-rose-300/25"
               }`}
             >
               {status}
@@ -104,7 +104,7 @@ export function DeveloperSandbox() {
       </div>
 
       {responseOutput && (
-        <pre className="max-h-[350px] overflow-auto rounded-[18px] bg-black/50 p-4 font-mono text-[13px] leading-6 text-white/90 shadow-[inset_0_1px_3px_rgb(0_0_0/0.6),inset_0_0_0_1px_rgb(255_255_255/0.08)]">
+        <pre className="max-h-[350px] overflow-auto rounded-[18px] bg-[#302f35] p-4 font-mono text-[13px] leading-6 text-white/90 shadow-[inset_0_1px_3px_rgb(0_0_0/0.6),inset_0_0_0_1px_rgb(255_255_255/0.08)]">
           <code>{responseOutput}</code>
         </pre>
       )}

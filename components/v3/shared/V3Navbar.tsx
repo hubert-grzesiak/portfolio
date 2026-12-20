@@ -14,9 +14,9 @@ interface V3NavbarProps {
 }
 
 const navLinks = [
-  { label: "About", href: "/#about" },
-  { label: "Services", href: "/#services" },
-  { label: "Work", href: "/#work" },
+  { label: "About", href: "#about" },
+  { label: "Services", href: "#services" },
+  { label: "Work", href: "#work" },
   { label: "Case Studies", href: "/case-studies" },
   { label: "Blog", href: "/blog" },
   { label: "News", href: "/news" },
@@ -25,7 +25,7 @@ const navLinks = [
   { label: "Contact", href: "/contact" },
 ];
 
-// Anchors are never "current": they all live on "/" and would light up together.
+// Anchors are never "current": they all live on the same page and would light up together.
 const isCurrent = (href: string, pathname: string) =>
   !href.includes("#") &&
   (pathname === href ||
@@ -97,7 +97,7 @@ const V3Navbar = ({ className, inHero = false }: V3NavbarProps) => {
                     focusRing,
                   )}
                   href={link.href}
-                  prefetch={link.href === "/news" || link.href === "/tools" || (inHero && link.href.startsWith("/#")) ? false : null}
+                  prefetch={link.href === "/news" || link.href === "/tools" || (inHero && link.href.startsWith("#")) ? false : null}
                   aria-current={active ? "page" : undefined}
                 >
                   {link.label}
@@ -161,7 +161,7 @@ const V3Navbar = ({ className, inHero = false }: V3NavbarProps) => {
                     "focus-visible:outline-offset-[-2px]",
                   )}
                   href={link.href}
-                  prefetch={link.href === "/news" || link.href === "/tools" || (inHero && link.href.startsWith("/#")) ? false : null}
+                  prefetch={link.href === "/news" || link.href === "/tools" || (inHero && link.href.startsWith("#")) ? false : null}
                   aria-current={active ? "page" : undefined}
                   onClick={() => setOpen(false)}
                 >

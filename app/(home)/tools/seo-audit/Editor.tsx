@@ -156,7 +156,7 @@ export default function Editor() {
               {report.map((row) => (
                 <li key={row.name}>
                   <strong
-                    className={row.ok ? "text-emerald-200" : "text-amber-200"}
+                    className={row.ok ? "text-emerald-800" : "text-amber-900"}
                   >
                     {row.ok ? "✓" : "Review ·"} {row.name}
                   </strong>

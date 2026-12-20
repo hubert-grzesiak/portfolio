@@ -5,7 +5,7 @@
 .stack {
   display: block;
   margin-top: 2px;
-  color: #e4e9f4;
+  color: #575250;
   font-size: 15px;
   font-weight: 450;
 }
@@ -24,7 +24,7 @@
     color-scheme: light !important;
   }
 
-  :global(body):has(.resume) > :not(.resume) {
+  :global(body):has(.resume) > :not(.resume):not(:has(.resume)) {
     display: none;
   }
 

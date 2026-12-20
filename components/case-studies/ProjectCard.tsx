@@ -5,7 +5,7 @@ import Image, { type StaticImageData } from "next/image";
 import Link from "next/link";
 
 const focusRing =
-  "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white/70";
+  "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink/70";
 
 const ratio = ({ width, height }: StaticImageData) => width / height;
 
@@ -14,18 +14,18 @@ const ProjectCard = ({ project }: { project: Project }) => (
   <article className="liquid-glass grid rounded-[32px] lg:grid-cols-[0.95fr_1.05fr]">
     <div
       aria-hidden="true"
-      className="pointer-events-none absolute inset-0 -z-10 bg-[radial-gradient(circle_at_78%_82%,rgb(65_108_234/0.28),transparent_45%)]"
+      className="pointer-events-none absolute inset-0 -z-10 bg-[radial-gradient(circle_at_78%_82%,rgb(255_164_83/0.24),transparent_45%)]"
     />
 
     <div className="flex flex-col justify-between gap-8 p-7 sm:p-10">
       <div>
-        <h3 className="font-display text-[44px] leading-none text-white sm:text-[56px]">
+        <h3 className="font-display text-[44px] leading-none text-ink sm:text-[56px]">
           {project.name}
         </h3>
-        <p className="mt-4 text-[19px] leading-7 font-medium tracking-[-0.01em] text-white/90">
+        <p className="mt-4 text-[19px] leading-7 font-medium tracking-[-0.01em] text-ink/90">
           {project.tagline}
         </p>
-        <p className="mt-3 text-[15px] leading-7 text-white/70">
+        <p className="mt-3 text-[15px] leading-7 text-ink/70">
           {project.summary}
         </p>
       </div>
@@ -34,7 +34,7 @@ const ProjectCard = ({ project }: { project: Project }) => (
         <ul aria-label="Technologies" className="flex flex-wrap gap-2">
           {project.tech.map((tech) => (
             <li
-              className="liquid-glass rounded-full px-3 py-1.5 text-[12px] font-medium text-white/80"
+              className="liquid-glass rounded-full px-3 py-1.5 text-[12px] font-medium text-ink/80"
               key={tech}
             >
               {tech}
@@ -43,7 +43,7 @@ const ProjectCard = ({ project }: { project: Project }) => (
         </ul>
         <div className="mt-7 flex flex-wrap gap-3">
           <Link
-            className={`group inline-flex h-12 items-center gap-2 rounded-full bg-white px-6 text-[15px] font-semibold text-black transition-colors hover:bg-white/90 ${focusRing}`}
+            className={`group inline-flex h-12 items-center gap-2 rounded-full bg-ink px-6 text-[15px] font-semibold text-paper transition-colors hover:bg-ink/90 ${focusRing}`}
             href={`/case-studies/${project.slug}`}
           >
             Read case study
@@ -55,7 +55,7 @@ const ProjectCard = ({ project }: { project: Project }) => (
           </Link>
           {project.liveUrl && (
             <a
-              className={`liquid-glass inline-flex h-12 items-center gap-2 rounded-full px-6 text-[15px] font-semibold text-white ${focusRing}`}
+              className={`liquid-glass inline-flex h-12 items-center gap-2 rounded-full px-6 text-[15px] font-semibold text-ink ${focusRing}`}
               href={project.liveUrl}
               rel="noreferrer"
               target="_blank"

@@ -72,10 +72,10 @@ export function FileTree({ tree, highlight, collapsed = [], caption }: FileTreeP
           items={items}
           defaultOpen={folderPaths(items).filter((p) => !collapsed.includes(p))}
           defaultActive={highlight}
-          color="#ffffff"
-          mutedColor="rgb(255 255 255 / 0.68)"
-          accentColor="#a9c2ff"
-          lineColor="#363e57"
+          color="#292c32"
+          mutedColor="#5b554d"
+          accentColor="#893817"
+          lineColor="#c2ad92"
           width={720}
           rowHeight={30}
           indent={30}
@@ -85,7 +85,7 @@ export function FileTree({ tree, highlight, collapsed = [], caption }: FileTreeP
         />
       </div>
       {caption ? (
-        <figcaption className="mt-4 border-t border-white/10 pt-4 text-[13px] leading-relaxed text-white/65">
+        <figcaption className="mt-4 border-t border-ink/10 pt-4 text-[13px] leading-relaxed text-ink/75">
           {caption}
         </figcaption>
       ) : null}

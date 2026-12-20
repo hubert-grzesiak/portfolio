@@ -7,10 +7,8 @@ import { Metadata } from "next";
 import Link from "next/link";
 import { siteConfig } from "@/config/site";
 import { BackToBlog } from "@components/blog/BlogHero";
-import { PostCover } from "@components/blog/PostCover";
 import { PostItem } from "@components/blog/post-item";
 import { Tag } from "@components/blog/Tag";
-import { GlassOrb } from "@components/v3/shared/Decor";
 import { calculateReadingTime, formatDate, sortPosts } from "@/lib/utils";
 import { ArrowRight, Calendar, Clock } from "lucide-react";
 import { ClientSideTableOfContents } from "./ClientSideTableOfContents";
@@ -150,72 +148,55 @@ export default async function PostPage({ params }: PostPageProps) {
   };
 
   return (
-    <main className="relative isolate mx-auto w-full max-w-[1120px] flex-1 overflow-x-clip px-5 pt-28 pb-16 text-white sm:px-6 sm:pt-32 lg:pb-24">
+    <main className="text-ink relative isolate mx-auto w-full max-w-[1120px] flex-1 overflow-x-clip px-5 pt-28 pb-16 sm:px-6 sm:pt-32 lg:pb-24">
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
       />
-      <GlassOrb
-        hue="violet"
-        className="pointer-events-none absolute top-20 -right-8 -z-10 h-44 w-44 sm:top-24 sm:right-0 sm:h-72 sm:w-72"
-      />
-      <GlassOrb
-        hue="cyan"
-        className="pointer-events-none absolute top-[420px] -left-10 -z-10 h-32 w-32 sm:h-48 sm:w-48"
-      />
 
       <BackToBlog />
 
-      <header className="liquid-glass mt-6 rounded-[32px] p-2 sm:p-3">
-        <PostCover
-          slug={post.slug}
-          tags={post.tags}
-          className="aspect-[16/9] w-full rounded-[24px] sm:aspect-[3/1]"
-        />
-        <div className="px-3 pt-6 pb-4 sm:px-7 sm:pt-8 sm:pb-6 lg:px-9">
-          {post.tags?.length ? (
-            <ul className="flex flex-wrap gap-1.5">
-              {post.tags.map((tag) => (
-                <li key={tag}>
-                  <Tag tag={tag} />
-                </li>
-              ))}
-            </ul>
-          ) : null}
-          <h1 className="font-display mt-5 max-w-[900px] text-[40px] leading-[1.02] text-balance sm:text-[56px] lg:text-[68px]">
-            {post.title}
-          </h1>
-          {post.description ? (
-            <p className="mt-5 max-w-[720px] text-[17px] leading-7 text-white/70 sm:text-[19px] sm:leading-8">
-              {post.description}
-            </p>
-          ) : null}
-          <p className="mt-6 flex flex-wrap items-center gap-x-5 gap-y-2 text-[13px] text-white/60">
-            <span className="inline-flex items-center gap-1.5">
-              <Calendar className="h-4 w-4" aria-hidden="true" />
-              <time dateTime={post.date}>{formatDate(post.date)}</time>
-            </span>
-            <span className="inline-flex items-center gap-1.5">
-              <Clock className="h-4 w-4" aria-hidden="true" />
-              {readingTime} min read
-            </span>
+      <header className="mt-7 max-w-[740px]">
+        {post.tags?.length ? (
+          <ul className="flex flex-wrap gap-1.5">
+            {post.tags.map((tag) => (
+              <li key={tag}>
+                <Tag tag={tag} />
+              </li>
+            ))}
+          </ul>
+        ) : null}
+        <h1 className="font-display mt-5 max-w-[720px] text-[44px] leading-[1.06] text-balance sm:text-[56px] lg:text-[68px]">
+          {post.title}
+        </h1>
+        {post.description ? (
+          <p className="text-ink/85 mt-5 max-w-[720px] text-[17px] leading-7 sm:text-[19px] sm:leading-8">
+            {post.description}
           </p>
-        </div>
+        ) : null}
+        <p className="text-ink/70 mt-6 flex flex-wrap items-center gap-x-5 gap-y-2 text-[13px]">
+          <span className="inline-flex items-center gap-1.5">
+            <Calendar className="h-4 w-4" aria-hidden="true" />
+            <time dateTime={post.date}>{formatDate(post.date)}</time>
+          </span>
+          <span className="inline-flex items-center gap-1.5">
+            <Clock className="h-4 w-4" aria-hidden="true" />
+            {readingTime} min read
+          </span>
+        </p>
       </header>
 
-      <div className="mt-12 grid gap-12 lg:mt-16 lg:grid-cols-[minmax(0,1fr)_240px] lg:gap-14">
+      <div className="mt-10 grid gap-12 lg:mt-12 lg:grid-cols-[minmax(0,1fr)_240px] lg:gap-14">
         <article className="blog-prose prose sm:prose-lg min-w-0">
           <MDXContent code={post.body} />
         </article>
         {/* hidden until the client TOC has rendered items, so posts without headings get no empty panel */}
         <aside className="hidden lg:has-[li]:block">
           <div className="liquid-glass sticky top-28 flex max-h-[calc(100dvh-8rem)] flex-col rounded-[24px] p-5">
-            <p className="text-[12px] leading-none font-semibold tracking-[0.2em] text-white/60 uppercase">
+            <p className="text-ink/70 text-[12px] leading-none font-semibold tracking-[0.2em] uppercase">
               On this page
             </p>
-            <div className="mt-4 min-h-0 overflow-y-auto">
-              <ClientSideTableOfContents />
-            </div>
+            <ClientSideTableOfContents key={post.slug} />
           </div>
         </aside>
       </div>
@@ -223,7 +204,7 @@ export default async function PostPage({ params }: PostPageProps) {
       {morePosts.length > 0 ? (
         <section
           aria-labelledby="more-posts-heading"
-          className="mt-16 border-t border-white/10 pt-12 lg:mt-24 lg:pt-16"
+          className="border-ink/10 mt-16 border-t pt-12 lg:mt-24 lg:pt-16"
         >
           <div className="flex flex-wrap items-end justify-between gap-4">
             <h2
@@ -234,7 +215,7 @@ export default async function PostPage({ params }: PostPageProps) {
             </h2>
             <Link
               href="/blog"
-              className="inline-flex items-center gap-1.5 text-[14px] font-medium text-white/70 transition-colors hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white/70"
+              className="text-ink/70 hover:text-ink focus-visible:outline-ink/70 inline-flex items-center gap-1.5 text-[14px] font-medium transition-colors focus-visible:outline-2 focus-visible:outline-offset-2"
             >
               All articles
               <ArrowRight className="h-4 w-4" aria-hidden="true" />

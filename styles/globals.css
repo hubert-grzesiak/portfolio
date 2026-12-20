@@ -7,6 +7,13 @@
 button:hover {
   cursor: pointer;
 }
+/* Shared controls retain their original dark edition in the archive. */
+@theme inline {
+  --color-ink: var(--site-ink, #fff);
+  --color-paper: var(--site-paper, #000);
+  --color-rust: var(--site-accent, #ffce95);
+}
+
 @theme {
   --font-sans:
     var(--font-inter), ui-sans-serif, system-ui, -apple-system, "Segoe UI",

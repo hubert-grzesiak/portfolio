@@ -5,9 +5,7 @@ import ProjectCard from "@components/case-studies/ProjectCard";
 import ScreensGallery, {
   type Screen,
 } from "@components/case-studies/ScreensGallery";
-import Accent from "@components/v3/shared/Accent";
-import CallToAction from "@components/v3/shared/CallToAction";
-import { GlassOrb, OrbitRings } from "@components/v3/shared/Decor";
+import ContactBanner from "@/app/big-sur/ContactBanner";
 import { projects } from "@config/projects";
 import type { Metadata } from "next";
 import palletsDesktop from "../../../public/images/projects/pallets-new-desktop.png";
@@ -64,25 +62,14 @@ const screens: Screen[] = [
 const Page = () => (
   <main>
     <header className="relative isolate overflow-x-clip px-5 pt-32 pb-12 sm:px-6 sm:pt-40 lg:pb-16">
-      <OrbitRings className="pointer-events-none absolute top-16 -right-32 -z-10 h-[420px] w-[420px] opacity-70 sm:right-0 lg:hidden" />
-      {/* Pre-rendered AeroShards frame. Keep the text side clear. */}
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute top-0 right-0 -z-10 hidden h-[680px] w-3/5 bg-size-[100%_100%] motion-safe:animate-in motion-safe:fade-in motion-safe:duration-1000 lg:block lg:bg-[url('/images/case-shards.webp')]"
-        style={{
-          maskImage:
-            "radial-gradient(ellipse 77% 50% at 70% 50%, #000 30%, transparent 100%), linear-gradient(transparent 80px, #000 200px), linear-gradient(to right, transparent, #000 15%)",
-          maskComposite: "intersect",
-        }}
-      />
       <div className="mx-auto max-w-[1120px]">
         <p className={eyebrow}>Selected work</p>
-        <h1 className="mt-5 max-w-[820px] font-display text-[52px] leading-[0.95] text-white sm:text-[76px] lg:text-[96px]">
-          Recent <Accent>case studies</Accent>
+        <h1 className="font-display mt-5 max-w-[820px] text-[52px] leading-[0.95] text-ink sm:text-[76px] lg:text-[96px]">
+          Recent case studies
         </h1>
-        <p className="mt-6 max-w-[620px] text-[17px] leading-8 text-white/70">
-          Dive into my recent success stories and discover how I&apos;ve helped
-          clients overcome challenges, innovate, and achieve their goals
+        <p className="mt-6 max-w-[620px] text-[17px] leading-8 text-ink/70">
+          How I helped a parish publish its own news, sped up a manufacturer’s
+          website and built a booking app.
         </p>
       </div>
     </header>
@@ -91,27 +78,11 @@ const Page = () => (
       aria-labelledby="case-studies-title"
       className="relative isolate overflow-x-clip px-5 pb-16 sm:px-6 lg:pb-24"
     >
-      {/* behind the screenshot side of the first card (desktop only), never behind body text */}
-      <GlassOrb
-        hue="blue"
-        className="pointer-events-none absolute top-80 right-[2%] -z-10 hidden h-80 w-80 lg:block"
-      />
       <div className="mx-auto max-w-[1120px]">
-        <h2
-          className="max-w-[760px] text-[28px] leading-[1.1] font-semibold tracking-[-0.03em] text-white sm:text-[34px]"
-          id="case-studies-title"
-        >
-          Engineering Practical, High-Performance Web Applications
+        <h2 className="sr-only" id="case-studies-title">
+          Projects
         </h2>
-        <p className="mt-4 max-w-[760px] text-[17px] leading-8 text-white/70">
-          Each case study showcases real-world architectural decisions, from
-          choosing optimal rendering strategies (Static Generation, Server-side
-          Rendering, or Client components) to implementing secure
-          authentication, database modeling, payment gateways, and fluid
-          micro-animations. Explore the detailed breakdowns below to understand
-          how challenges were tackled and delivered.
-        </p>
-        <div className="mt-10 grid gap-6 lg:mt-12">
+        <div className="grid gap-6">
           {projects.map((project) => (
             <ProjectCard key={project.slug} project={project} />
           ))}
@@ -125,12 +96,12 @@ const Page = () => (
       title="Screens from recent work"
     >
       <ScreensGallery screens={screens} />
-      <p className="mt-4 text-[14px] leading-6 text-white/60">
+      <p className="mt-4 text-[14px] leading-6 text-ink/70">
         Drag, swipe or use the arrow keys to browse.
       </p>
     </CaseStudySection>
 
-    <CallToAction />
+    <ContactBanner />
   </main>
 );
 

@@ -27,7 +27,7 @@ export default function Page() {
           </div>
           <div>
             <h2>Glassmorphism FAQ</h2>
-            <div className="mt-3 divide-y divide-white/15 [&_details]:py-4 [&_summary]:cursor-pointer [&_summary]:font-medium [&_summary]:marker:text-blue-200 [&_summary:hover]:text-blue-200">
+            <div className="mt-3 divide-y divide-ink/15 [&_details]:py-4 [&_summary]:cursor-pointer [&_summary]:font-medium [&_summary]:marker:text-rust [&_summary:hover]:text-rust">
               <details>
                 <summary>
                   Is Apple Liquid Glass the same as glassmorphism?

@@ -1,4 +1,4 @@
-import HomePage from "@components/v3/home/HomePage";
+import Portfolio from "../big-sur/Portfolio";
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
@@ -11,7 +11,7 @@ export const metadata: Metadata = {
 };
 
 const Page = () => {
-  return <HomePage />;
+  return <Portfolio bay />;
 };
 
 export default Page;

@@ -3,9 +3,9 @@ import generated from "@/content/news/generated.json";
 import headlines from "@/content/news/links.json";
 
 export const topics = {
-  "gta-6": { label: "GTA 6", color: "text-pink-300", icon: "gta6" },
-  ai: { label: "AI", color: "text-violet-300", icon: "ai" },
-  tech: { label: "Tech", color: "text-cyan-300", icon: "developer-tools" },
+  "gta-6": { label: "GTA 6", color: "text-red-800", icon: "gta6" },
+  ai: { label: "AI", color: "text-violet-800", icon: "ai" },
+  tech: { label: "Tech", color: "text-sky-800", icon: "developer-tools" },
 };
 
 export interface Story {

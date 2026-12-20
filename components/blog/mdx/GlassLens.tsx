@@ -77,7 +77,7 @@ export default function GlassLens({ backdrop }: { backdrop: RefObject<HTMLImageE
         aria-valuemax={100}
         aria-valuenow={Math.round(pos.x * 100)}
         aria-valuetext={`${Math.round(pos.x * 100)}% across, ${Math.round(pos.y * 100)}% down`}
-        className={`absolute h-[var(--lens-h)] w-[var(--lens-w)] touch-none rounded-[26px] select-none [--lens-h:112px] [--lens-w:176px] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white/70 sm:[--lens-h:150px] sm:[--lens-w:250px] ${
+        className={`absolute h-[var(--lens-h)] w-[var(--lens-w)] touch-none rounded-[26px] select-none [--lens-h:112px] [--lens-w:176px] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ink/70 sm:[--lens-h:150px] sm:[--lens-w:250px] ${
           dragging
             ? "cursor-grabbing"
             : "cursor-grab transition-[left,top] duration-500 ease-[cubic-bezier(0.2,0.8,0.2,1)] motion-reduce:transition-none"

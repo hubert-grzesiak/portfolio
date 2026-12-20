@@ -1,22 +1,47 @@
-/* Post body on the dark liquid-glass canvas. Unlayered on purpose: it beats the layered prose defaults. */
 .blog-prose {
-  --tw-prose-body: rgb(255 255 255 / 0.75);
-  --tw-prose-headings: #fff;
-  --tw-prose-lead: rgb(255 255 255 / 0.75);
-  --tw-prose-links: #fff;
-  --tw-prose-bold: #fff;
-  --tw-prose-counters: rgb(255 255 255 / 0.6);
-  --tw-prose-bullets: rgb(255 255 255 / 0.4);
-  --tw-prose-hr: rgb(255 255 255 / 0.12);
-  --tw-prose-quotes: rgb(255 255 255 / 0.85);
-  --tw-prose-quote-borders: rgb(143 178 255 / 0.6);
-  --tw-prose-captions: rgb(255 255 255 / 0.6);
-  --tw-prose-kbd: #fff;
-  --tw-prose-code: #fff;
+  --tw-prose-body: #363334;
+  --tw-prose-headings: #25272c;
+  --tw-prose-lead: #433c38;
+  --tw-prose-links: #8c3717;
+  --tw-prose-bold: #262322;
+  --tw-prose-counters: #7c5134;
+  --tw-prose-bullets: #b35927;
+  --tw-prose-hr: #d7c6ae;
+  --tw-prose-quotes: #44392e;
+  --tw-prose-quote-borders: #d97b43;
+  --tw-prose-captions: #68594c;
+  --tw-prose-kbd: #292c32;
+  --tw-prose-code: #713318;
   --tw-prose-pre-code: #e1e4e8;
   --tw-prose-pre-bg: transparent;
-  --tw-prose-th-borders: rgb(255 255 255 / 0.2);
-  --tw-prose-td-borders: rgb(255 255 255 / 0.1);
+  --tw-prose-th-borders: #bfa78f;
+  --tw-prose-td-borders: #ded0be;
+  font-size: clamp(17px, 1.35vw, 19px);
+  line-height: 1.77;
+  max-width: 67ch;
+  overflow-wrap: anywhere;
+}
+.blog-prose :is(em, blockquote) {
+  font-style: normal;
+}
+.blog-prose em {
+  font-weight: 550;
+}
+
+.blog-prose table {
+  overflow-wrap: normal;
+  font-variant-numeric: tabular-nums;
+}
+
+.blog-prose :is(td, th) {
+  text-wrap: pretty;
+}
+
+@media (max-width: 640px) {
+  .blog-prose :is(td, th) {
+    padding-inline: 5px;
+    font-size: 14px;
+  }
 }
 
 .blog-prose :is(h2, h3, h4) {
@@ -28,18 +53,18 @@
 
 .blog-prose a:not(.subheading-anchor) {
   font-weight: 500;
-  text-decoration-color: rgb(255 255 255 / 0.3);
+  text-decoration-color: #b96c4599;
   text-underline-offset: 4px;
   transition: text-decoration-color 0.2s;
 }
 
 .blog-prose a:not(.subheading-anchor):hover {
-  text-decoration-color: #fff;
+  text-decoration-color: currentColor;
 }
 
 .blog-prose a:focus-visible {
   border-radius: 4px;
-  outline: 2px solid rgb(255 255 255 / 0.7);
+  outline: 2px solid #88330e;
   outline-offset: 2px;
 }
 
@@ -50,15 +75,15 @@
 
 .subheading-anchor:hover {
   text-decoration: underline;
-  text-decoration-color: rgb(255 255 255 / 0.3);
+  text-decoration-color: #b96c4599;
   text-underline-offset: 6px;
 }
 
 .blog-prose :not(pre) > code {
   padding: 0.15em 0.4em;
   border-radius: 6px;
-  background: rgb(255 255 255 / 0.08);
-  box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.1);
+  background: #f5e5d3;
+  box-shadow: inset 0 0 0 1px rgb(96 58 26 / 0.1);
   font-size: 0.875em;
   font-weight: 500;
 }
@@ -73,7 +98,7 @@
   border-radius: 20px;
   box-shadow:
     0 0 0 1px rgb(255 255 255 / 0.1),
-    0 18px 48px -18px rgb(0 0 0 / 0.7);
+    0 18px 48px -18px rgb(82 48 13 / 0.24);
 }
 
 /* Code blocks: a recessed glass well, darker than the page, shadowed at the top with a light lip below. */
@@ -84,7 +109,7 @@
   border-radius: 20px;
   background:
     linear-gradient(180deg, rgb(0 0 0 / 0.3), rgb(0 0 0 / 0.12)),
-    rgb(8 10 18 / 0.6);
+    #31343c;
   -webkit-backdrop-filter: blur(14px) saturate(140%);
   backdrop-filter: blur(14px) saturate(140%);
   box-shadow:
@@ -163,5 +188,5 @@ figure[data-rehype-pretty-code-figure] [data-highlighted-line] {
 
 .blog-prose .task-list-item input {
   margin: 0 0.5em 0 0;
-  accent-color: #8fb2ff;
+  accent-color: #943917;
 }

@@ -12,17 +12,17 @@ const tones = {
   default: {
     Icon: Info,
     box: "[--glass-fill:rgb(96_140_255/0.1)] before:bg-[linear-gradient(135deg,rgb(143_178_255/0.8),rgb(143_178_255/0.08)_45%,rgb(143_178_255/0.4))]",
-    icon: "text-[#a9c2ff]",
+    icon: "text-[#315a86]",
   },
   warning: {
     Icon: TriangleAlert,
     box: "[--glass-fill:rgb(255_184_77/0.09)] before:bg-[linear-gradient(135deg,rgb(255_200_110/0.8),rgb(255_200_110/0.08)_45%,rgb(255_200_110/0.4))]",
-    icon: "text-[#ffc86e]",
+    icon: "text-[#945817]",
   },
   danger: {
     Icon: OctagonAlert,
     box: "[--glass-fill:rgb(255_90_90/0.1)] before:bg-[linear-gradient(135deg,rgb(255_130_130/0.8),rgb(255_130_130/0.08)_45%,rgb(255_130_130/0.4))]",
-    icon: "text-[#ff9a9a]",
+    icon: "text-[#a5382c]",
   },
 };
 

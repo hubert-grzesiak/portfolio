@@ -14,9 +14,9 @@ const views = [
 ] as const;
 
 const focusRing =
-  "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white/70";
+  "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink/70";
 const chip =
-  "liquid-glass-strong pointer-events-none absolute bottom-2 z-10 [--glass-fill:rgb(14_15_20/0.82)] rounded-full px-2.5 py-1 text-[12px] font-medium text-white sm:bottom-4 sm:px-3 sm:py-1.5";
+  "liquid-glass-strong pointer-events-none absolute bottom-2 z-10 [--glass-fill:rgb(14_15_20/0.82)] rounded-full px-2.5 py-1 text-[12px] font-medium text-ink sm:bottom-4 sm:px-3 sm:py-1.5";
 
 // Two screenshots stacked in one glass frame; a native range input clips the "after" shot,
 // so dragging, clicking, arrow keys and screen readers all work without extra code.
@@ -55,8 +55,8 @@ const BeforeAfter = ({
                 "inline-flex h-9 items-center gap-2 rounded-full px-4 text-[13px] font-semibold motion-safe:transition-colors",
                 focusRing,
                 view === id
-                  ? "bg-white text-black"
-                  : "text-white/80 hover:text-white",
+                  ? "bg-ink text-paper"
+                  : "text-ink/80 hover:text-ink",
               )}
               key={id}
               onClick={() => setView(id)}
@@ -115,12 +115,12 @@ const BeforeAfter = ({
           />
           <span
             aria-hidden="true"
-            className="pointer-events-none absolute inset-y-0 z-10 w-0.5 -translate-x-1/2 bg-white shadow-[0_0_14px_rgb(0_0_0/0.45)]"
+            className="pointer-events-none absolute inset-y-0 z-10 w-0.5 -translate-x-1/2 bg-ink shadow-[0_0_14px_rgb(0_0_0/0.45)]"
             style={{ left: `${position}%` }}
           />
           <span
             aria-hidden="true"
-            className="liquid-glass-strong pointer-events-none absolute top-1/2 z-10 grid h-9 w-9 -translate-x-1/2 -translate-y-1/2 place-items-center rounded-full text-white sm:h-11 sm:w-11 peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-white"
+            className="liquid-glass-strong pointer-events-none absolute top-1/2 z-10 grid h-9 w-9 -translate-x-1/2 -translate-y-1/2 place-items-center rounded-full text-ink sm:h-11 sm:w-11 peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-ink"
             style={{ left: `${position}%` }}
           >
             <ChevronsLeftRight className="h-5 w-5" />
@@ -133,7 +133,7 @@ const BeforeAfter = ({
           </span>
         </div>
       </div>
-      <figcaption className="mt-4 text-center text-[14px] leading-6 text-white/60">
+      <figcaption className="mt-4 text-center text-[14px] leading-6 text-ink/70">
         Drag the handle to compare, or focus it and use the arrow keys.
       </figcaption>
     </figure>

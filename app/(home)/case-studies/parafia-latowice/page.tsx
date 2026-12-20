@@ -6,7 +6,7 @@ import ProjectOtherCaseStudies from "@components/case-studies/sections/ProjectOt
 import ProjectProblemStatement from "@components/case-studies/sections/ProjectProblemStatement";
 import ProjectProcess from "@components/case-studies/sections/ProjectProcess";
 import ProjectTechStack from "@components/case-studies/sections/ProjectTechStack";
-import CallToAction from "@components/v3/shared/CallToAction";
+import ContactBanner from "@/app/big-sur/ContactBanner";
 import type { Metadata } from "next";
 import Image from "next/image";
 import parafiaDesktop from "../../../../public/images/projects/parafia-desktop.png";
@@ -89,8 +89,8 @@ function Page() {
       </ProjectHero>
 
       <CaseStudySection label="Overview" title="About the project">
-        <div className="max-w-[720px] space-y-6 text-[17px] leading-8 text-white/70">
-          <p className="text-[20px] leading-8 text-white/90">
+        <div className="max-w-[720px] space-y-6 text-[17px] leading-8 text-ink/70">
+          <p className="text-[20px] leading-8 text-ink/90">
             Parafia Latowice is the official website of the Roman Catholic
             parish of Our Lady of Częstochowa in Latowice, a village in
             Wielkopolska, Poland. Szymon Grzesiak and I designed and built it
@@ -128,10 +128,10 @@ function Page() {
         <ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3 lg:gap-5">
           {goals.map(({ icon: Icon, text }) => (
             <li className="liquid-glass rounded-[24px] p-6" key={text}>
-              <span className="liquid-glass grid h-10 w-10 place-items-center rounded-full text-white">
+              <span className="liquid-glass grid h-10 w-10 place-items-center rounded-full text-ink">
                 <Icon className="h-5 w-5" aria-hidden="true" />
               </span>
-              <p className="mt-5 text-[15px] leading-7 text-white/75">{text}</p>
+              <p className="mt-5 text-[15px] leading-7 text-ink/75">{text}</p>
             </li>
           ))}
         </ul>
@@ -141,7 +141,7 @@ function Page() {
       <ProjectTechStack technologies={technologies} />
       <ProjectChallengesLearnings challenges={challenges} />
       <ProjectOtherCaseStudies currentSlug="parafia-latowice" />
-      <CallToAction />
+      <ContactBanner />
     </main>
   );
 }

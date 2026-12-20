@@ -49,7 +49,7 @@ export function GlassDemo() {
         />
         <GlassLens backdrop={backdrop} />
       </div>
-      <figcaption className="px-3 pt-4 pb-2 text-[13px] leading-relaxed text-white/65 sm:px-4">
+      <figcaption className="px-3 pt-4 pb-2 text-[13px] leading-relaxed text-ink/75 sm:px-4">
         React Bits&apos; <code>GlassSurface</code> lensing an image. Drag the lens, tap
         anywhere, or focus it and use the arrow keys. Chromium gets the real
         thing, an SVG displacement map in <code>backdrop-filter: url()</code>.

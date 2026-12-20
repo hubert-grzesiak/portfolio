@@ -11,10 +11,10 @@ const ProjectTechStack = ({
     <ul className="liquid-glass flex flex-wrap gap-2.5 rounded-[28px] p-5 sm:gap-3 sm:p-8">
       {technologies.map(({ icon: Icon, title }) => (
         <li
-          className="liquid-glass inline-flex items-center gap-2 rounded-full px-4 py-2 text-[14px] font-medium text-white/80"
+          className="liquid-glass inline-flex items-center gap-2 rounded-full px-4 py-2 text-[14px] font-medium text-ink/80"
           key={title}
         >
-          <Icon className="h-4 w-4 text-white" aria-hidden="true" />
+          <Icon className="h-4 w-4 text-ink" aria-hidden="true" />
           {title}
         </li>
       ))}

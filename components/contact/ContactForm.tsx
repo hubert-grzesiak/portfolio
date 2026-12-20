@@ -21,6 +21,7 @@ interface ContactFormComponentProps {
   labelClassName?: string;
   submitClassName?: string;
   submitLabel?: string;
+  postcard?: boolean;
   onSuccess?: () => void;
 }
 
@@ -30,6 +31,7 @@ const ContactForm = ({
   labelClassName,
   submitClassName,
   submitLabel = "Send message",
+  postcard = false,
   onSuccess,
 }: ContactFormComponentProps) => {
   // Unique ids so labels and error descriptions stay correct if the form renders twice on a page.
@@ -56,7 +58,9 @@ const ContactForm = ({
       }
     }
 
-    const result = await sendContactEmailAction(data);
+    const result = await sendContactEmailAction(
+      postcard ? { ...data, subject: "Email" } : data,
+    );
 
     if (result.success) {
       localStorage.setItem("last_submission", Date.now().toString());
@@ -73,17 +77,18 @@ const ContactForm = ({
     });
   };
 
-  // Recessed glass field: faint fill, inner top highlight, soft blue glow on focus, red rim when invalid.
+  // Recessed glass field: faint fill, inner top highlight, soft glow on focus, red rim when invalid.
   const inputClassName = cn(
-    "block h-14 w-full rounded-[18px] border border-white/12 bg-white/[0.045] px-4 text-[15px] text-white shadow-[inset_0_1px_0_rgb(255_255_255/0.1),inset_0_-1px_0_rgb(0_0_0/0.25)] outline-none transition-[border-color,background-color,box-shadow] duration-200 placeholder:text-white/45 hover:border-white/20 focus:border-white/40 focus:bg-white/[0.07] focus:shadow-[inset_0_1px_0_rgb(255_255_255/0.14),0_0_0_4px_rgb(125_155_255/0.22)] aria-invalid:border-red-300/70 aria-invalid:focus:shadow-[inset_0_1px_0_rgb(255_255_255/0.14),0_0_0_4px_rgb(252_165_165/0.2)]",
+    "block h-14 w-full rounded-[18px] border border-ink/12 bg-ink/[0.045] px-4 text-[15px] text-ink shadow-[inset_0_1px_0_rgb(255_255_255/0.1),inset_0_-1px_0_rgb(0_0_0/0.25)] outline-none transition-[border-color,background-color,box-shadow] duration-200 placeholder:text-ink/45 hover:border-ink/20 focus:border-ink/40 focus:bg-ink/[0.07] focus:shadow-[inset_0_1px_0_rgb(255_255_255/0.14),0_0_0_4px_rgb(178_98_41/0.22)] aria-invalid:border-red-300/70 aria-invalid:focus:shadow-[inset_0_1px_0_rgb(255_255_255/0.14),0_0_0_4px_rgb(252_165_165/0.2)]",
     fieldClassName,
   );
   const textAreaClassName = cn(inputClassName, "min-h-[140px] resize-y py-4");
   const textLabelClassName = cn(
-    "mb-2 block text-[13px] leading-5 font-medium text-white/80",
+    "mb-2 block text-[13px] leading-5 font-medium text-ink/80",
     labelClassName,
   );
-  const errorClassName = "mt-2 text-[13px] leading-5 text-red-300";
+  const errorClassName =
+    "mt-2 text-[13px] leading-5 text-[var(--form-error,#fca5a5)]";
 
   type Field = Exclude<keyof ContactFormProps, "confirmEmail">;
   const fieldId = (field: Field) => `${id}-${field}`;
@@ -96,12 +101,12 @@ const ContactForm = ({
   return (
     <form
       className={cn("space-y-5", className)}
-      onSubmit={handleSubmit(onSubmit)}
+      onSubmit={(event) => void handleSubmit(onSubmit)(event)}
       noValidate
     >
       <div>
         <label className={textLabelClassName} htmlFor={fieldId("name")}>
-          What&apos;s your name?
+          {postcard ? "Your name" : "What's your name?"}
         </label>
         <input
           id={fieldId("name")}
@@ -120,7 +125,7 @@ const ContactForm = ({
 
       <div>
         <label className={textLabelClassName} htmlFor={fieldId("email")}>
-          What&apos;s your email?
+          {postcard ? "Your email" : "What's your email?"}
         </label>
         <input
           id={fieldId("email")}
@@ -146,7 +151,9 @@ const ContactForm = ({
 
       <div>
         <label className={textLabelClassName} htmlFor={fieldId("message")}>
-          Write something about your project goals and timeframe
+          {postcard
+            ? "Your message"
+            : "Write something about your project goals and timeframe"}
         </label>
         <textarea
           id={fieldId("message")}
@@ -162,26 +169,28 @@ const ContactForm = ({
         )}
       </div>
 
-      <div>
-        <label className={textLabelClassName} htmlFor={fieldId("subject")}>
-          How should I reach you back?
-        </label>
-        <input
-          id={fieldId("subject")}
-          maxLength={200}
-          className={inputClassName}
-          placeholder="Phone number, email, LinkedIn..."
-          {...a11y("subject")}
-          {...register("subject", {
-            required: "Preferred contact is required",
-          })}
-        />
-        {errors.subject && (
-          <p id={`${fieldId("subject")}-error`} className={errorClassName}>
-            {errors.subject.message}
-          </p>
-        )}
-      </div>
+      {!postcard && (
+        <div>
+          <label className={textLabelClassName} htmlFor={fieldId("subject")}>
+            How should I reach you back?
+          </label>
+          <input
+            id={fieldId("subject")}
+            maxLength={200}
+            className={inputClassName}
+            placeholder="Phone number, email, LinkedIn..."
+            {...a11y("subject")}
+            {...register("subject", {
+              required: "Preferred contact is required",
+            })}
+          />
+          {errors.subject && (
+            <p id={`${fieldId("subject")}-error`} className={errorClassName}>
+              {errors.subject.message}
+            </p>
+          )}
+        </div>
+      )}
 
       {/* Honeypot: hidden from assistive tech and autofill so real visitors never fill it */}
       <div
@@ -202,7 +211,7 @@ const ContactForm = ({
         <button
           type="submit"
           className={cn(
-            "inline-flex h-12 w-full items-center justify-center gap-2 rounded-full bg-white px-6 text-[15px] font-semibold text-black transition-colors hover:bg-white/90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white/70 disabled:cursor-not-allowed disabled:opacity-70 sm:w-auto",
+            "bg-ink text-paper hover:bg-ink/90 focus-visible:outline-ink/70 inline-flex h-12 w-full items-center justify-center gap-2 rounded-full px-6 text-[15px] font-semibold transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 disabled:cursor-not-allowed disabled:opacity-70 sm:w-auto",
             submitClassName,
           )}
           disabled={isSubmitting}

@@ -10,7 +10,7 @@ import ProjectProblemStatement from "@components/case-studies/sections/ProjectPr
 import ProjectProcess from "@components/case-studies/sections/ProjectProcess";
 import ProjectTechStack from "@components/case-studies/sections/ProjectTechStack";
 import StatCount from "@components/case-studies/StatCount";
-import CallToAction from "@components/v3/shared/CallToAction";
+import ContactBanner from "@/app/big-sur/ContactBanner";
 import { ArrowUpRight, FlaskConical, Layers } from "lucide-react";
 import type { Metadata } from "next";
 import Image from "next/image";
@@ -65,7 +65,7 @@ export const metadata: Metadata = {
 };
 
 const focusRing =
-  "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white/70";
+  "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink/70";
 
 // value is the text crawlers, screen readers and reduced motion get; count only drives the visual count-up
 const stats = [
@@ -108,7 +108,7 @@ function Page() {
       >
         <div className="-mt-4 flex flex-wrap gap-3 lg:-mt-10">
           <a
-            className={`inline-flex h-12 items-center gap-2 rounded-full bg-white px-6 text-[15px] font-semibold text-black transition-colors hover:bg-white/90 ${focusRing}`}
+            className={`inline-flex h-12 items-center gap-2 rounded-full bg-ink px-6 text-[15px] font-semibold text-paper transition-colors hover:bg-ink/90 ${focusRing}`}
             href="https://pallets-service.vercel.app/"
             rel="noreferrer"
             target="_blank"
@@ -118,7 +118,7 @@ function Page() {
             <span className="sr-only"> (opens in a new tab)</span>
           </a>
           <a
-            className={`liquid-glass-strong inline-flex h-12 items-center gap-2 rounded-full px-6 text-[15px] font-semibold text-white ${focusRing}`}
+            className={`liquid-glass-strong inline-flex h-12 items-center gap-2 rounded-full px-6 text-[15px] font-semibold text-ink ${focusRing}`}
             // shortcut: pallets-service.pl will serve the new site after the domain move, switch to an archive link then
             href="https://pallets-service.pl/"
             rel="noreferrer"
@@ -159,8 +159,8 @@ function Page() {
       </ProjectHero>
 
       <CaseStudySection label="Overview" title="About the project">
-        <div className="max-w-[720px] space-y-6 text-[17px] leading-8 text-white/70">
-          <p className="text-[20px] leading-8 text-white/90">
+        <div className="max-w-[720px] space-y-6 text-[17px] leading-8 text-ink/70">
+          <p className="text-[20px] leading-8 text-ink/90">
             PALLETS SERVICE is a Polish producer and supplier of wooden pallets
             from Przytocznica in Wielkopolska. It sells DHP/Düsseldorfer
             half-pallets, EURO/EPAL pallets, one-way export pallets and DHP
@@ -195,7 +195,7 @@ function Page() {
               className="h-auto w-full"
             />
           </BrowserFrame>
-          <figcaption className="mt-4 text-[14px] leading-6 text-white/60">
+          <figcaption className="mt-4 text-[14px] leading-6 text-ink/70">
             The DHP product page on the new site, with a quote button and a row
             of specifications.
           </figcaption>
@@ -212,10 +212,10 @@ function Page() {
         <ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3 lg:gap-5">
           {goals.map(({ icon: Icon, text }) => (
             <li className="liquid-glass rounded-[24px] p-6" key={text}>
-              <span className="liquid-glass grid h-10 w-10 place-items-center rounded-full text-white">
+              <span className="liquid-glass grid h-10 w-10 place-items-center rounded-full text-ink">
                 <Icon className="h-5 w-5" aria-hidden="true" />
               </span>
-              <p className="mt-5 text-[15px] leading-7 text-white/75">{text}</p>
+              <p className="mt-5 text-[15px] leading-7 text-ink/75">{text}</p>
             </li>
           ))}
         </ul>
@@ -225,7 +225,7 @@ function Page() {
       <ProjectTechStack technologies={technologies} />
 
       <CaseStudySection label="Results" title="What improved">
-        <p className="liquid-glass inline-flex rounded-[20px] px-4 py-2 text-[13px] leading-5 font-medium text-white/80">
+        <p className="liquid-glass inline-flex rounded-[20px] px-4 py-2 text-[13px] leading-5 font-medium text-ink/80">
           Lab measurements, 21 Nov 2026 · cold cache · same harness for both
           sites · not Lighthouse, not field data
         </p>
@@ -233,13 +233,13 @@ function Page() {
         <ul className="mt-6 grid gap-4 sm:grid-cols-3 lg:gap-5">
           {stats.map(({ value, count, label, detail }) => (
             <li className="liquid-glass rounded-[24px] p-6" key={label}>
-              <p className="font-display text-[56px] leading-none text-white">
+              <p className="font-display text-[56px] leading-none text-ink">
                 <StatCount value={value} {...count} />
               </p>
-              <p className="mt-4 text-[15px] font-semibold text-white">
+              <p className="mt-4 text-[15px] font-semibold text-ink">
                 {label}
               </p>
-              <p className="mt-1 text-[14px] leading-6 text-white/70">
+              <p className="mt-1 text-[14px] leading-6 text-ink/70">
                 {detail}
               </p>
             </li>
@@ -266,9 +266,9 @@ function Page() {
             </thead>
             {resultGroups.map(({ name, rows }) => (
               <tbody key={name}>
-                <tr className="border-t border-white/15">
+                <tr className="border-t border-ink/15">
                   <th
-                    className="pt-6 pb-2 text-[13px] font-semibold text-white"
+                    className="pt-6 pb-2 text-[13px] font-semibold text-ink"
                     colSpan={3}
                     scope="rowgroup"
                   >
@@ -276,17 +276,17 @@ function Page() {
                   </th>
                 </tr>
                 {rows.map(({ measure, before, after }) => (
-                  <tr className="border-t border-white/10" key={measure}>
+                  <tr className="border-t border-ink/10" key={measure}>
                     <th
-                      className="py-3.5 pr-3 align-top font-normal text-white/70"
+                      className="py-3.5 pr-3 align-top font-normal text-ink/70"
                       scope="row"
                     >
                       {measure}
                     </th>
-                    <td className="py-3.5 pr-3 align-top text-white/70">
+                    <td className="py-3.5 pr-3 align-top text-ink/70">
                       {before}
                     </td>
-                    <td className="py-3.5 align-top font-semibold text-emerald-300">
+                    <td className="py-3.5 align-top font-semibold text-emerald-800">
                       {after}
                     </td>
                   </tr>
@@ -299,14 +299,14 @@ function Page() {
         <div className="mt-5 grid gap-5 lg:grid-cols-2">
           <div className="liquid-glass rounded-[28px] p-6 sm:p-8">
             <div className="flex items-center gap-3">
-              <span className="liquid-glass grid h-10 w-10 place-items-center rounded-full text-white">
+              <span className="liquid-glass grid h-10 w-10 place-items-center rounded-full text-ink">
                 <Layers className="h-5 w-5" aria-hidden="true" />
               </span>
-              <h3 className="text-[22px] font-semibold tracking-[-0.02em] text-white">
+              <h3 className="text-[22px] font-semibold tracking-[-0.02em] text-ink">
                 Static HTML, three islands
               </h3>
             </div>
-            <p className="mt-5 text-[15px] leading-7 text-white/70">
+            <p className="mt-5 text-[15px] leading-7 text-ink/70">
               Astro renders every page to static HTML. Only three parts are
               interactive: the product carousel, the quote form and the FAQ.
               Each is a React island hydrated when it scrolls into view, so the
@@ -318,14 +318,14 @@ function Page() {
           </div>
           <div className="liquid-glass rounded-[28px] p-6 sm:p-8">
             <div className="flex items-center gap-3">
-              <span className="liquid-glass grid h-10 w-10 place-items-center rounded-full text-white">
+              <span className="liquid-glass grid h-10 w-10 place-items-center rounded-full text-ink">
                 <FlaskConical className="h-5 w-5" aria-hidden="true" />
               </span>
-              <h3 className="text-[22px] font-semibold tracking-[-0.02em] text-white">
+              <h3 className="text-[22px] font-semibold tracking-[-0.02em] text-ink">
                 How this was measured
               </h3>
             </div>
-            <p className="mt-5 text-[15px] leading-7 text-white/70">
+            <p className="mt-5 text-[15px] leading-7 text-ink/70">
               Lab measurements taken on 21 Nov 2026 with headless Chrome driven
               over the DevTools protocol: a fresh profile for every run (cold
               cache), the same harness and settings for both sites, two runs per
@@ -342,7 +342,7 @@ function Page() {
 
       <ProjectChallengesLearnings challenges={challenges} learnings={learnings} />
       <ProjectOtherCaseStudies currentSlug="pallets-service" />
-      <CallToAction />
+      <ContactBanner />
     </main>
   );
 }

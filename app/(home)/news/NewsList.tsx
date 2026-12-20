@@ -14,7 +14,7 @@ import {
 function StoryMeta({ story }: { story: Story }) {
   const topic = topics[story.topic];
   return (
-    <div className="flex items-center gap-3 text-xs font-medium text-white/60">
+    <div className="flex items-center gap-3 text-xs font-medium text-ink/70">
       <span className={topic.color}>{topic.label}</span>
       <time dateTime={story.date}>{newsDate(story.date)}</time>
       {story.automated && <span>AI-generated</span>}
@@ -29,7 +29,7 @@ export function NewsList({ url }: { url: string }) {
   const [lead, ...rest] = items;
   const showLinks = topic === "all" && page === 1 && links.length > 0;
   return (
-    <main className="mx-auto max-w-[1120px] px-5 pt-32 pb-16 text-white sm:px-6 sm:pt-36">
+    <main className="mx-auto max-w-[1120px] px-5 pt-32 pb-16 text-ink sm:px-6 sm:pt-36">
       <div className="flex items-end justify-between gap-4">
         <h1
           className={`font-display leading-none sm:text-[96px] ${topic === "all" ? "text-[68px]" : "text-[clamp(2.5rem,11vw,4.25rem)]"}`}
@@ -38,7 +38,7 @@ export function NewsList({ url }: { url: string }) {
         </h1>
         <a
           href="/news/feed.xml"
-          className="mb-2 flex items-center gap-2 text-sm text-white/70 hover:text-white"
+          className="mb-2 flex items-center gap-2 rounded-full bg-[#fffbf3]/95 px-4 py-2 text-sm text-ink hover:text-ink"
         >
           <Rss size={15} aria-hidden /> RSS
         </a>
@@ -54,7 +54,7 @@ export function NewsList({ url }: { url: string }) {
               href={archiveUrl(id)}
               prefetch={false}
               aria-current={topic === id ? "page" : undefined}
-              className="rounded-full bg-white/5 px-4 py-2.5 hover:bg-white/10 aria-[current=page]:bg-white aria-[current=page]:text-black sm:px-6"
+              className="rounded-full bg-ink/5 px-4 py-2.5 hover:bg-ink/10 aria-[current=page]:bg-ink aria-[current=page]:text-paper sm:px-6"
             >
               {label}
             </Link>
@@ -64,7 +64,7 @@ export function NewsList({ url }: { url: string }) {
       <Link
         href={"/news/" + lead.slug}
         prefetch={false}
-        className="group grid overflow-hidden rounded-[28px] border border-white/10 bg-white/[0.04] transition-colors hover:bg-white/[0.07] md:grid-cols-[40%_1fr]"
+        className="group grid overflow-hidden rounded-[28px] border border-ink/10 bg-[#fffcf6]/95 transition-colors hover:bg-white md:grid-cols-[40%_1fr]"
       >
         <PostCover
           slug={lead.slug}
@@ -76,7 +76,7 @@ export function NewsList({ url }: { url: string }) {
           <h2 className="mt-4 text-[28px] leading-[1.1] font-semibold tracking-tight text-balance lg:text-[40px]">
             {lead.title}
           </h2>
-          <p className="mt-4 leading-7 text-white/70">{lead.summary}</p>
+          <p className="mt-4 leading-7 text-ink/70">{lead.summary}</p>
           <span className="mt-6 inline-flex items-center gap-2 text-sm font-medium">
             Read story <ArrowDownRight size={16} aria-hidden />
           </span>
@@ -100,13 +100,13 @@ export function NewsList({ url }: { url: string }) {
               key={story.slug}
               href={"/news/" + story.slug}
               prefetch={false}
-              className="group block border-b border-white/10 py-6"
+              className="group block border-b border-ink/10 py-6"
             >
               <StoryMeta story={story} />
-              <h3 className="mt-2 text-[23px] leading-tight font-semibold tracking-tight group-hover:text-violet-200">
+              <h3 className="mt-2 text-[23px] leading-tight font-semibold tracking-tight group-hover:text-rust">
                 {story.title}
               </h3>
-              <p className="mt-2 leading-7 text-white/65">{story.summary}</p>
+              <p className="mt-2 leading-7 text-ink/75">{story.summary}</p>
             </Link>
           ))}
           {pages > 1 && (
@@ -119,7 +119,7 @@ export function NewsList({ url }: { url: string }) {
                   ← Newer
                 </Link>
               )}
-              <span className="mx-auto text-white/65">
+              <span className="mx-auto text-ink/75">
                 Page {page} of {pages}
               </span>
               {page < pages && (
@@ -131,7 +131,7 @@ export function NewsList({ url }: { url: string }) {
           )}
         </div>
         {showLinks && (
-          <aside className="h-fit rounded-[26px] border border-white/10 bg-white/[0.04] p-6">
+          <aside className="h-fit rounded-[26px] border border-ink/10 bg-ink/[0.04] p-6">
             <h2 className="text-xl font-semibold tracking-tight">
               Around the web
             </h2>
@@ -139,14 +139,14 @@ export function NewsList({ url }: { url: string }) {
               <a
                 key={link.url}
                 href={link.url}
-                className="group mt-5 block border-t border-white/10 pt-5"
+                className="group mt-5 block border-t border-ink/10 pt-5"
               >
-                <span className="flex items-center justify-between gap-2 text-xs text-white/65">
+                <span className="flex items-center justify-between gap-2 text-xs text-ink/75">
                   {new URL(link.url).hostname.replace(/^www\./, "")} ·{" "}
                   {newsDate(link.date)}
                   <ArrowUpRight size={14} aria-hidden />
                 </span>
-                <span className="mt-2 block text-sm leading-6 font-medium group-hover:text-violet-200">
+                <span className="mt-2 block text-sm leading-6 font-medium group-hover:text-rust">
                   {link.title}
                 </span>
               </a>

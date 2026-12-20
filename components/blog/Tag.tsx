@@ -16,15 +16,15 @@ export function Tag({ tag, current, count, href }: TagProps) {
       prefetch={false}
       aria-current={current ? "page" : undefined}
       className={cn(
-        "inline-flex items-center gap-1.5 rounded-full px-3 py-1.5 text-[12px] leading-4 font-medium transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white/70",
+        "inline-flex items-center gap-1.5 rounded-full px-3 py-1.5 text-[12px] leading-4 font-medium transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink/70",
         current
-          ? "bg-white text-black hover:bg-white/90"
-          : "liquid-glass text-white/80 hover:text-white hover:[--glass-fill:rgb(255_255_255/0.11)]",
+          ? "bg-ink text-paper hover:bg-ink/90"
+          : "liquid-glass text-ink/80 hover:text-ink hover:[--glass-fill:rgb(255_255_255/0.11)]",
       )}
     >
       {tag}
       {count ? (
-        <span className={current ? "text-black/60" : "text-white/80"}>
+        <span className={current ? "text-paper/60" : "text-ink/80"}>
           {count}
         </span>
       ) : null}

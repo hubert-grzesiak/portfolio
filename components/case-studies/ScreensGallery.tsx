@@ -56,7 +56,7 @@ const ScreensGallery = ({ screens }: { screens: Screen[] }) => {
       ) : (
         <ul
           aria-label={LABEL}
-          className="flex h-full snap-x snap-mandatory items-center gap-5 overflow-x-auto rounded-[24px] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white/70"
+          className="flex h-full snap-x snap-mandatory items-center gap-5 overflow-x-auto rounded-[24px] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink/70"
           // keyboard users can scroll the row with the arrow keys
           tabIndex={0}
         >
@@ -69,7 +69,7 @@ const ScreensGallery = ({ screens }: { screens: Screen[] }) => {
                   sizes="(min-width: 640px) 560px, 80vw"
                   className="h-auto w-full rounded-[16px]"
                 />
-                <figcaption className="mt-3 text-[14px] leading-6 font-medium text-white/80">
+                <figcaption className="mt-3 text-[14px] leading-6 font-medium text-ink/80">
                   {title}
                 </figcaption>
               </figure>

@@ -6,7 +6,7 @@ import { useInView } from "framer-motion";
 import { Github, ArrowUpRight } from "lucide-react";
 
 const skeleton = (
-  <div className="h-[140px] w-full rounded-xl bg-white/[0.05] motion-safe:animate-pulse" />
+  <div className="h-[140px] w-full rounded-xl bg-ink/[0.05] motion-safe:animate-pulse" />
 );
 
 const GitHubCalendar = dynamic(
@@ -19,14 +19,16 @@ type Year = number | "last";
 interface GithubContributionCalendarProps {
   className?: string;
   showHeader?: boolean;
+  colorScheme?: "dark" | "light";
 }
 
 const focusRing =
-  "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white/70";
+  "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink/70";
 
 export default function GithubContributionCalendar({
   className = "",
   showHeader = true,
+  colorScheme = "dark",
 }: GithubContributionCalendarProps) {
   const region = useRef<HTMLDivElement>(null);
   const near = useInView(region, { once: true, margin: "600px 0px" });
@@ -41,22 +43,22 @@ export default function GithubContributionCalendar({
   return (
     <div className={`liquid-glass rounded-[32px] p-6 sm:p-8 ${className}`}>
       {showHeader && (
-        <div className="mb-6 flex flex-col gap-4 border-b border-white/10 pb-6 sm:flex-row sm:items-center sm:justify-between">
+        <div className="mb-6 flex flex-col gap-4 border-b border-ink/10 pb-6 sm:flex-row sm:items-center sm:justify-between">
           <div className="flex items-center gap-3">
-            <span className="grid h-11 w-11 shrink-0 place-items-center rounded-full bg-white text-black">
+            <span className="grid h-11 w-11 shrink-0 place-items-center rounded-full bg-ink text-paper">
               <Github className="h-5 w-5" aria-hidden="true" />
             </span>
             <div>
               <div className="flex items-center gap-2">
-                <h3 className="text-[17px] font-semibold tracking-[-0.01em] text-white">
+                <h3 className="text-[17px] font-semibold tracking-[-0.01em] text-ink">
                   hubert-grzesiak
                 </h3>
-                <span className="inline-flex items-center gap-1.5 rounded-full bg-emerald-400/10 px-2.5 py-0.5 text-[11px] font-medium text-emerald-300 ring-1 ring-emerald-400/30 ring-inset">
+                <span className="inline-flex items-center gap-1.5 rounded-full bg-emerald-400/10 px-2.5 py-0.5 text-[11px] font-medium text-[var(--activity-color,#6ee7b7)] ring-1 ring-emerald-400/30 ring-inset">
                   <span className="h-1.5 w-1.5 rounded-full bg-emerald-400 motion-safe:animate-pulse" />
                   Active
                 </span>
               </div>
-              <p className="mt-0.5 text-[13px] text-white/60">
+              <p className="mt-0.5 text-[13px] text-ink/70">
                 Public contributions and open source activity
               </p>
             </div>
@@ -79,8 +81,8 @@ export default function GithubContributionCalendar({
                     onClick={() => setSelectedYear(y.value)}
                     className={`h-8 rounded-full px-3.5 text-[12px] font-semibold transition-colors ${focusRing} ${
                       active
-                        ? "bg-white text-black shadow-[0_1px_3px_rgb(0_0_0/0.35)]"
-                        : "text-white/70 hover:bg-white/[0.07] hover:text-white"
+                        ? "bg-ink text-paper shadow-[0_1px_3px_rgb(0_0_0/0.35)]"
+                        : "text-ink/70 hover:bg-ink/[0.07] hover:text-ink"
                     }`}
                   >
                     {y.label}
@@ -93,7 +95,7 @@ export default function GithubContributionCalendar({
               href="https://github.com/hubert-grzesiak"
               target="_blank"
               rel="noopener noreferrer"
-              className={`inline-flex items-center gap-1.5 rounded-full text-[13px] font-medium text-white/70 transition-colors hover:text-white ${focusRing}`}
+              className={`inline-flex items-center gap-1.5 rounded-full text-[13px] font-medium text-ink/70 transition-colors hover:text-ink ${focusRing}`}
             >
               Visit GitHub
               <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
@@ -110,17 +112,18 @@ export default function GithubContributionCalendar({
         role="region"
         aria-label="GitHub contribution calendar"
       >
-        <div className="flex min-h-[182px] min-w-[700px] justify-center py-2 text-white/70">
+        <div className="flex min-h-[182px] min-w-[700px] justify-center py-2 text-ink/70">
           {near ? (
             <GitHubCalendar
               username="hubert-grzesiak"
               year={selectedYear}
-              colorScheme="dark"
+              colorScheme={colorScheme}
               blockSize={13}
               blockMargin={4}
               blockRadius={3}
               fontSize={13}
               theme={{
+                light: ["#eee6d9", "#ffd494", "#f79a54", "#d05b28", "#883716"],
                 dark: [
                   "rgba(255, 255, 255, 0.07)",
                   "#0e4429",
