@@ -1,3 +1,4 @@
+import { slugs } from "./(home)/tools/catalog";
 import { archives, stories } from "@/lib/news";
 import { posts } from "#site/content";
 import { slug } from "github-slugger";
@@ -16,6 +17,8 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     "/case-studies/pallets-service",
     "/blog",
     "/developers",
+    "/tools",
+    ...slugs.map((slug) => `/tools/${slug}`),
     "/privacy",
     "/tags",
     "/contact",

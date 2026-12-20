@@ -1,5 +1,6 @@
 import React from "react";
 import type { Metadata } from "next";
+import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
 import { DeveloperSandbox } from "./DeveloperSandbox";
 import ElectricMonogram from "@components/v3/effects/ElectricMonogram";
@@ -112,6 +113,17 @@ export default function DevelopersPage() {
           className="pointer-events-none absolute top-[440px] -left-52 -z-10 h-56 w-56 sm:h-72 sm:w-72"
         />
 
+        <Link
+          href="/tools"
+          prefetch={false}
+          className="liquid-glass flex items-center justify-between gap-5 rounded-[24px] px-6 py-5 text-white hover:bg-white/10 sm:px-8"
+        >
+          <span>
+            <span className="block font-semibold text-blue-200">Free AI, SEO and developer tools</span>
+            <span className="mt-1 block text-sm text-white/75">Count tokens, generate project instructions, check page SEO and build social images.</span>
+          </span>
+          <ArrowUpRight aria-hidden="true" className="shrink-0" />
+        </Link>
         <section className={panel} aria-labelledby="quickstart-title">
           <h2 id="quickstart-title" className={`mb-3 ${panelTitle}`}>
             Quickstart

@@ -20,6 +20,7 @@ const navLinks = [
   { label: "Case Studies", href: "/case-studies" },
   { label: "Blog", href: "/blog" },
   { label: "News", href: "/news" },
+  { label: "Tools", href: "/tools" },
   { label: "Versions", href: "/versions" },
   { label: "Contact", href: "/contact" },
 ];
@@ -89,14 +90,14 @@ const V3Navbar = ({ className, inHero = false }: V3NavbarProps) => {
               <li key={link.href}>
                 <Link
                   className={cn(
-                    "block rounded-full px-2.5 py-2 xl:px-3.5 text-[14px] font-medium transition-colors",
+                    "block rounded-full px-2 py-2 xl:px-3 whitespace-nowrap text-[14px] font-medium transition-colors",
                     active
                       ? "liquid-glass text-white [--glass-fill:rgb(255_255_255/0.12)]"
                       : "text-white/70 hover:bg-white/[0.07] hover:text-white",
                     focusRing,
                   )}
                   href={link.href}
-                  prefetch={link.href === "/news" || (inHero && link.href.startsWith("/#")) ? false : null}
+                  prefetch={link.href === "/news" || link.href === "/tools" || (inHero && link.href.startsWith("/#")) ? false : null}
                   aria-current={active ? "page" : undefined}
                 >
                   {link.label}
@@ -144,7 +145,7 @@ const V3Navbar = ({ className, inHero = false }: V3NavbarProps) => {
         hidden={!open}
         className="liquid-glass-strong pointer-events-auto mx-auto mt-2 max-w-[1120px] origin-top rounded-[28px] p-2 motion-safe:animate-in motion-safe:fade-in-0 motion-safe:zoom-in-95 lg:hidden"
       >
-        <ul>
+        <ul className="max-h-[calc(100dvh-120px)] overflow-y-auto">
           {navLinks.map((link) => {
             const active = isCurrent(link.href, pathname);
 
@@ -160,7 +161,7 @@ const V3Navbar = ({ className, inHero = false }: V3NavbarProps) => {
                     "focus-visible:outline-offset-[-2px]",
                   )}
                   href={link.href}
-                  prefetch={link.href === "/news" || (inHero && link.href.startsWith("/#")) ? false : null}
+                  prefetch={link.href === "/news" || link.href === "/tools" || (inHero && link.href.startsWith("/#")) ? false : null}
                   aria-current={active ? "page" : undefined}
                   onClick={() => setOpen(false)}
                 >

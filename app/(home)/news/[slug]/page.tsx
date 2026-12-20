@@ -129,6 +129,16 @@ export default async function NewsArticle(props: Props) {
       </article>
       <aside className="mt-14 border-t border-white/15 pt-8">
         <h2 className="text-2xl font-semibold">Keep reading</h2>
+        {story.slug === "claude-code-agents-md-import" && (
+          <Link prefetch={false} href="/tools/agents-md-generator" className="mt-5 block text-blue-200 hover:underline">
+            Generate AGENTS.md and CLAUDE.md for your project →
+          </Link>
+        )}
+        {story.slug === "beautify-extension-vscode-html" && (
+          <Link prefetch={false} href="/tools/code-beautifier" className="mt-5 block text-blue-200 hover:underline">
+            Try the free HTML beautifier and download your Prettier settings →
+          </Link>
+        )}
         {related && (
           <Link
             prefetch={false}
