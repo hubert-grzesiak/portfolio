@@ -49,47 +49,47 @@ export default function Landscape({ bay }: { bay: boolean }) {
 
   useEffect(() => () => animation.current?.dispose(), []);
 
+  const photo = (
+    <picture>
+      <source
+        media={bay ? "(max-aspect-ratio: 4/5)" : "(max-aspect-ratio: 2/3)"}
+        srcSet={bay ? "/big-sur/bay-tall.webp" : "/big-sur/coast-tall.webp"}
+      />
+      <source
+        media={bay ? "(max-aspect-ratio: 3/2)" : "(max-aspect-ratio: 11/10)"}
+        srcSet={
+          bay ? "/big-sur/bay-tablet.webp" : "/big-sur/coast-portrait.webp"
+        }
+      />
+      <Image
+        src={bay ? "/big-sur/bay.webp" : "/big-sur/coast.webp"}
+        alt=""
+        fill
+        unoptimized
+        loading="eager"
+        fetchPriority="high"
+      />
+    </picture>
+  );
+
   return (
     <>
       <div
         ref={scene}
         className={styles.scene}
         data-bay={bay}
+        data-parallax={bay ? !paused : undefined}
         aria-hidden="true"
         data-playing={running}
       >
         <div className={styles.plate}>
-          <picture>
-            <source
-              media={
-                bay ? "(max-aspect-ratio: 4/5)" : "(max-aspect-ratio: 2/3)"
-              }
-              srcSet={
-                bay ? "/big-sur/bay-tall.webp" : "/big-sur/coast-tall.webp"
-              }
-            />
-            <source
-              media={
-                bay ? "(max-aspect-ratio: 3/2)" : "(max-aspect-ratio: 11/10)"
-              }
-              srcSet={
-                bay
-                  ? "/big-sur/bay-tablet.webp"
-                  : "/big-sur/coast-portrait.webp"
-              }
-            />
-            <Image
-              src={bay ? "/big-sur/bay.webp" : "/big-sur/coast.webp"}
-              alt=""
-              fill
-              unoptimized
-              loading="eager"
-              fetchPriority="high"
-            />
-          </picture>
-          <div className={styles.highCloud} />
-          <div className={styles.mist} />
-          <div className={styles.wisps} />
+          <div className={styles.horizon}>
+            {photo}
+            <div className={styles.highCloud} />
+            <div className={styles.mist} />
+            <div className={styles.wisps} />
+          </div>
+          {bay && <div className={styles.slope}>{photo}</div>}
           <canvas ref={canvas} />
         </div>
       </div>

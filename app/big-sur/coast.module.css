@@ -57,9 +57,15 @@
   min-height: min(52vw, 118svh);
 }
 
-.plate picture {
+.plate picture,
+.horizon,
+.slope {
   position: absolute;
   inset: 0;
+}
+
+.slope {
+  display: none;
 }
 
 .plate canvas {
@@ -558,6 +564,100 @@
   font-weight: 600;
   font-size: 1.55em;
   letter-spacing: -0.04em;
+}
+
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .hero {
+      view-timeline-name: --hero;
+    }
+
+    .scene[data-parallax="true"] .horizon {
+      animation: recede linear both;
+      animation-timeline: --hero;
+      animation-range: exit 0% exit 100%;
+    }
+
+    /* Keep the flowered slope aligned with the grass on the canvas.
+       The mask follows the ridge in each of the three picture crops. */
+    .scene[data-parallax="true"] .slope {
+      display: block;
+      mask-image:
+        linear-gradient(to bottom left, transparent 60%, black 61.5%),
+        linear-gradient(to bottom left, transparent 64%, black 65.5%);
+      mask-size:
+        116% 100%,
+        190% 100%;
+      mask-repeat: no-repeat;
+    }
+    @media (max-aspect-ratio: 3/2) {
+      .scene[data-parallax="true"] .slope {
+        mask-size:
+          139% 100%,
+          225% 100%;
+      }
+    }
+    @media (max-aspect-ratio: 4/5) {
+      .scene[data-parallax="true"] .slope {
+        mask-image: linear-gradient(
+          to bottom left,
+          transparent 67.5%,
+          black 69%
+        );
+        mask-size: 435% 100%;
+      }
+    }
+
+    .page:has([data-parallax="true"]) .work {
+      position: relative;
+      isolation: isolate;
+      view-timeline-name: --meadow;
+    }
+
+    .page:has([data-parallax="true"]) .work::before {
+      content: "";
+      position: absolute;
+      inset: -7% 0;
+      z-index: -1;
+      background: inherit;
+      mask-image: linear-gradient(black 36%, transparent 53%);
+      animation: hills linear both;
+      animation-timeline: --meadow;
+    }
+
+    .page:has([data-parallax="true"]) .project {
+      view-timeline-name: --project;
+    }
+
+    .page:has([data-parallax="true"]) .screens img:last-child {
+      animation: foreground linear both;
+      animation-timeline: --project;
+    }
+  }
+}
+
+@keyframes recede {
+  to {
+    translate: 0 min(17%, 170px);
+  }
+}
+
+@keyframes hills {
+  from {
+    translate: 0 -6%;
+  }
+  to {
+    translate: 0 6%;
+  }
+}
+
+@keyframes foreground {
+  from {
+    transform: translateY(9%) rotate(1.5deg);
+  }
+  to {
+    transform: translateY(-9%) rotate(-1.5deg);
+  }
 }
 
 @media (hover: hover) {

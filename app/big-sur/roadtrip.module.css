@@ -77,7 +77,8 @@
   position: relative;
   height: clamp(190px, 26vw, 540px);
   background: linear-gradient(#f9f3e5 50%, #fff4df 50%);
-  overflow: hidden;
+  /* Keep the image's view timeline relative to the page. */
+  overflow: clip;
   margin-bottom: -1px;
 }
 .valley::after {
@@ -171,16 +172,26 @@
 }
 @supports (animation-timeline: view()) {
   @media (prefers-reduced-motion: no-preference) {
-    .offer article,
-    .timeline li {
+    main:not(:has([data-parallax="false"])) .offer article,
+    main:not(:has([data-parallax="false"])) .timeline li {
       animation: rise linear both;
       animation-timeline: view();
       animation-range: entry 0% entry 40%;
     }
-    .valley img {
+    main:not(:has([data-parallax="false"])) .valley img {
       animation: approach linear both;
       animation-timeline: view();
       animation-range: entry 0% exit 100%;
+    }
+    main:has([data-parallax="true"]) .valley img {
+      animation-name: canyon;
+    }
+
+    /* Stop at the original crop before the footer comes into view. */
+    main:has([data-parallax="true"]) .contact > img {
+      animation: coast linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 100%;
     }
   }
 }
@@ -198,6 +209,22 @@
   }
   to {
     transform: scale(1);
+  }
+}
+@keyframes canyon {
+  from {
+    transform: translateY(-7%) scale(1.16);
+  }
+  to {
+    transform: translateY(6%) scale(1.12);
+  }
+}
+@keyframes coast {
+  from {
+    translate: 0 -10%;
+  }
+  to {
+    translate: 0 0;
   }
 }
 @media (max-width: 820px) {
