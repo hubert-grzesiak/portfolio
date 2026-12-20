@@ -1,38 +1,38 @@
 [
   {
-    "topic": "ai",
-    "date": "2026-12-18",
-    "title": "Introducing GPT-Live-1.2 with full-duplex video",
-    "url": "https://openai.com/index/introducing-gpt-live-1-2/"
-  },
-  {
-    "topic": "ai",
-    "date": "2026-12-18",
-    "title": "How a small wealth firm puts ChatGPT, Codex, and dots to work",
-    "url": "https://openai.com/business/customer-stories/abundance-wealth-counselors/"
-  },
-  {
-    "topic": "gta-6",
-    "date": "2026-12-18",
-    "title": "GTA 6: All 1010 Mural locations, secret mission walkthrough",
-    "url": "https://www.videogameschronicle.com/guide/gta-6-all-1010-mural-locations-secret-mission-walkthrough/"
-  },
-  {
-    "topic": "gta-6",
-    "date": "2026-12-18",
-    "title": "Grand Theft Auto 6 complete walkthrough hub",
-    "url": "https://www.videogameschronicle.com/guide/grand-theft-auto-6-complete-walkthrough-hub/"
-  },
-  {
     "topic": "tech",
-    "date": "2026-12-18",
+    "date": "2026-12-18T19:13:01Z",
     "title": "GitHub Apps now trust Actions workflows as credentials",
     "url": "https://blog.github.com/changelog/2026-12-18-github-apps-now-trust-actions-workflows-as-credentials/"
   },
   {
     "topic": "tech",
-    "date": "2026-12-18",
+    "date": "2026-12-18T18:58:43Z",
     "title": "Gemini Helium in GitHub Copilot",
     "url": "https://blog.github.com/changelog/2026-12-18-gemini-helium-in-github-copilot/"
+  },
+  {
+    "topic": "ai",
+    "date": "2026-12-18T16:00:00Z",
+    "title": "Google’s 2026 year in review: Research breakthroughs for the agentic era",
+    "url": "https://blog.google/innovation-and-ai/technology/ai/2026-google-year-in-review/"
+  },
+  {
+    "topic": "gta-6",
+    "date": "2026-12-18T11:42:06Z",
+    "title": "Grand Theft Auto 6 complete walkthrough hub",
+    "url": "https://www.videogameschronicle.com/guide/grand-theft-auto-6-complete-walkthrough-hub/"
+  },
+  {
+    "topic": "gta-6",
+    "date": "2026-12-18T11:40:09Z",
+    "title": "GTA 6 Fastest Cars: Truffade Thrax vehicle location",
+    "url": "https://www.videogameschronicle.com/guide/gta-6-fastest-car-truffade-thrax-vehicle-location/"
+  },
+  {
+    "topic": "ai",
+    "date": "2026-12-18T08:00:00Z",
+    "title": "Introducing GPT-Live-1.2 with full-duplex video",
+    "url": "https://openai.com/index/introducing-gpt-live-1-2/"
   }
 ]

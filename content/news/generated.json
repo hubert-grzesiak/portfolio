@@ -98,5 +98,42 @@
       "https://blog.github.com/changelog/2026-12-18-github-copilot-models-deprecated-on-december-18-2026/"
     ],
     "originalTitle": "GitHub Copilot models deprecated on December 18, 2026"
+  },
+  {
+    "slug": "gta-6s-1010-mural-mission-can-become-unavailable-as-you-progress-e90421cb",
+    "topic": "gta-6",
+    "date": "2026-12-20T10:54:36Z",
+    "title": "GTA 6’s 1010 mural mission can become unavailable as you progress",
+    "summary": "The five-mural hunt rewards players with a custom ’95 Grotti Cheetah and extra garage storage—but the mission has a story-progress cutoff.",
+    "paragraphs": [
+      "Video Games Chronicle reports that GTA 6’s secret 1010 Murals mission can be missed if players advance too far in the story before finding its Snapmatic post. The quest starts after passing a locked garage near Slator Towing Inc’s Illegal Operation in southern Salton; the post is from artist 1010 and mentions a Grotti collaboration.",
+      "If you’re unsure whether the mission is active, VGC’s guide suggests visiting one of the mural sites. Without a message confirming you’ve found a mural, the quest is unavailable on that save, according to the guide. It says the mission may remain locked until Rockstar patches the game."
+    ],
+    "sections": [
+      {
+        "heading": "Check the Snapmatic post before hunting murals",
+        "paragraphs": [
+          "The trigger is passing the garage near Slator Towing Inc’s Illegal Operation in the southern part of Vice City’s Salton district. After that, look for 1010’s Snapmatic post about the Grotti collaboration. The murals can be photographed in any order once the quest has started.",
+          "VGC says the mural hunt won’t begin if you’ve already passed a certain point in the story without seeing the post. The guide doesn’t identify that story milestone, so checking for the post early is the clearest precaution it offers."
+        ]
+      },
+      {
+        "heading": "Five murals, spread across four districts",
+        "paragraphs": [
+          "Two murals are in Downtown, with one each in Rockridge, Crosstown and Ocean Beach. The Downtown sites are rooftops: one is reached through white double doors near Mama Cita’s Cafe, then by elevator and antenna ladder at Piker Financial; the other is on New Quay Plaza, entered through the lobby elevators behind Flavors Bar.",
+          "In Rockridge, head to the roof of Parlor Apartments, south of Shortfront bank and Salon Belle. Crosstown’s mural is on a specially painted train that stops at Mule City Line station, so you may need to wait for the right train. At Ocean Beach’s northwest tip, photograph the painted corner of the square Hit ’n’ Run VC building from the right angle. Look for each site’s black-and-white 1010 icon."
+        ]
+      },
+      {
+        "heading": "The reward is a car and more storage",
+        "paragraphs": [
+          "Send 1010 photos of all five murals to receive the garage code, 1010. Opening the garage gives you a customized ’95 Grotti Cheetah with a 1010 livery, and the garage itself becomes yours, increasing your vehicle storage limit."
+        ]
+      }
+    ],
+    "sources": [
+      "https://www.videogameschronicle.com/guide/gta-6-all-1010-mural-locations-secret-mission-walkthrough/"
+    ],
+    "originalTitle": "GTA 6: All 1010 Mural locations, secret mission walkthrough"
   }
 ]
