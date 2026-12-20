@@ -71,7 +71,7 @@ export default function AboutBadge({
               Hubert Grzesiak
             </span>
             <span className="mt-1 text-[10px] text-white/80">
-              Frontend Developer
+              Software Engineer
             </span>
           </span>
           <span className="absolute inset-0 flex rotate-y-180 flex-col items-center justify-center rounded-2xl bg-linear-to-bl from-[#283468] via-[#10142c] to-[#433269] shadow-xl ring-1 ring-white/15 backface-hidden">

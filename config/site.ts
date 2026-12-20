@@ -1,12 +1,12 @@
 export const siteConfig = {
-  name: "Hubert Grzesiak - Frontend Developer & Web Optimization",
+  name: "Hubert Grzesiak - Software Engineer & Web Optimization",
   shortName: "Hubert Grzesiak",
   url: "https://hubertgrzesiak.com",
   description:
-    "Portfolio and technical blog of Hubert Grzesiak, Frontend Developer specializing in React, Next.js, Web Performance, Core Web Vitals and practical AI integrations.",
+    "Portfolio and technical blog of Hubert Grzesiak, Software Engineer specializing in React, Next.js, Web Performance, Core Web Vitals and practical AI integrations.",
   author: "Hubert Grzesiak",
   email: "hubertgrzesiak.dev@gmail.com",
-  role: "Frontend Developer",
+  role: "Software Engineer",
   links: {
     github: "https://github.com/hubert-grzesiak",
     linkedin: "https://www.linkedin.com/in/hubertgrzesiakjs/",
@@ -14,7 +14,7 @@ export const siteConfig = {
   },
   keywords: [
     "Hubert Grzesiak",
-    "Frontend Developer",
+    "Software Engineer",
     "React Developer",
     "Next.js Developer",
     "Web Development",

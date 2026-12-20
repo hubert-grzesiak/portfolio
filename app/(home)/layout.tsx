@@ -7,12 +7,12 @@ import V3Footer from "@components/v3/shared/V3Footer";
 import { Toaster } from "@/components/ui/sonner";
 
 export const metadata: Metadata = {
-  title: "Hubert Grzesiak - Frontend Developer | React, Next.js",
+  title: "Hubert Grzesiak - Software Engineer | React, Next.js",
   description:
-    "I'm Hubert Grzesiak, a passionate Frontend Developer specializing in React.js, Tailwind CSS, Next.js, and Web Performance. Check out my portfolio and case studies.",
+    "I'm Hubert Grzesiak, a passionate Software Engineer specializing in React.js, Tailwind CSS, Next.js, and Web Performance. Check out my portfolio and case studies.",
   keywords: [
     "Hubert Grzesiak",
-    "frontend developer",
+    "Software Engineer",
     "Web Developer",
     "React",
     "Tailwind CSS",
@@ -49,13 +49,13 @@ const jsonLd = {
       "@id": "https://hubertgrzesiak.com/#person",
       name: "Hubert Grzesiak",
       url: "https://hubertgrzesiak.com",
-      jobTitle: "Frontend Developer",
+      jobTitle: "Software Engineer",
       sameAs: [
         "https://github.com/hubert-grzesiak",
         "https://www.linkedin.com/in/hubertgrzesiakjs/",
       ],
       description:
-        "Frontend Developer specializing in React, Next.js, Web Performance, and practical AI integrations.",
+        "Software Engineer specializing in React, Next.js, Web Performance, and practical AI integrations.",
     },
     {
       "@type": "WebSite",
@@ -63,7 +63,7 @@ const jsonLd = {
       url: "https://hubertgrzesiak.com",
       name: "Hubert Grzesiak Portfolio",
       description:
-        "Portfolio and technical blog of Hubert Grzesiak, Frontend Developer.",
+        "Portfolio and technical blog of Hubert Grzesiak, Software Engineer.",
       publisher: {
         "@id": "https://hubertgrzesiak.com/#person",
       },

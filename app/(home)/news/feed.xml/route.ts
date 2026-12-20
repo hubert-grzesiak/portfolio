@@ -19,7 +19,7 @@ export function GET() {
       <link>${link}</link><guid>${link}</guid>
       <category>${topics[story.topic].label}</category>
       <pubDate>${new Date(story.date).toUTCString()}</pubDate>
-      <description>${story.automated ? "AI brief · " : ""}${escapeXml(story.summary)}</description>
+      <description>${story.automated ? "AI-generated · " : ""}${escapeXml(story.summary)}</description>
     </item>`;
   });
   return new Response(

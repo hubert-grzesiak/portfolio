@@ -1,7 +1,7 @@
 export async function GET() {
   const profile = {
     name: "Hubert Grzesiak",
-    headline: "Frontend Developer & Web Performance Specialist",
+    headline: "Software Engineer & Web Performance Specialist",
     location: "Poland / Remote Worldwide",
     email: "hubertgrzesiak.dev@gmail.com",
     website: "https://hubertgrzesiak.com",
@@ -16,19 +16,19 @@ export async function GET() {
     experience: [
       {
         company: "Certifier",
-        role: "Frontend Developer",
+        role: "Software Engineer",
         period: "August 2025 - Present",
         description: "Developing scalable web applications with focus on frontend architecture, UI performance, and design systems.",
       },
       {
-        company: "Freelance Web Developer",
-        role: "Frontend Developer",
+        company: "Freelance",
+        role: "Software Engineer",
         period: "January 2025 - July 2025",
         description: "Built custom web solutions, SEO-optimized business websites, and SaaS frontends with React, Next.js, and Tailwind CSS.",
       },
       {
         company: "Helpfind",
-        role: "Frontend Developer & Intern",
+        role: "Software Engineer & Intern",
         period: "2023 - January 2025",
         description: "Created responsive customer-facing web interfaces, optimized checkout funnels, and maintained reusable UI components.",
       },

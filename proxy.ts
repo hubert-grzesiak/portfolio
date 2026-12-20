@@ -1,8 +1,8 @@
 import { NextRequest, NextResponse } from "next/server";
 
-const HOMEPAGE_MARKDOWN = `# Hubert Grzesiak — Frontend Developer & Web Optimization
+const HOMEPAGE_MARKDOWN = `# Hubert Grzesiak — Software Engineer & Web Optimization
 
-> Frontend Developer specializing in React 19, Next.js 16, TypeScript, Core Web Vitals optimization, and practical AI integrations.
+> Software Engineer specializing in React 19, Next.js 16, TypeScript, Core Web Vitals optimization, and practical AI integrations.
 
 ## Core Navigation & Resources
 - [Homepage](https://hubertgrzesiak.com): Main interactive portfolio.
@@ -36,13 +36,13 @@ const HOMEPAGE_MARKDOWN = `# Hubert Grzesiak — Frontend Developer & Web Optimi
 
 const ABOUT_MARKDOWN = `# About Hubert Grzesiak
 
-Frontend Developer specializing in React 19, Next.js 16 (App Router), TypeScript, and Web Performance.
+Software Engineer specializing in React 19, Next.js 16 (App Router), TypeScript, and Web Performance.
 
 ## Professional Experience
-- **Certifier (Frontend Developer)**: August 2025 - Present. Scalable frontend architecture, UI performance, design systems.
-- **Freelance Web Developer**: January 2025 - July 2025. Custom web solutions, SEO-optimized frontends with Next.js and Tailwind CSS.
-- **Helpfind (Frontend Developer & Intern)**: 2023 - January 2025. Responsive customer-facing interfaces, checkout conversion funnels, reusable component libraries.
-- **Computer Science Education**: 2021 - 2025. University degree covering algorithms, database management, and software engineering.
+- **Certifier (Software Engineer)**: August 2025 - Present. Scalable frontend architecture, UI performance, design systems.
+- **Freelance Software Engineer**: January 2025 - July 2025. Custom web solutions, SEO-optimized frontends with Next.js and Tailwind CSS.
+- **Helpfind (Software Engineer & Intern)**: 2023 - January 2025. Responsive customer-facing interfaces, checkout conversion funnels, reusable component libraries.
+- **University of Kalisz**: 2021 - 2025. Engineer’s degree in Computer Science (inż.).
 
 ## Engineering Philosophy
 - Performance is a core feature: Proactive Core Web Vitals optimization (LCP, INP, CLS).
@@ -100,7 +100,7 @@ In-depth technical guides on React, Next.js rendering strategies, web performanc
 - [Styling Code Blocks with Rehype Pretty Code in Next.js](https://hubertgrzesiak.com/blog/hello-world)
 - [When I Turn AI Off: The Tasks Where LLMs Waste Developer Time](https://hubertgrzesiak.com/blog/when-not-to-use-ai-in-web-development)
 - [Using LLMs to Debug React Hydration and Performance Bottlenecks](https://hubertgrzesiak.com/blog/debugging-react-performance-hydration-with-ai)
-- [The AI Tools I Actually Use Daily as a Frontend Developer](https://hubertgrzesiak.com/blog/my-daily-ai-developer-stack)
+- [The AI Tools I Actually Use Daily as a Software Engineer](https://hubertgrzesiak.com/blog/my-daily-ai-developer-stack)
 - [Scaffolding Next.js Components with v0 Without the Typical Mess](https://hubertgrzesiak.com/blog/scaffolding-nextjs-components-with-v0)
 - [Moving AI into the Terminal: A Practical Claude Code Workflow](https://hubertgrzesiak.com/blog/terminal-ai-claude-code-workflow)
 - [5 Essential VSCode Extensions for Web Developers](https://hubertgrzesiak.com/blog/essential-vscode-extensions)
@@ -113,6 +113,7 @@ const KNOWN_EXACT_ROUTES = new Set([
   "/contact",
   "/privacy",
   "/resume",
+  "/resume/pl",
   "/case-studies",
   "/case-studies/restly",
   "/case-studies/parafia-latowice",

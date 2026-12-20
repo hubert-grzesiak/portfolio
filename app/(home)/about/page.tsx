@@ -11,16 +11,16 @@ import AboutBadge from "@components/v3/about/AboutBadge";
 import MagicBento from "@components/reactbits/MagicBento";
 
 export const metadata: Metadata = {
-  title: "About Hubert Grzesiak - Frontend Developer & Web Optimization",
+  title: "About Hubert Grzesiak - Software Engineer & Web Optimization",
   description:
-    "Learn about Hubert Grzesiak's background as a Frontend Developer, core engineering principles, performance focus, and approach to building modern React and Next.js applications.",
+    "Learn about Hubert Grzesiak's background as a Software Engineer, core engineering principles, performance focus, and approach to building modern React and Next.js applications.",
   alternates: {
     canonical: "/about",
   },
   openGraph: {
-    title: "About Hubert Grzesiak - Frontend Developer & Web Optimization",
+    title: "About Hubert Grzesiak - Software Engineer & Web Optimization",
     description:
-      "Learn about Hubert Grzesiak's background as a Frontend Developer, core engineering principles, performance focus, and approach to building modern React and Next.js applications.",
+      "Learn about Hubert Grzesiak's background as a Software Engineer, core engineering principles, performance focus, and approach to building modern React and Next.js applications.",
     url: "https://hubertgrzesiak.com/about",
     type: "profile",
     images: "/opengraph-image.png",
@@ -85,7 +85,7 @@ export default function AboutPage() {
               About <Accent>Hubert Grzesiak</Accent>
             </h1>
             <p className="mt-6 max-w-[620px] text-[17px] leading-8 text-white/70">
-              Frontend Developer specializing in React, Next.js, Core Web Vitals
+              Software Engineer specializing in React, Next.js, Core Web Vitals
               optimization, and modern product engineering.
             </p>
           </div>
@@ -118,8 +118,8 @@ export default function AboutPage() {
                 </p>
                 <ul>
                   <li>
-                    <strong>Certifier (August 2025 - Present):</strong> Frontend
-                    Developer focusing on scalable application architecture,
+                    <strong>Certifier (August 2025 - Present):</strong> Software
+                    Engineer focusing on scalable application architecture,
                     design system implementation, and user experience
                     performance.
                   </li>
@@ -136,10 +136,8 @@ export default function AboutPage() {
                     libraries.
                   </li>
                   <li>
-                    <strong>Computer Science Education (2021 - 2025):</strong>{" "}
-                    Formal university degree covering algorithms, data
-                    structures, relational database systems, and software
-                    engineering methodologies.
+                    <strong>University of Kalisz (2021 - 2025)</strong>{" "}
+                    Engineer’s degree in Computer Science (inż.).
                   </li>
                 </ul>
               </section>

@@ -2,13 +2,33 @@
   {
     "slug": "chatgpt-s-intelligent-ui-aims-to-move-beyond-text-replies-283c380f",
     "topic": "ai",
-    "date": "2026-12-19",
-    "title": "ChatGPT’s Intelligent UI Aims to Move Beyond Text Replies",
-    "summary": "OpenAI says Intelligent UI can generate tailored interactive responses, but its benefits depend on a new rendering stack and are not without constraints.",
+    "date": "2026-12-19T23:17:06Z",
+    "modified": "2026-12-19T23:41:19Z",
+    "title": "Why ChatGPT lets you click before it’s done typing",
+    "summary": "OpenAI’s Intelligent UI can put a working button halfway through a ChatGPT reply. The trick is deciding when to send the code behind it.",
     "paragraphs": [
-      "OpenAI describes Intelligent UI as a response format that lets ChatGPT produce interfaces suited to individual answers, rather than relying only on Markdown or fixed answer cards. The company says it built a server-side compiler, a client runtime and platform-native renderers to support the format, allowing answers to combine information with controls or visualizations.",
-      "The change addresses limits OpenAI encountered with earlier approaches: inline HTML could be slow to generate and awkward on mobile, while prebuilt cards could not adapt well to requests that differed from their preset formats. OpenAI presents tailored interfaces as a way to handle more varied tasks, but the source does not detail availability or performance across use cases; HTML remains useful for some standalone mini-apps and diagrams."
+      "Imagine asking ChatGPT for a JavaScript quiz. The first question appears, you spot the answer and you tap it. How long should you have to wait to find out if you got it right?",
+      "With Intelligent UI, that first question can work while ChatGPT is still writing the rest of the quiz. OpenAI explains how it pulled this off in an engineering post about the way ChatGPT builds interactive answers."
     ],
+    "sections": [
+      {
+        "heading": "What went wrong with inline HTML?",
+        "paragraphs": [
+          "An early version let ChatGPT write a small web page inside a reply. That gave it room to improvise. It also meant the model could spend a good chunk of your wait describing where things should go, how they should look and what should happen when you tap them.",
+          "On phones, each page ran in an embedded browser called a WebView. OpenAI says having several open at once sometimes crashed the app.",
+          "Then there’s the order of the code. Put the JavaScript at the bottom of the page and you can end up staring at a perfectly good button that doesn’t do anything yet. In our quiz, you’d be waiting for the last question before you could answer the first."
+        ]
+      },
+      {
+        "heading": "How the first button gets a head start",
+        "paragraphs": [
+          "ChatGPT can now send a small piece of JavaScript just before the control that needs it. For the quiz, that could be enough code to remember your choice and reveal an explanation. The next question can arrive later.",
+          "The format will look familiar if you’ve used MDX. ChatGPT mixes Markdown with JSX and picks from OpenAI’s own library of components. A compiler on the server closes unfinished tags as the answer streams in, so the app can draw what it already has. Each platform handles the rendering with its own native components.",
+          "There’s a useful test here for anyone building a streaming interface. Stop the response halfway through and try the first thing that looks clickable. If it needs code you haven’t sent yet, that’s where your user is still waiting."
+        ]
+      }
+    ],
+    "related": "debugging-react-performance-hydration-with-ai",
     "sources": [
       "https://openai.com/index/how-we-built-intelligent-ui/"
     ],
@@ -17,12 +37,28 @@
   {
     "slug": "gta-6-guide-points-to-dealership-for-baller-st-d-59ecc16e",
     "topic": "gta-6",
-    "date": "2026-12-19",
-    "title": "GTA 6 Guide Points to Dealership for Baller ST-D",
-    "summary": "VGC identifies a Vice City dealership as a repeatable source of the Gallivanter Baller ST-D, but registering each vehicle costs $10,000.",
+    "date": "2026-12-19T23:17:06Z",
+    "modified": "2026-12-19T23:41:19Z",
+    "title": "GTA 6 Baller ST-D location and the $10,000 question",
+    "summary": "The Gallivanter dealership in Vice City has a row of SUVs to choose from. What you do with a Baller ST-D depends on whether Randy already has one.",
     "paragraphs": [
-      "Video Games Chronicle reports that players can find Gallivanter Baller ST-D vehicles outside the Gallivanter dealership on the southeast border of Vice City’s Southside district. The guide says vehicles are regularly parked there, allowing players to choose a color and take one away. It presents the spot as a way to obtain the car for Randy’s Wish List or to collect more examples.",
-      "The practical limit is the cost: VGC says registering a vehicle requires $10,000. After one has been provided for Randy’s Wish List, the guide says each vehicle can be sold for $2,700. It also notes that getting around the registration process requires a Key Cloner or another method, without detailing that alternative in the supplied text."
+      "Head to the southeast edge of Southside in Vice City and check the cars outside the Gallivanter dealership. Video Games Chronicle recommends this spot for the Baller ST-D, especially if you’re ticking off vehicles on Randy’s Wish List."
+    ],
+    "sections": [
+      {
+        "heading": "Where to look when you get to Southside",
+        "paragraphs": [
+          "Start in the dealership lot. VGC regularly found enough cars parked there to pick a color. If you’re after a particular finish for your collection, take a look along the row before you drive off in the first one you see.",
+          "The guide suggests bringing a Key Cloner. Once you’ve picked a car, you can drive it straight to Randy or head to the nearby Pay ’n’ Spray."
+        ]
+      },
+      {
+        "heading": "Is the Baller ST-D worth registering?",
+        "paragraphs": [
+          "Registration costs $10,000. Once you’ve delivered a Baller ST-D to Randy for his list, VGC puts the resale price of each additional one at $2,700.",
+          "That’s a little over a quarter of the registration fee. If you’re tempted to register a spare just to sell it, the sale won’t cover what you spent. Save the registration money for the color you actually want to keep."
+        ]
+      }
     ],
     "sources": [
       "https://www.videogameschronicle.com/guide/gta-6-gallivanter-baller-st-d-vehicle-location/"
@@ -32,13 +68,32 @@
   {
     "slug": "github-copilot-retires-kimi-k3-and-mai-code-1-1-flash-81d5c3ca",
     "topic": "tech",
-    "date": "2026-12-19",
-    "title": "GitHub Copilot Retires Kimi K3 and MAI-Code-1.1-Flash",
-    "summary": "GitHub says two Copilot models were deprecated on December 18, 2026, and identifies alternatives; some organizations may need policy changes to access them.",
+    "date": "2026-12-19T23:17:06Z",
+    "modified": "2026-12-19T23:41:19Z",
+    "title": "Kimi K3 disappeared from GitHub Copilot. What replaces it?",
+    "summary": "GitHub retired Kimi K3 and MAI-Code-1.1-Flash on December 18. A team setting can keep their replacements out of your VS Code model picker.",
     "paragraphs": [
-      "GitHub announced that Kimi K3 and MAI-Code-1.1-Flash were deprecated across Copilot experiences on December 18, 2026. The change includes Copilot Chat, inline edits, ask and agent modes, and code completions. The publisher lists Kimi K3.1 Pro as the suggested replacement for Kimi K3, and MAI Code 2 Flash for MAI-Code-1.1-Flash.",
-      "For Copilot Business and Enterprise, administrators may need to enable access to the replacement models through model policies in Copilot settings. GitHub says availability can be checked in individual settings; once policy access is enabled, the model should appear in the Copilot Chat selector in VS Code and on github.com. GitHub says no action is needed to remove deprecated models."
+      "If you used Kimi K3, GitHub recommends switching to Kimi K3.1 Pro. If you used MAI-Code-1.1-Flash, look for MAI Code 2 Flash. You can leave the old entries alone. Copilot handles their removal.",
+      "GitHub’s December 18, 2026 change covers code completions and inline edits as well as Copilot Chat, including ask and agent modes. That makes it worth checking the parts of your workflow you use outside the chat window."
     ],
+    "sections": [
+      {
+        "heading": "Why the new model might be missing in VS Code",
+        "paragraphs": [
+          "On Copilot Business or Enterprise, your organization controls which models you can use. An administrator may need to enable the specific replacement in Copilot’s model policies. If you’re asking a teammate to check, send them the full model name. Kimi K3 and Kimi K3.1 Pro are easy to mix up in a quick message.",
+          "GitHub directs admins to check availability in their individual Copilot settings and confirm the policy for the model. Once it’s enabled, open the model picker in Copilot Chat. You should see the replacement in both VS Code and the web version of GitHub."
+        ]
+      },
+      {
+        "heading": "A quick way to check a workflow after the switch",
+        "paragraphs": [
+          "Pick a small task you’ve already reviewed. For example, take a bug fix with a regression test, start from the version just before the fix and give the replacement model the original bug report.",
+          "Run the test against the proposed patch, then read the diff. Did it change a public function signature? Did it edit the test itself? Those are concrete things you can compare with the fix you accepted.",
+          "If the original task used agent mode, run the check there too. A chat answer can explain the bug perfectly and still leave you guessing which files the agent would touch."
+        ]
+      }
+    ],
+    "related": "essential-vscode-extensions",
     "sources": [
       "https://blog.github.com/changelog/2026-12-18-github-copilot-models-deprecated-on-december-18-2026/"
     ],

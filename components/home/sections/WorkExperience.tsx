@@ -35,7 +35,7 @@ const WorkExperience = () => {
             <TabsContent value="2">
               <ExperienceDescriptionCard
                 value="2"
-                title="Helpfind Developer"
+                title="Software Engineer at Helpfind"
                 description="I am responsible for creating websites and web applications. I work with technologies such as React.js, Next.js, and Tailwind CSS."
                 shortDescription="I develop websites and web apps using React.js, Next.js, and Tailwind CSS."
               />
@@ -43,9 +43,9 @@ const WorkExperience = () => {
             <TabsContent value="3">
               <ExperienceDescriptionCard
                 value="3"
-                title="IT Student"
-                description="Studied Information Technology, focusing on web development, computer science, and software design."
-                shortDescription="Studied Information Technology and computer science."
+                title="University of Kalisz"
+                description="Earned an Engineer’s degree in Computer Science (inż.) at the University of Kalisz."
+                shortDescription="Engineer’s degree in Computer Science (inż.)."
               />
             </TabsContent>
           </div>
@@ -68,8 +68,8 @@ const WorkExperience = () => {
             />
             <JobCard
               value={"3"}
-              title="University"
-              description="IT Student— September 2021 - March 2025"
+              title="University of Kalisz"
+              description="Computer Science (inż.) — October 2021 - March 2025"
               iconUrl="https://res.cloudinary.com/dev6yhoh3/image/upload/v1724132734/portfolio/uniwersytet-kaliski-logo_fuzldo.png"
             />
           </TabsList>

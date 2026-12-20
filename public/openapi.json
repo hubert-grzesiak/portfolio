@@ -185,7 +185,7 @@
         "type": "object",
         "properties": {
           "name": { "type": "string", "example": "Hubert Grzesiak" },
-          "headline": { "type": "string", "example": "Frontend Developer & Web Performance Specialist" },
+          "headline": { "type": "string", "example": "Software Engineer & Web Performance Specialist" },
           "location": { "type": "string", "example": "Poland / Remote Worldwide" },
           "email": { "type": "string", "example": "hubertgrzesiak.dev@gmail.com" },
           "website": { "type": "string", "example": "https://hubertgrzesiak.com" },
@@ -230,7 +230,7 @@
         "type": "object",
         "properties": {
           "slug": { "type": "string", "example": "my-daily-ai-developer-stack" },
-          "title": { "type": "string", "example": "The AI Tools I Actually Use Daily as a Frontend Developer" },
+          "title": { "type": "string", "example": "The AI Tools I Actually Use Daily as a Software Engineer" },
           "description": { "type": "string", "example": "A breakdown of the four AI tools in my daily frontend workflow, their exact boundaries, and why keeping their responsibilities narrow saves time." },
           "url": { "type": "string", "example": "https://hubertgrzesiak.com/blog/my-daily-ai-developer-stack" },
           "date": { "type": "string", "example": "2026-09-17" },

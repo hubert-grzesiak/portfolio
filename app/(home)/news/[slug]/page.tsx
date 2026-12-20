@@ -15,7 +15,7 @@ async function getStory({ params }: Props) {
 }
 
 export async function generateMetadata(props: Props): Promise<Metadata> {
-  const { slug, title, summary, date } = await getStory(props);
+  const { slug, title, summary, date, modified } = await getStory(props);
   const url = "/news/" + slug;
   return {
     title: title + " | Hubert Grzesiak",
@@ -27,6 +27,7 @@ export async function generateMetadata(props: Props): Promise<Metadata> {
       url,
       description: summary,
       publishedTime: date,
+      modifiedTime: modified,
       images: ["/api/og?title=" + encodeURIComponent(title)],
     },
   };
@@ -48,6 +49,13 @@ export default async function NewsArticle(props: Props) {
     description: story.summary,
     mainEntityOfPage: siteConfig.url + "/news/" + story.slug,
     datePublished: story.date,
+    dateModified: story.modified,
+    inLanguage: "en",
+    publisher: {
+      "@type": "Person",
+      name: siteConfig.author,
+      url: siteConfig.url,
+    },
     articleSection: topic.label,
     image: siteConfig.url + "/api/og?title=" + encodeURIComponent(story.title),
     author: story.automated
@@ -72,6 +80,12 @@ export default async function NewsArticle(props: Props) {
             {topic.label}
           </Link>
           <time dateTime={story.date}>{newsDate(story.date)}</time>
+          {story.modified &&
+            newsDate(story.modified) !== newsDate(story.date) && (
+              <time dateTime={story.modified}>
+                Updated {newsDate(story.modified)}
+              </time>
+            )}
         </div>
         <h1 className="font-display mt-7 text-[46px] leading-[1.03] text-balance sm:text-[70px]">
           {story.title}
@@ -79,13 +93,25 @@ export default async function NewsArticle(props: Props) {
         <p className="mt-6 text-xl leading-8 text-white/80">{story.summary}</p>
         <p className="mt-6 mb-8 border-b border-white/15 pb-7 text-sm text-white/65">
           {story.automated
-            ? "Automatically generated AI brief · Check the original source for details"
+            ? "AI-generated article · Original source linked below"
             : "By " + siteConfig.author}
         </p>
         {story.paragraphs.map((text, i) => (
           <p key={i} className="mb-6 text-lg leading-8 text-white/85">
             {text}
           </p>
+        ))}
+        {story.sections?.map(({ heading, paragraphs }) => (
+          <section key={heading}>
+            <h2 className="mt-10 mb-4 text-2xl leading-tight font-semibold text-balance sm:text-3xl">
+              {heading}
+            </h2>
+            {paragraphs.map((text, i) => (
+              <p key={i} className="mb-6 text-lg leading-8 text-white/85">
+                {text}
+              </p>
+            ))}
+          </section>
         ))}
         <div className="mt-8 flex flex-wrap items-baseline gap-3 text-sm text-white/70">
           {story.sources.length > 1 ? "Sources" : "Source"}

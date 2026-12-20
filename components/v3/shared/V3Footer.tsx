@@ -27,7 +27,7 @@ const V3Footer = () => (
         <p className="text-[15px] font-semibold text-white">Hubert Grzesiak</p>
         {/* year is fixed at build time; the site is rebuilt on every deploy */}
         <p className="mt-1 flex items-center gap-1.5 text-[13px] whitespace-nowrap text-white/60">
-          © {new Date().getFullYear()} · Frontend developer
+          © {new Date().getFullYear()} · Software Engineer
           <span title="Ope Ope no Mi" className="inline-flex">
             <DevilFruit detail={false} className="h-4 w-4" />
           </span>

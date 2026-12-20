@@ -147,31 +147,31 @@ const skills = [
 const experience = [
   {
     company: "Certifier",
-    role: "Frontend Developer",
+    role: "Software Engineer",
     period: "August 2025 - Now",
     description:
       "Building product interfaces with attention to performance, accessibility, and maintainable frontend architecture.",
   },
   {
     company: "Freelance",
-    role: "Web Developer",
+    role: "Software Engineer",
     period: "January 2025 - July 2025",
     description:
       "Delivered websites and applications for clients using React, Next.js, Tailwind CSS, and pragmatic backend integrations.",
   },
   {
     company: "Helpfind",
-    role: "Frontend Developer",
+    role: "Software Engineer",
     period: "January 2023 - January 2025",
     description:
       "Worked on user-facing web experiences, reusable UI, and frontend delivery in a collaborative product environment.",
   },
   {
-    company: "University",
-    role: "IT Student",
-    period: "September 2021 - March 2025",
+    company: "University of Kalisz",
+    role: "Engineer’s degree in Computer Science (inż.)",
+    period: "October 2021 - March 2025",
     description:
-      "Studied information technology while sharpening web development, computer science, and project fundamentals.",
+      "Studied algorithms, database systems and software engineering.",
   },
 ];
 
@@ -271,7 +271,7 @@ const HomePage = () => {
           initial={false}
           className="relative z-10 mx-auto flex w-full max-w-[1120px] flex-1 -translate-y-[4svh] flex-col items-center justify-center px-5 py-10 text-center sm:-translate-y-[5svh] sm:py-14 lg:-translate-y-[6svh]"
         >
-          <p className={cn(eyebrow, "mb-5")}>Frontend developer</p>
+          <p className={cn(eyebrow, "mb-5")}>Software Engineer</p>
           <h1 className="font-display max-w-[900px] text-[52px] leading-[0.95] font-normal text-white sm:text-[76px] lg:text-[96px]">
             {/* one text node incl. the space, "." inside the accent: Chrome's accessible name drops a separate " " node before an inline-flex and adds one after it */}
             {"Web products that feel "}

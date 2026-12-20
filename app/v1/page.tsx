@@ -24,7 +24,7 @@ const Page = () => {
             "@type": "Person",
             name: "Hubert Grzesiak",
             url: "https://hubertgrzesiak.com",
-            jobTitle: "Frontend Developer",
+            jobTitle: "Software Engineer",
             sameAs: [
               "https://www.linkedin.com/in/hubert-grzesiak",
               "https://github.com/HubertGrzesiak",

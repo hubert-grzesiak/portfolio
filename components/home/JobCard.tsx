@@ -16,7 +16,7 @@ const JobCard: FC<JobCardProps> = ({
   icon,
   iconUrl = "",
   title = "Helpfind",
-  description = "Frontend Developer— January 2023 - January 2025",
+  description = "Software Engineer — January 2023 - January 2025",
   value,
   className,
 }) => {

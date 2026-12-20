@@ -107,17 +107,16 @@ const V3Navbar = ({ className, inHero = false }: V3NavbarProps) => {
         </ul>
 
         <div className="flex items-center gap-1.5">
-          <a
+          <Link
             className={cn(
               "liquid-glass inline-flex h-10 items-center justify-center rounded-full px-4 text-[14px] font-semibold text-white transition-colors hover:[--glass-fill:rgb(255_255_255/0.14)]",
               focusRing,
             )}
-            href="/RESUME_EN_Hubert_Grzesiak.pdf"
-            target="_blank"
-            rel="noreferrer"
+            href="/resume"
+            aria-current={pathname === "/resume" ? "page" : undefined}
           >
             Resume
-          </a>
+          </Link>
           <button
             ref={buttonRef}
             type="button"

@@ -27,7 +27,7 @@ export async function GET(req: NextRequest) {
     const fontData = await getFontData();
     const { searchParams } = req.nextUrl;
     const postTitle =
-      searchParams.get("title") || "Hubert Grzesiak - Frontend Developer";
+      searchParams.get("title") || "Hubert Grzesiak - Software Engineer";
 
     const heading =
       postTitle.length > 140 ? `${postTitle.substring(0, 140)}...` : postTitle;

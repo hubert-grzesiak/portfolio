@@ -12,9 +12,11 @@ export interface Story {
   slug: string;
   title: string;
   date: string;
+  modified?: string;
   topic: keyof typeof topics;
   summary: string;
   paragraphs: string[];
+  sections?: { heading: string; paragraphs: string[] }[];
   sources: string[];
   related?: string;
   automated?: boolean;
@@ -22,10 +24,11 @@ export interface Story {
 
 export const links: { title: string; url: string; date: string }[] = headlines;
 export const stories: Story[] = [
-  ...(editorial as Story[]),
   ...(generated as Story[]).map((story) => ({ ...story, automated: true })),
+  ...(editorial as Story[]),
 ];
-stories.sort((a, b) => b.date.localeCompare(a.date));
+// Date-only stories start at midnight UTC. Keep generated posts first on ties.
+stories.sort((a, b) => Date.parse(b.date) - Date.parse(a.date));
 
 export const bySlug = new Map(stories.map((story) => [story.slug, story]));
 

@@ -25,7 +25,7 @@ export async function generateMetadata({
     .join(" ");
 
   const title = `${readableTag} Articles & Tutorials | Hubert Grzesiak`;
-  const description = `Read in-depth articles, tutorials, and development guides related to ${readableTag} written by frontend developer Hubert Grzesiak.`;
+  const description = `Read in-depth articles, tutorials, and development guides related to ${readableTag} written by Hubert Grzesiak, a Software Engineer.`;
   const canonicalUrl = `/tags/${tag}`;
   const ogImageUrl = `/api/og?title=${encodeURIComponent(`${readableTag} Articles`)}`;
 

@@ -6,12 +6,12 @@ import Accent from "@components/v3/shared/Accent";
 import { GlassOrb } from "@components/v3/shared/Decor";
 
 export const metadata: Metadata = {
-  title: "Contact Hubert Grzesiak - Frontend Developer",
+  title: "Contact Hubert Grzesiak - Software Engineer",
   description:
     "Get in touch with Hubert Grzesiak for freelance web development, React and Next.js applications, Core Web Vitals optimization, or project consultations.",
   keywords: [
     "Hubert Grzesiak contact",
-    "contact frontend developer",
+    "contact software engineer",
     "hire React developer",
     "freelance Next.js developer",
     "web development inquiries",
@@ -20,7 +20,7 @@ export const metadata: Metadata = {
     canonical: "/contact",
   },
   openGraph: {
-    title: "Contact Hubert Grzesiak - Frontend Developer",
+    title: "Contact Hubert Grzesiak - Software Engineer",
     description:
       "Get in touch with Hubert Grzesiak for freelance web development, React and Next.js applications, Core Web Vitals optimization, or project consultations.",
     type: "website",
@@ -28,7 +28,7 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "Contact Hubert Grzesiak - Frontend Developer",
+    title: "Contact Hubert Grzesiak - Software Engineer",
     description:
       "Get in touch with Hubert Grzesiak for freelance web development, React and Next.js applications, or project consultations.",
   },

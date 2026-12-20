@@ -90,7 +90,7 @@ const MobileMenu = ({
             </Link>
             <a
               className="mt-[12px] block w-full"
-              href="/CV_EN_Hubert_Grzesiak.pdf"
+              href="/RESUME_EN_Hubert_Grzesiak.pdf"
               target="_blank"
               onClick={() => setOpen(false)}
             >

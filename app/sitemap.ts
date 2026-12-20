@@ -20,6 +20,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     "/tags",
     "/contact",
     "/resume",
+    "/resume/pl",
   ].map((route) => ({
     url: `${baseUrl}${route}`,
     lastModified: new Date(),
@@ -51,9 +52,9 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     priority: 0.5,
   }));
 
-  const news = stories.map(({ slug, date }) => ({
+  const news = stories.map(({ slug, date, modified }) => ({
     url: `${baseUrl}/news/${slug}`,
-    lastModified: new Date(date),
+    lastModified: new Date(modified ?? date),
   }));
   const listings = Array.from(archives.keys(), (path) => ({
     url: baseUrl + path,

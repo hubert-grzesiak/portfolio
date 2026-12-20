@@ -63,6 +63,18 @@ const nextConfig = {
   headers() {
     return [
       {
+        source: "/RESUME_EN_Hubert_Grzesiak.pdf",
+        headers: [
+          { key: "Link", value: '<https://hubertgrzesiak.com/resume>; rel="canonical"' },
+        ],
+      },
+      {
+        source: "/RESUME_PL_Hubert_Grzesiak.pdf",
+        headers: [
+          { key: "Link", value: '<https://hubertgrzesiak.com/resume/pl>; rel="canonical"' },
+        ],
+      },
+      {
         source: "/(.*)",
         headers: securityHeaders,
       },

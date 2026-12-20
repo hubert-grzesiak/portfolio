@@ -17,7 +17,7 @@ function StoryMeta({ story }: { story: Story }) {
     <div className="flex items-center gap-3 text-xs font-medium text-white/60">
       <span className={topic.color}>{topic.label}</span>
       <time dateTime={story.date}>{newsDate(story.date)}</time>
-      {story.automated && <span>AI brief</span>}
+      {story.automated && <span>AI-generated</span>}
     </div>
   );
 }
@@ -31,8 +31,10 @@ export function NewsList({ url }: { url: string }) {
   return (
     <main className="mx-auto max-w-[1120px] px-5 pt-32 pb-16 text-white sm:px-6 sm:pt-36">
       <div className="flex items-end justify-between gap-4">
-        <h1 className="font-display text-[68px] leading-none sm:text-[96px]">
-          News
+        <h1
+          className={`font-display leading-none sm:text-[96px] ${topic === "all" ? "text-[68px]" : "text-[clamp(2.5rem,11vw,4.25rem)]"}`}
+        >
+          {topic === "all" ? "News" : archive.label + " news"}
         </h1>
         <a
           href="/news/feed.xml"

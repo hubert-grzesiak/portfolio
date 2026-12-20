@@ -4,12 +4,12 @@ import { FloatingNav } from "@components/v2/home/sections/floating-navbar";
 import { poppins } from "@lib/fonts-archive";
 import { Toaster } from "@components/ui/sonner-legacy";
 export const metadata: Metadata = {
-  title: "Hubert Grzesiak - Frontend Developer | React, Next.js",
+  title: "Hubert Grzesiak - Software Engineer | React, Next.js",
   description:
-    "I'm Hubert Grzesiak, a passionate Frontend Developer specializing in React.js, Tailwind CSS, Next.js, and MongoDB. Check out my portfolio to see my projects.",
+    "I'm Hubert Grzesiak, a passionate Software Engineer specializing in React.js, Tailwind CSS, Next.js, and MongoDB. Check out my portfolio to see my projects.",
   keywords: [
     "Hubert Grzesiak",
-    "frontend developer",
+    "Software Engineer",
     "Web Developer",
     "web dev",
     "React",
@@ -31,9 +31,9 @@ export const metadata: Metadata = {
   },
   metadataBase: new URL("https://hubertgrzesiak.com/"),
   openGraph: {
-    title: "Hubert Grzesiak - Frontend Developer",
+    title: "Hubert Grzesiak - Software Engineer",
     description:
-      "I'm Hubert Grzesiak, a passionate Frontend Developer specializing in React.js, Tailwind CSS, Next.js, and MongoDB. Check out my portfolio to see my projects.",
+      "I'm Hubert Grzesiak, a passionate Software Engineer specializing in React.js, Tailwind CSS, Next.js, and MongoDB. Check out my portfolio to see my projects.",
     type: "website",
     locale: "en_US",
     url: "https://hubertgrzesiak.com",

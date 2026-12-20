@@ -43,7 +43,7 @@ export async function generateMetadata({
   const title = `${post.title} | Hubert Grzesiak`;
   const description =
     post.description ||
-    `Read ${post.title} by frontend developer Hubert Grzesiak. Exploring React, Next.js, and web performance.`;
+    `Read ${post.title} by Hubert Grzesiak, a Software Engineer exploring React, Next.js, and web performance.`;
 
   return {
     title,

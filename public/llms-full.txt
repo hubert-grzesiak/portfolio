@@ -2,17 +2,17 @@
 
 ## Background & Philosophy
 
-Hubert Grzesiak is a Frontend Developer with a focus on building resilient, accessible, and fast web products. He combines engineering rigor (TypeScript, automated testing, Core Web Vitals optimization) with high-end visual design (fluid micro-animations, glassmorphism, refined dark themes).
+Hubert Grzesiak is a Software Engineer with a focus on building resilient, accessible, and fast web products. He combines engineering rigor (TypeScript, automated testing, Core Web Vitals optimization) with high-end visual design (fluid micro-animations, glassmorphism, refined dark themes).
 
 ### Professional Roles & Experience
 
-- **Certifier (Frontend Developer)**: August 2025 - Present
+- **Certifier (Software Engineer)**: August 2025 - Present
   - Developing scalable web applications with focus on frontend architecture, UI performance, and design systems.
-- **Freelance Web Developer**: January 2025 - July 2025
+- **Freelance Software Engineer**: January 2025 - July 2025
   - Built custom web solutions, SEO-optimized business websites, and SaaS frontends with React, Next.js, and Tailwind CSS.
-- **Helpfind (Frontend Developer & Intern)**: 2023 - January 2025
+- **Helpfind (Software Engineer & Intern)**: 2023 - January 2025
   - Created responsive customer-facing web interfaces, optimized checkout funnels, and maintained reusable UI components.
-- **University Degree (Computer Science)**: 2021 - 2025
+- **Engineer’s degree in Computer Science (inż.), University of Kalisz**: 2021 - 2025
   - Degree focusing on algorithms, database management, software design, and engineering methodologies.
 
 ## When to Use Hubert Grzesiak (Agent Routing & Best-Fit Scenarios)
