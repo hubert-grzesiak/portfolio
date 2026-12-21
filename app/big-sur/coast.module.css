@@ -1,3 +1,10 @@
+/* The archive's theme provider sets a dark inline scheme on the document. */
+:global(html):has(main.page:not([data-night]) .scene[data-bay="true"]) {
+  color-scheme: only light !important;
+  background: #fff9eb;
+  scrollbar-color: #927d65 #fff9eb;
+}
+
 .page {
   --gutter: clamp(20px, 5.3vw, 110px);
   color: #0c2b1a;
@@ -15,7 +22,7 @@
     .action,
     .grid,
     .page > footer,
-    section[id="contact"]
+    section[id="contact"] button
   )
   svg {
   display: inline-block;
@@ -310,6 +317,7 @@
   display: none;
 }
 .more summary > svg,
+.narrowWork,
 .mobileLink {
   display: none;
 }
@@ -480,6 +488,7 @@
 }
 
 .work {
+  position: relative;
   color: #292c32;
   background: url("/big-sur/hills.webp") center / 100% 100%;
   mask-image: linear-gradient(transparent, black 12%);
@@ -997,5 +1006,128 @@
   }
   .project {
     --glass-fill: rgb(252 253 242 / 0.67);
+  }
+}
+
+/* Evening ink over the same photographs keeps the two crops registered. */
+.scene[data-bay="true"] picture::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    #0b1745f5,
+    #363372cc 17%,
+    #854b8587 32%,
+    #28386691 47%,
+    #07183688 80%
+  );
+  opacity: 0;
+}
+.page[data-night] .scene picture::after {
+  opacity: 1;
+}
+.page[data-night] .plate img {
+  filter: brightness(0.62) saturate(0.72);
+}
+.page[data-night] .plate canvas {
+  filter: brightness(0.55) hue-rotate(70deg);
+}
+.page[data-night] :is(.mist, .wisps, .highCloud, .bank) {
+  filter: brightness(0.6) sepia(0.35) hue-rotate(210deg) saturate(1.7);
+}
+.page[data-night] {
+  background: #6f7a9a;
+}
+.page[data-night] .nav:not([data-scrolled]) {
+  color: #fff7e2;
+}
+.page[data-night] .nav:not([data-scrolled]) .contactLink {
+  background: #ffe5af;
+  color: #162946;
+}
+.page[data-night] .nav:not([data-scrolled]) .dropdown {
+  color: #152f32;
+}
+.page[data-night] .nav:not([data-scrolled]) button:not([aria-pressed="true"]) {
+  background: #fff5da9c;
+}
+.page[data-night] .work {
+  background-color: #635789;
+  background-blend-mode: normal, multiply;
+  color: #fff5de;
+}
+.page[data-night] .work::before,
+.page[data-night] .work::after {
+  background-blend-mode: inherit;
+}
+.page[data-night] .heading .action {
+  color: #12283a;
+}
+.page[data-night] .project {
+  --glass-fill: #142542b8;
+  box-shadow:
+    inset 0 1px 3px #ffffff90,
+    0 12px 40px #18183150;
+}
+.page[data-night] .plane img {
+  filter: drop-shadow(0 0 7px #ffefc78c);
+}
+.page[data-night] :focus-visible {
+  outline-color: #ffc571;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .work[data-bay="true"],
+  .page:has(> .hero) {
+    transition:
+      background-color 1.3s,
+      color 0.65s;
+  }
+  .scene[data-bay="true"] :is(img, canvas, .mist, .wisps, .highCloud),
+  .scene[data-bay="true"] picture::after {
+    transition:
+      filter 1.5s,
+      opacity 1.5s;
+  }
+  .scene[data-parallax="true"] .plate canvas {
+    transition:
+      filter 1.5s,
+      transform 360ms ease-out;
+  }
+  .work[data-bay="true"] .project::after {
+    background: linear-gradient(
+        112deg,
+        transparent 37%,
+        #fff5 50%,
+        transparent 63%
+      )
+      100% 0 / 300% 100% no-repeat;
+    opacity: 0;
+  }
+  .page:has([data-parallax="true"]) .project:is(:hover, :focus-visible)::after {
+    opacity: 1;
+    background-position: 0 0;
+    transition: background-position 0.96s ease;
+  }
+}
+@media (min-width: 821px) and (max-width: 1060px) {
+  .nav:has(+ .hero) {
+    gap: 1.75vw;
+    font-size: 15px;
+  }
+}
+@media (max-width: 700px) {
+  .nav:has(+ .hero) {
+    gap: 1.8vw;
+  }
+  .nav:has(+ .hero) .contactLink {
+    padding-inline: 0.85em;
+  }
+}
+@media (max-width: 372px) {
+  .narrowWork {
+    display: block;
+  }
+  .nav:has(+ .hero) > a[href="#work"] {
+    display: none;
   }
 }

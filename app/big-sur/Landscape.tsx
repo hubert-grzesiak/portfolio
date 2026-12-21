@@ -8,6 +8,8 @@ import Image from "next/image";
 import { useEffect, useRef, useState } from "react";
 import styles from "./coast.module.css";
 import PaperPlane from "./PaperPlane";
+import BaySky from "./BaySky";
+import sky from "./sky.module.css";
 
 export default function Landscape({ bay }: { bay: boolean }) {
   const scene = useRef<HTMLDivElement>(null);
@@ -121,12 +123,14 @@ export default function Landscape({ bay }: { bay: boolean }) {
         <div className={styles.plate}>
           <div className={styles.horizon}>
             {photo}
+            {bay && <BaySky />}
             <div className={styles.highCloud} />
             <div className={styles.mist} />
             <div className={styles.wisps} />
           </div>
           {bay && <div className={styles.slope}>{photo}</div>}
           <canvas ref={canvas} />
+          {bay && <div className={sky.dust} />}
         </div>
       </div>
       <PaperPlane bay={bay} running={running} />

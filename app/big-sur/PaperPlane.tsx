@@ -1,6 +1,7 @@
 "use client";
 
 import ContactForm from "@components/contact/ContactForm";
+import Magnet from "@components/reactbits/Magnet";
 import { siteConfig } from "@config/site";
 import * as Dialog from "@radix-ui/react-dialog";
 import { X } from "lucide-react";
@@ -65,7 +66,7 @@ export default function PaperPlane({
 
   function changeOpen(next: boolean) {
     if (next && button.current) {
-      // Capture the current glide position, including scrolling and hover scale.
+      // Launch from the visible paper, including its magnetic offset.
       const bounds = (
         button.current.querySelector("img") ?? button.current
       ).getBoundingClientRect();
@@ -95,14 +96,23 @@ export default function PaperPlane({
         aria-label="Send a note to Hubert"
         title="Send a note"
       >
-        <Image
-          src="/big-sur/plane.webp"
-          width={256}
-          height={164}
-          unoptimized
-          alt=""
-          draggable={false}
-        />
+        <Magnet
+          disabled={!bay || !running || open}
+          padding={100}
+          magnetStrength={2.2}
+          maxOffset={32}
+          spring={{ stiffness: 190, damping: 22 }}
+          style={{ display: "block" }}
+        >
+          <Image
+            src="/big-sur/plane.webp"
+            width={256}
+            height={164}
+            unoptimized
+            alt=""
+            draggable={false}
+          />
+        </Magnet>
       </Dialog.Trigger>
       <Dialog.Portal>
         <Dialog.Overlay className={styles.shade} data-flight={!!launch} />

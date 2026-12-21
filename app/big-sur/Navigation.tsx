@@ -4,6 +4,7 @@ import { IconChevronDown, IconMenu2, IconX } from "@tabler/icons-react";
 import NextLink from "next/link";
 import { type ComponentProps, useEffect, useRef } from "react";
 import styles from "./coast.module.css";
+import { TripTools } from "./Journey";
 
 const primary = [
   { label: "Services", href: "#services" },
@@ -22,24 +23,16 @@ const additional = [
   { label: "Versions", href: "/versions" },
 ];
 
-// The router skips a second visit to the same hash after manual scrolling.
-export function Link({ href, ...props }: ComponentProps<typeof NextLink>) {
-  return (
-    <NextLink
-      {...props}
-      href={href}
-      onNavigate={(event) => {
-        if (
-          typeof href === "string" &&
-          href.startsWith("#") &&
-          href === location.hash
-        ) {
-          event.preventDefault();
-          document.getElementById(href.slice(1))?.scrollIntoView();
-        }
-      }}
-    />
-  );
+// The map also uses native fragments. Keep repeated stops in sync with it.
+export function Link({
+  href,
+  prefetch,
+  ...props
+}: ComponentProps<typeof NextLink>) {
+  if (typeof href === "string" && href.startsWith("#")) {
+    return <a {...props} href={href} />;
+  }
+  return <NextLink {...props} href={href} prefetch={prefetch} />;
 }
 
 export default function Navigation({
@@ -117,6 +110,17 @@ export default function Navigation({
           <IconX aria-hidden="true" />
         </summary>
         <div className={styles.dropdown}>
+          {bay && !interior && (
+            <Link
+              className={styles.narrowWork}
+              href="#work"
+              onClick={() => {
+                menu.current!.open = false;
+              }}
+            >
+              Work
+            </Link>
+          )}
           {[...primary, ...additional].map(({ label, href }) => (
             <Link
               key={href}
@@ -141,6 +145,7 @@ export default function Navigation({
           )}
         </div>
       </details>
+      {bay && !interior && <TripTools />}
       <Link
         className={styles.contactLink}
         href={interior ? "/contact" : "#contact"}

@@ -8,6 +8,7 @@ import Footer from "./Footer";
 import Landscape from "./Landscape";
 import Navigation, { Link as SectionLink } from "./Navigation";
 import Services from "./Services";
+import { Journey, Tourist } from "./Journey";
 import styles from "./coast.module.css";
 
 const featured = projects.find(
@@ -29,9 +30,9 @@ const selected = [
 
 export default function Portfolio({ bay = false }: { bay?: boolean }) {
   return (
-    <main id="top" className={styles.page}>
+    <Journey bay={bay}>
       <Navigation bay={bay} />
-      <section className={styles.hero} aria-labelledby="name">
+      <section id="bay" className={styles.hero} aria-labelledby="name">
         <Landscape bay={bay} />
         <div className={styles.content}>
           <div className={styles.intro}>
@@ -116,10 +117,11 @@ export default function Portfolio({ bay = false }: { bay?: boolean }) {
             </Link>
           ))}
         </div>
+        {bay && <Tourist />}
       </section>
       <Services />
       <ContactBanner />
-      <Footer />
-    </main>
+      <Footer passport={bay} />
+    </Journey>
   );
 }

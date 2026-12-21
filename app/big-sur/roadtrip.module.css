@@ -1,3 +1,59 @@
+main[data-night] .services {
+  color: #fff5e3;
+  background: #232b43;
+}
+main[data-night] .experience {
+  color: #fff5e3;
+  background: linear-gradient(#1b2339, #24283e 60%, #423750);
+}
+main[data-night] :is(.offer article, .timeline, .bio) p {
+  color: #dedde7;
+}
+main[data-night] :is(.offer svg, .timeline span) {
+  color: #ffc992;
+}
+main[data-night] .offer article + article {
+  border-color: #f8e3d92e;
+}
+main[data-night] .timeline li::after {
+  background: #ffc992;
+}
+main[data-night] .timeline li::before {
+  background: #ffc99262;
+}
+main[data-night] .calendar {
+  color: #292c32;
+  --glass-fill: #fff3ddf2;
+}
+main[data-night] .valley {
+  background: #1b2339;
+}
+main[data-night] .valley::after {
+  background: linear-gradient(#232b43, #4b3b7866 27%, #15174380 72%, #1b2339);
+}
+main[data-night] .contact {
+  background: #423750;
+  color: #ffefcf;
+}
+main[data-night] .highway {
+  filter: saturate(0.8) brightness(0.78);
+}
+main[data-night] .coastline::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(110deg, #161833ed, #4a426970 64%, #33244912);
+}
+main[data-night] .coastline {
+  position: relative;
+}
+main[data-night] .actions button {
+  color: #142239;
+  background: #ffe5af;
+}
+main[data-night] .footer {
+  background: #151c2d;
+}
 .services,
 .experience {
   padding-inline: var(--gutter);
@@ -241,14 +297,33 @@
       inset: 0;
       /* Keep the bridge and the shoreline on the distant plane. */
       mask-image: radial-gradient(
-        ellipse 32% 34% at 83% 102%,
-        black 87%,
+        ellipse 31% 36% at 82% 102%,
+        black 92%,
         transparent
       );
       transform-origin: 82% 70%;
       animation: drive linear both;
       animation-timeline: --coast;
       animation-range: entry 55% entry 100%;
+    }
+    .driveScene {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+    }
+    .coupe {
+      transform-origin: 2424px 946px;
+      animation: bend linear both;
+      animation-timeline: --coast;
+      animation-range: cover calc(100% - 100vh - 106px) cover
+        calc(100% - 100vh + 75px);
+    }
+    .brakes {
+      animation: brake linear both;
+      animation-timeline: --coast;
+      animation-range: cover calc(100% - 100vh + 25px) cover
+        calc(100% - 100vh + 70px);
     }
     main:has([data-parallax="true"]) .highway::before {
       content: "";
@@ -338,6 +413,31 @@
   }
   to {
     translate: 0 0;
+  }
+}
+@keyframes bend {
+  from {
+    transform: translate(-120px, 145px) scale(1.75) rotate(-4deg);
+  }
+  40% {
+    transform: translate(-12px, 47px) scale(1.24) rotate(-2deg);
+  }
+  68% {
+    transform: translate(16px, 0) scale(1) rotate(1deg);
+  }
+  to {
+    transform: translate(2px, -35px) scale(0.74) rotate(3deg);
+  }
+}
+@keyframes brake {
+  0% {
+    opacity: 0;
+  }
+  48% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0.82;
   }
 }
 @keyframes drive {
