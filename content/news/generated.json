@@ -135,5 +135,81 @@
       "https://www.videogameschronicle.com/guide/gta-6-all-1010-mural-locations-secret-mission-walkthrough/"
     ],
     "originalTitle": "GTA 6: All 1010 Mural locations, secret mission walkthrough"
+  },
+  {
+    "slug": "googles-gemini-2026-lineup-spans-agents-robotics-and-creative-too-5deaeedc",
+    "topic": "ai",
+    "date": "2026-12-21T13:09:24Z",
+    "title": "Google’s Gemini 2026 lineup spans agents, robotics and creative tools",
+    "summary": "Google’s year-end review describes a broad Gemini portfolio, from high-volume workloads to image editing and robotics, but offers few user-level details.",
+    "paragraphs": [
+      "Google’s 2026 research review describes a shift toward specialized AI models rather than one model for every task. The company says its latest Gemini lineup ranges from fast execution to autonomous engineering and scientific work, with new tools aimed at creative tasks and robotics.",
+      "The review, published on Google’s blog, also covers custom chips, open models and safety research. It presents the year’s work as part of an “agentic era,” though the article excerpt doesn’t provide product access details or independent performance comparisons."
+    ],
+    "sections": [
+      {
+        "heading": "Which Gemini models target different workloads?",
+        "paragraphs": [
+          "Google says Gemini Helium is designed for speed and efficiency in high-volume workloads, parallel subagents and complex everyday tasks. It sits alongside models the company associates with long-horizon engineering, science and cyber defense, as well as Hydrogen for fast, efficient execution.",
+          "That range could let developers match a model to a particular job instead of using the same system for every request. But the review doesn’t include benchmarks, pricing or guidance for choosing among the models, so its descriptions alone don’t establish which option will suit a specific workload."
+        ]
+      },
+      {
+        "heading": "What can developers and creators build with the other tools?",
+        "paragraphs": [
+          "Google says its Gemma 4 open models are available under an Apache 2.0 license and support advanced reasoning and agentic workflows. EmbeddingGemma 2 is described as enabling on-device search across text, code, images and audio.",
+          "For creative work, Google highlights Nano Banana 3 for image editing and Lyria 4 for reworking audio and building tracks from recordings. It also says Gemini Robotics 2.5 expands robots’ dexterity, reliability and safety. These are examples of different capabilities, not a single all-purpose tool; the review doesn’t spell out practical setup requirements."
+        ]
+      },
+      {
+        "heading": "What changed in Google’s AI hardware?",
+        "paragraphs": [
+          "Google says its eighth-generation TPUs, launched in April, split training and inference across TPU 8t and TPU 8i. Later, TPU 8i Max was designed for large context windows and compute density, while TPU 8tx was built for secure and confidential computing.",
+          "The company frames that specialization as infrastructure for agentic AI. For developers, the useful detail is that Google is separating hardware by workload, but the review doesn’t provide deployment instructions or comparative results. It also describes Gemini Titanium, a cybersecurity model for defenders, as rolling out to select partners through Fairwind Beacon."
+        ]
+      }
+    ],
+    "sources": [
+      "https://blog.google/innovation-and-ai/technology/ai/2026-google-year-in-review/"
+    ],
+    "originalTitle": "Google’s 2026 year in review: Research breakthroughs for the agentic era"
+  },
+  {
+    "slug": "gta-6s-walkthrough-hub-flags-a-point-of-no-return-in-chapter-1-c669a220",
+    "topic": "gta-6",
+    "date": "2026-12-21T13:09:29Z",
+    "title": "GTA 6’s walkthrough hub flags a point of no return in Chapter 1",
+    "summary": "VGC’s expanding GTA 6 guide collects spoiler-free mission walkthroughs and beginner tips, with a warning to check before advancing into Chapter 1.",
+    "paragraphs": [
+      "Video Games Chronicle has published a growing guide hub for Grand Theft Auto 6, bringing its beginner advice, mission walkthroughs and side-mission coverage together in one place. One detail stands out for players progressing through the story: VGC specifically warns that Chapter 1 includes a point of no return.",
+      "The hub says its mission guides are spoiler-free and will be updated as players work through the game. It also lists help on navigation, fast travel, character switching, money and other early questions."
+    ],
+    "sections": [
+      {
+        "heading": "Check the Chapter 1 warning before moving on",
+        "paragraphs": [
+          "VGC’s guide calls out a Chapter 1 point of no return and advises readers to check its warning before continuing. The source doesn’t explain what becomes unavailable, so players should consult that specific walkthrough if they want to understand the decision before proceeding.",
+          "That alert is especially useful if you’re trying to complete optional activities or collect items as you go. Treat it as a prompt to pause and review the guide, rather than assuming every earlier opportunity will remain available."
+        ]
+      },
+      {
+        "heading": "Use the hub to find help without a full-story recap",
+        "paragraphs": [
+          "The mission list runs from the Prologue through The End of the Road, and VGC says its walkthroughs highlight choices and collectibles while avoiding spoilers. The hub also groups introductory guides on topics such as changing clothes, replaying missions, radio stations and cheats.",
+          "For example, if a mission leaves you unsure what to do next, you can look up that mission’s walkthrough instead of reading a broad plot summary. The article also distinguishes traditional side missions, started by reaching a letter on the map, from smaller incidents that can appear while exploring Leonida."
+        ]
+      },
+      {
+        "heading": "Expect the guide to keep changing",
+        "paragraphs": [
+          "VGC describes the page as an evolving resource and says it plans to add and update guides as players get further into GTA 6. Its listed coverage includes side missions, secrets, easter eggs and vehicle locations, alongside the main-story walkthroughs.",
+          "Because the hub is updated regularly, check the relevant entry for the specific activity you’re doing; the page’s long mission list alone doesn’t provide the steps or outcomes."
+        ]
+      }
+    ],
+    "sources": [
+      "https://www.videogameschronicle.com/guide/grand-theft-auto-6-complete-walkthrough-hub/"
+    ],
+    "originalTitle": "Grand Theft Auto 6 complete walkthrough hub"
   }
 ]
