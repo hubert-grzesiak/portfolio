@@ -31,6 +31,42 @@ export default function Landscape({ bay }: { bay: boolean }) {
     };
   }, []);
 
+  useEffect(() => {
+    if (!bay || !running) return;
+    const hero = scene.current!.parentElement!;
+    const plane = hero.querySelector<HTMLButtonElement>(`.${styles.plane}`);
+    const follow = (event: PointerEvent) => {
+      if (event.pointerType !== "mouse") return;
+      const { left, top, width, height } = hero.getBoundingClientRect();
+      const x = (2 * (event.clientX - left)) / width - 1;
+      const y = (2 * (event.clientY - top)) / height - 1;
+      if (plane) {
+        const bounds = plane.getBoundingClientRect();
+        const dx = event.clientX - (bounds.left + bounds.width / 2);
+        const dy = event.clientY - (bounds.top + bounds.height / 2);
+        // Project across the plane's -26° heading. Soften the turn near its nose.
+        const turn = (0.44 * dx + 0.9 * dy) / Math.hypot(dx, dy, 140);
+        plane.style.setProperty("--turn", turn.toFixed(3));
+      }
+      hero.style.setProperty("--look-x", x.toFixed(3));
+      hero.style.setProperty("--look-y", y.toFixed(3));
+    };
+    const reset = () => {
+      plane?.style.removeProperty("--turn");
+      hero.style.removeProperty("--look-x");
+      hero.style.removeProperty("--look-y");
+    };
+    hero.addEventListener("pointermove", follow);
+    hero.addEventListener("pointerleave", reset);
+    window.addEventListener("blur", reset);
+    return () => {
+      hero.removeEventListener("pointermove", follow);
+      hero.removeEventListener("pointerleave", reset);
+      window.removeEventListener("blur", reset);
+      reset();
+    };
+  }, [bay, running]);
+
   const animation =
     useRef<ReturnType<typeof import("./wind").createWind>>(null);
   useEffect(() => {

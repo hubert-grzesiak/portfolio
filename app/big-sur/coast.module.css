@@ -566,6 +566,62 @@
   letter-spacing: -0.04em;
 }
 
+@media (any-hover: hover) and (any-pointer: fine) and (prefers-reduced-motion: no-preference) {
+  /* Move the camera independently of the horizon's scroll animation. */
+  .scene[data-bay="true"] .plate {
+    scale: 1.01;
+  }
+  .scene[data-parallax="true"] .plate {
+    translate: calc(var(--look-x, 0) * 0.23%) calc(var(--look-y, 0) * 0.2%);
+    transition: translate 480ms ease-out;
+  }
+
+  /* Pin the diagonal skyline. Displacement grows with the distance below
+     the ridge (y - rise * x), equally for the flowers and the live grass. */
+  .scene[data-parallax="true"] :is(.slope, canvas) {
+    --rise: 0.33;
+    --dx: calc(var(--look-x, 0) * -0.021);
+    --dy: calc(var(--look-y, 0) * -0.011);
+    transform-origin: 0 25%;
+    transform: matrix(
+      calc(1 - var(--rise) * var(--dx)),
+      calc(-1 * var(--rise) * var(--dy)),
+      var(--dx),
+      calc(1 + var(--dy)),
+      0,
+      0
+    );
+    transition: transform 360ms ease-out;
+  }
+
+  @media (max-aspect-ratio: 3/2) {
+    .scene[data-parallax="true"] :is(.slope, canvas) {
+      transform-origin: 0 33%;
+    }
+  }
+
+  .scene[data-parallax="true"] ~ .bank {
+    translate: calc(var(--look-x, 0) * -1%) calc(var(--look-y, 0) * -2.6%);
+    transition: translate 300ms ease-out;
+  }
+
+  /* Steer the paper without moving the button or interrupting its glide. */
+  .plane[data-bay="true"] img {
+    transition:
+      scale 200ms ease,
+      transform 420ms ease-out;
+  }
+  .plane[data-bay="true"][data-playing="true"]:not(
+      :hover,
+      :focus-visible,
+      [data-state="open"]
+    )
+    img {
+    transform: perspective(260px) rotateZ(calc(var(--turn, 0) * 10deg))
+      rotate3d(1, -0.48, 0, calc(var(--turn, 0) * -14deg));
+  }
+}
+
 @supports (animation-timeline: view()) {
   @media (prefers-reduced-motion: no-preference) {
     .hero {
@@ -576,6 +632,18 @@
       animation: recede linear both;
       animation-timeline: --hero;
       animation-range: exit 0% exit 100%;
+    }
+
+    /* Drift is time-based. The closer ribbon of fog also crosses the tower
+       as the observer moves down the page. */
+    .scene[data-parallax="true"] .mist {
+      animation:
+        drift 29s -12s ease-in-out infinite alternate,
+        crossBay linear both;
+      animation-timeline: auto, --hero;
+      animation-range:
+        normal,
+        exit 0% exit 57%;
     }
 
     /* Keep the flowered slope aligned with the grass on the canvas.
@@ -625,6 +693,19 @@
       animation-timeline: --meadow;
     }
 
+    .page:has([data-parallax="true"]) .work::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      z-index: -1;
+      background: inherit;
+      mask-image: linear-gradient(transparent 57%, black 70%);
+      transform-origin: 32% 67%;
+      animation: wildflowers linear both;
+      animation-timeline: --meadow;
+      animation-range: cover 28% cover 94%;
+    }
+
     .page:has([data-parallax="true"]) .project {
       view-timeline-name: --project;
     }
@@ -641,6 +722,16 @@
     translate: 0 min(17%, 170px);
   }
 }
+@keyframes crossBay {
+  from {
+    transform: translate(0, 0);
+    opacity: 0.45;
+  }
+  to {
+    transform: translate(-15%, -38%);
+    opacity: 0.73;
+  }
+}
 
 @keyframes hills {
   from {
@@ -648,6 +739,15 @@
   }
   to {
     translate: 0 6%;
+  }
+}
+
+@keyframes wildflowers {
+  from {
+    transform: perspective(1100px) rotateX(0) scale(1);
+  }
+  to {
+    transform: perspective(1100px) rotateX(9deg) scale(1.055);
   }
 }
 

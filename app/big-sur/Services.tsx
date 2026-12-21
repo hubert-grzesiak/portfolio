@@ -64,6 +64,48 @@ const roles = [
   },
 ];
 
+function Yosemite() {
+  const panorama = (
+    <Image
+      src="/big-sur/yosemite.webp"
+      width={2172}
+      height={724}
+      unoptimized
+      alt=""
+    />
+  );
+
+  return (
+    <div className={styles.valley} aria-hidden="true">
+      {panorama}
+      {/* Isolate the darkest pine ink from the same print for the near ridge. */}
+      <svg width="0" height="0" focusable="false">
+        <filter
+          id="pine-ink"
+          x="0"
+          y="0"
+          width="100%"
+          height="100%"
+          colorInterpolationFilters="sRGB"
+        >
+          <feColorMatrix
+            values="0 0 0 0 0.045
+                    0 0 0 0 0.185
+                    0 0 0 0 0.151
+                   -8 0 0 1.85 0"
+          />
+        </filter>
+      </svg>
+      <svg className={styles.flock} viewBox="0 0 160 60" fill="currentColor">
+        <path d="M1 22Q14 17 24 26Q33 16 49 17Q35 20 25 31L22 30Q14 22 1 22Z" />
+        <path d="M64 43Q75 41 82 48Q90 41 103 43Q91 44 83 52Q74 45 64 43Z" />
+        <path d="M125 9Q132 5 142 10Q147 3 159 2Q150 5 143 14Q135 9 125 9Z" />
+      </svg>
+      <div className={styles.pines}>{panorama}</div>
+    </div>
+  );
+}
+
 export default function Services() {
   return (
     <>
@@ -97,15 +139,7 @@ export default function Services() {
           </div>
         </div>
       </section>
-      <div className={styles.valley} aria-hidden="true">
-        <Image
-          src="/big-sur/yosemite.webp"
-          width={2172}
-          height={724}
-          unoptimized
-          alt=""
-        />
-      </div>
+      <Yosemite />
       <section
         id="experience"
         className={styles.experience}
