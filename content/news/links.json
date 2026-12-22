@@ -1,32 +1,38 @@
 [
   {
     "topic": "tech",
-    "date": "2026-12-21T08:46:08Z",
-    "title": "Code scanning webhook for completed SARIF uploads",
-    "url": "https://blog.github.com/changelog/2026-12-21-new-webhook-event-for-sarif-processing-completion/"
+    "date": "2026-12-21T22:29:48Z",
+    "title": "Email notification fixes on github.com",
+    "url": "https://blog.github.com/changelog/2026-12-21-email-notification-fixes-on-github-com/"
   },
   {
     "topic": "tech",
-    "date": "2026-12-18T19:13:01Z",
-    "title": "GitHub Apps now trust Actions workflows as credentials",
-    "url": "https://blog.github.com/changelog/2026-12-18-github-apps-now-trust-actions-workflows-as-credentials/"
+    "date": "2026-12-21T22:00:36Z",
+    "title": "Claude Opus 5.6 and Claude Sonnet 5.6 in GitHub Copilot",
+    "url": "https://blog.github.com/changelog/2026-12-21-claude-opus-5-6-and-claude-sonnet-5-6-in-github-copilot/"
+  },
+  {
+    "topic": "ai",
+    "date": "2026-12-21T14:00:00Z",
+    "title": "Introducing OpenAI Voyager",
+    "url": "https://openai.com/index/voyager/"
+  },
+  {
+    "topic": "gta-6",
+    "date": "2026-12-21T13:15:23Z",
+    "title": "This is why Grand Theft Auto 6 is VGC’s Game of the Year 2026",
+    "url": "https://www.videogameschronicle.com/features/this-is-why-grand-theft-auto-6-is-vgcs-game-of-the-year-2026/"
+  },
+  {
+    "topic": "ai",
+    "date": "2026-12-21T06:00:00Z",
+    "title": "GPT-Ada helps physicists make progress on decades-old problems",
+    "url": "https://openai.com/index/gpt-ada-physics/"
   },
   {
     "topic": "gta-6",
     "date": "2026-12-18T11:40:09Z",
     "title": "GTA 6 Fastest Cars: Truffade Thrax vehicle location",
     "url": "https://www.videogameschronicle.com/guide/gta-6-fastest-car-truffade-thrax-vehicle-location/"
-  },
-  {
-    "topic": "ai",
-    "date": "2026-12-18T08:00:00Z",
-    "title": "Introducing GPT-Live-1.2 with full-duplex video",
-    "url": "https://openai.com/index/introducing-gpt-live-1-2/"
-  },
-  {
-    "topic": "ai",
-    "date": "2026-12-18T00:00:00Z",
-    "title": "How a small wealth firm puts ChatGPT, Codex, and dots to work",
-    "url": "https://openai.com/business/customer-stories/abundance-wealth-counselors/"
   }
 ]

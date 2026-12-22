@@ -211,5 +211,74 @@
       "https://www.videogameschronicle.com/guide/grand-theft-auto-6-complete-walkthrough-hub/"
     ],
     "originalTitle": "Grand Theft Auto 6 complete walkthrough hub"
+  },
+  {
+    "slug": "geminis-2026-tips-show-how-far-ai-can-go-beyond-chat-71e961dc",
+    "topic": "ai",
+    "date": "2026-12-22T12:47:28Z",
+    "title": "Gemini’s 2026 tips show how far AI can go beyond chat",
+    "summary": "Google’s roundup spans resume edits, spreadsheet research, trip planning and app prototypes—but each tip depends on the tool and task.",
+    "paragraphs": [
+      "Google published a collection of 70 tips and prompts for Gemini, Search and other Google tools, covering work, research and everyday planning. The ideas range from polishing resume bullets with a target job description to using Gemini Live’s camera to ask about something in view.",
+      "The roundup is a practical menu rather than one new feature: it shows what people can try across Google’s products, while making clear that the right workflow depends on the job at hand."
+    ],
+    "sections": [
+      {
+        "heading": "What can you actually do with the prompts?",
+        "paragraphs": [
+          "For a resume, Google suggests sharing raw accomplishments and a target role, then asking Gemini to turn the notes into four concise, action-led bullets. In Sheets, Fill with Gemini and the =AI function can populate, categorize or research up to 3,000 cells per request, with web citations attached at cell level.",
+          "For a hypothetical trip, the roundup points to Gemini notebooks as a way to keep chats, PDFs, notes and custom instructions together in one project space. That can preserve context as plans evolve; it doesn’t mean every task needs a notebook, or that the AI’s answers need no checking."
+        ]
+      },
+      {
+        "heading": "Where does the collection fall short?",
+        "paragraphs": [
+          "These are examples of workflows, not a single assistant that handles everything in the same way. Some features live in particular products: saved Skills run in Gemini in Chrome on desktop, while Gmail summaries are available to personal Gmail accounts. The roundup also describes Meet translation across 63 languages and Sheets research with citations, but users still need to review the output for their own needs.",
+          "A useful first step is to match the task to the tool: use a prompt for drafting, a notebook for ongoing project context, or citations when checking spreadsheet research. Google’s post gathers the tips in one place, but readers should check the relevant product’s feature details before relying on a capability."
+        ]
+      }
+    ],
+    "sources": [
+      "https://blog.google/innovation-and-ai/technology/ai/google-ai-tips-2026/"
+    ],
+    "originalTitle": "70 of our most helpful tips and prompts of 2026"
+  },
+  {
+    "slug": "gta-6-ties-its-ending-to-the-effort-players-put-into-jason-and-lu-4a059c86",
+    "topic": "gta-6",
+    "date": "2026-12-22T12:47:35Z",
+    "title": "GTA 6 ties its ending to the effort players put into Jason and Lucia",
+    "summary": "Rockstar says checking in with Jason and Lucia can shape GTA 6’s ending, but the game avoids spelling out exactly which choices decide it.",
+    "paragraphs": [
+      "In an interview with Video Games Chronicle, Rockstar North co-studio head Rob Nelson explained why GTA 6 links its ending to the relationship between Jason and Lucia: the developers want players to feel that their investment matters, without turning the story into a checklist.",
+      "That connection takes work during the game. After the pair are separated, players can spend days apart, but Nelson says they should keep texting and make an effort to return to their safe house."
+    ],
+    "sections": [
+      {
+        "heading": "Why the game separates Jason and Lucia",
+        "paragraphs": [
+          "Nelson said the split is intentional. Rockstar wanted players to notice the absence of the couple after a chapter in which they spend more time together. As he put it, the team wanted players to ask themselves whether they missed them.",
+          "Reconnecting means going home to see each other, rather than simply continuing through missions. Nelson said the developers tried to make that effort feel meaningful without making the relationship feel imposed. Players can go a few days without meeting, as long as they respond to messages."
+        ]
+      },
+      {
+        "heading": "The relationship can affect the ending",
+        "paragraphs": [
+          "The relationship is more than a side activity: Nelson confirmed that player investment affects GTA 6’s ending. The game points to some milestones, including $2 million in the family BuckMe account, but Rockstar was cautious about making the ending’s requirements too explicit.",
+          "Nelson said the team wanted players to face the finale without knowing exactly which actions determine the outcome. That uncertainty is part of the intended tension, rather than a puzzle with a fully explained set of requirements."
+        ]
+      },
+      {
+        "heading": "Rockstar drew a lesson from Red Dead Redemption 2",
+        "paragraphs": [
+          "Nelson connected the system to Rockstar’s work on Red Dead Redemption 2. The team had found that forcing moral choices onto Arthur Morgan’s main story could feel annoying, so some choices—such as whether to help Mary’s brother—were kept off the mandatory path.",
+          "The same thinking informs Jason and Lucia’s relationship: players can choose how much effort to put in, and that choice may shape how invested they feel in the story. Rockstar’s approach leaves a trade-off for players: engage with the couple’s day-to-day connection, or accept that the game may not deliver every possible outcome."
+        ]
+      }
+    ],
+    "sources": [
+      "https://www.videogameschronicle.com/features/rockstar-explains-gta-6-ending/"
+    ],
+    "originalTitle": "The GTA 6 Spoiler Interview Pt. 2: Rockstar explains GTA 6’s ending, GTA 4 influences, and more"
   }
 ]
