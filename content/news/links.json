@@ -1,33 +1,27 @@
 [
   {
+    "topic": "ai",
+    "date": "2026-12-22T19:00:00Z",
+    "title": "The new ChatGPT for Financial Services gets smarter with GPT-6.3 Astra",
+    "url": "https://openai.com/index/chatgpt-financial-services-updates/"
+  },
+  {
+    "topic": "tech",
+    "date": "2026-12-22T17:03:34Z",
+    "title": "Public monitoring adds alerts for generic patterns",
+    "url": "https://blog.github.com/changelog/2026-12-22-public-monitoring-adds-alerts-for-generic-patterns/"
+  },
+  {
+    "topic": "ai",
+    "date": "2026-12-22T12:00:00Z",
+    "title": "An update on OpenAI’s approach to safety cases",
+    "url": "https://openai.com/index/openai-safety-cases-update/"
+  },
+  {
     "topic": "tech",
     "date": "2026-12-21T22:29:48Z",
     "title": "Email notification fixes on github.com",
     "url": "https://blog.github.com/changelog/2026-12-21-email-notification-fixes-on-github-com/"
-  },
-  {
-    "topic": "tech",
-    "date": "2026-12-21T22:00:36Z",
-    "title": "Claude Opus 5.6 and Claude Sonnet 5.6 in GitHub Copilot",
-    "url": "https://blog.github.com/changelog/2026-12-21-claude-opus-5-6-and-claude-sonnet-5-6-in-github-copilot/"
-  },
-  {
-    "topic": "ai",
-    "date": "2026-12-21T14:00:00Z",
-    "title": "Introducing OpenAI Voyager",
-    "url": "https://openai.com/index/voyager/"
-  },
-  {
-    "topic": "gta-6",
-    "date": "2026-12-21T13:15:23Z",
-    "title": "This is why Grand Theft Auto 6 is VGC’s Game of the Year 2026",
-    "url": "https://www.videogameschronicle.com/features/this-is-why-grand-theft-auto-6-is-vgcs-game-of-the-year-2026/"
-  },
-  {
-    "topic": "ai",
-    "date": "2026-12-21T06:00:00Z",
-    "title": "GPT-Ada helps physicists make progress on decades-old problems",
-    "url": "https://openai.com/index/gpt-ada-physics/"
   },
   {
     "topic": "gta-6",

@@ -280,5 +280,74 @@
       "https://www.videogameschronicle.com/features/rockstar-explains-gta-6-ending/"
     ],
     "originalTitle": "The GTA 6 Spoiler Interview Pt. 2: Rockstar explains GTA 6’s ending, GTA 4 influences, and more"
+  },
+  {
+    "slug": "gta-6-wins-vgcs-game-of-the-year-for-more-than-its-scale-29441653",
+    "topic": "gta-6",
+    "date": "2026-12-23T12:26:14Z",
+    "title": "GTA 6 wins VGC’s Game of the Year for more than its scale",
+    "summary": "VGC says GTA 6’s lasting appeal comes from reactive systems, creative freedom and the chemistry between its two leads—not just its sales and awards.",
+    "paragraphs": [
+      "Video Games Chronicle named Grand Theft Auto 6 its Game of the Year for 2026, arguing that Rockstar’s achievement goes beyond the attention and accolades that seemed inevitable for a new GTA. The review points to a world that feels alive, gameplay that rewards improvisation and a central relationship that gives the story its emotional core.",
+      "One early drive captures the game’s approach: after dropping off Cal in Key Lento, Jason turns toward Vice City as traffic, flickering billboards and music fill the road. For VGC, the ordinary trip is a showcase of how much detail Rockstar packs into moments between missions."
+    ],
+    "sections": [
+      {
+        "heading": "How GTA 6 rewards players who improvise",
+        "paragraphs": [
+          "VGC praises the way missions establish rules and then let players bend or break them. Its example of a player robbing a fast-food restaurant with an alligator for backup illustrates the kind of unscripted-seeming chaos the game can accommodate.",
+          "That freedom comes with a trade-off: a single playthrough may leave plenty unseen. The review says players can miss alternate mission conclusions, interactions and even missions, and that the game retains a sense of mystery despite the internet’s habit of quickly dissecting new releases."
+        ]
+      },
+      {
+        "heading": "Why Lucia and Jason’s relationship matters",
+        "paragraphs": [
+          "The review singles out Manni L. Perez as Lucia and Dylan Rourke as Jason, crediting their performances and chemistry with making the couple central to the story. Their relationship also shapes the game’s plot, rather than sitting apart from it as a side story.",
+          "VGC highlights both emotional scenes and lighter exchanges, including Lucia’s rant at an AI insurance voice and the pair’s banter on the road. For players, that means the connection between the leads is part of the moment-to-moment experience, not just a reason to follow the next mission."
+        ]
+      },
+      {
+        "heading": "What the award says about GTA 6",
+        "paragraphs": [
+          "VGC’s case rests on more than technical spectacle. It describes a game that combines striking world design with systems that support unexpected player choices, while performances give the story a distinct emotional center.",
+          "The article also names The Legend of Zelda: Ocarina of Time and Pokémon Pokopia among its other standout games of 2026. Their inclusion puts GTA 6’s win in context: VGC’s praise is specifically for the way Rockstar’s open-world scale, flexible missions and character work come together."
+        ]
+      }
+    ],
+    "sources": [
+      "https://www.videogameschronicle.com/features/this-is-why-grand-theft-auto-6-is-vgcs-game-of-the-year-2026/"
+    ],
+    "originalTitle": "This is why Grand Theft Auto 6 is VGC’s Game of the Year 2026"
+  },
+  {
+    "slug": "github-now-blocks-confluent-cloud-api-secrets-by-default-95a94cb2",
+    "topic": "tech",
+    "date": "2026-12-23T12:26:17Z",
+    "title": "GitHub now blocks Confluent Cloud API secrets by default",
+    "summary": "GitHub Secret Scanning can detect Confluent Cloud API secrets and block commits containing them, including in free public repositories.",
+    "paragraphs": [
+      "GitHub says Secret Scanning now detects Confluent Cloud API secrets in repositories. Push protection also blocks commits containing this secret by default when secret scanning is enabled.",
+      "That means a commit containing the detected credential can be stopped before it lands in a repository, rather than only prompting an alert afterward."
+    ],
+    "sections": [
+      {
+        "heading": "What happens when GitHub finds a secret",
+        "paragraphs": [
+          "The detector covers the secret type named confluent_cloud_api_secret. GitHub says it can send user alerts when a secret is found in a repository. Through its secret scanning partnership program, it can also notify the issuer when a secret appears in a public repository.",
+          "With push protection enabled, GitHub blocks a commit containing this secret by default. For example, if a developer accidentally adds one to a commit in a repository with secret scanning enabled, the push is blocked."
+        ]
+      },
+      {
+        "heading": "Who gets the protection",
+        "paragraphs": [
+          "The change applies to repositories with secret scanning enabled, including free public repositories. Organization-owned private and internal repositories can use the updates with GitHub Secret Protection.",
+          "GitHub says the updates are free for public repositories. The post also points users to its documentation for secret scanning and the complete list of supported secrets."
+        ]
+      }
+    ],
+    "sources": [
+      "https://blog.github.com/changelog/2026-12-22-secret-scanning-adds-a-detector-for-confluent/"
+    ],
+    "originalTitle": "Secret scanning adds a detector for Confluent"
   }
 ]
