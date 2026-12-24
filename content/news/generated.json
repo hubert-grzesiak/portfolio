@@ -349,5 +349,43 @@
       "https://blog.github.com/changelog/2026-12-22-secret-scanning-adds-a-detector-for-confluent/"
     ],
     "originalTitle": "Secret scanning adds a detector for Confluent"
+  },
+  {
+    "slug": "openais-gpt-ada-makes-animation-editable-down-to-each-scene-eleme-8c6187c1",
+    "topic": "ai",
+    "date": "2026-12-24T12:34:37Z",
+    "title": "OpenAI’s GPT-Ada makes animation editable down to each scene element",
+    "summary": "OpenAI’s GPT-Ada can build animated worlds with code and 3D tools, while leaving artists able to adjust characters, lighting and camera moves independently.",
+    "paragraphs": [
+      "OpenAI says its GPT-Ada model can use code and professional 3D tools to create characters, environments and camera movements for animation. The company’s preview focuses on a useful distinction: artists can edit those pieces independently instead of treating the finished scene as a fixed output.",
+      "GPT-Ada is among the models available to select companies and research organizations through OpenAI Voyager, an early-access program. OpenAI presents the animation studies as examples of how the model can help artists build and refine scenes."
+    ],
+    "sections": [
+      {
+        "heading": "What artists can change after a scene is made",
+        "paragraphs": [
+          "Artists can revisit individual elements, experiment with different creative directions and retain details they want to preserve. OpenAI points to controls including lighting, composition, camera movement and the timing of a character’s expression.",
+          "That separation could make iteration more practical. For example, an artist could change a camera move while keeping the environment intact; this is a hypothetical use based on the independent editing OpenAI describes, not a guarantee that every adjustment will be automatic."
+        ]
+      },
+      {
+        "heading": "How the model handles physical details",
+        "paragraphs": [
+          "The studies show GPT-Ada using code to simulate interactions in a 3D world. In one example, it choreographed forces on a red scarf as physics simulation determined how the cloth moved, including when it caught on a mountain goat’s horns.",
+          "Other examples highlight more involved calculations: OpenAI says the model simulated underwater currents across 9 million grid cells, and modeled a raindrop at a resolution of 0.14 millimeters while accounting for wind bending a leaf. These details illustrate the kind of scene-specific work behind the preview, rather than a claim that every animation will need that level of simulation."
+        ]
+      },
+      {
+        "heading": "The same world could become a game",
+        "paragraphs": [
+          "OpenAI says it used GPT-Ada to turn an animated film’s 3D world into a playable game, letting players explore environments and interact with characters beyond the original story. Reusing the underlying world could connect animation production with game development, though the preview doesn’t describe a general-purpose release or availability for individual creators.",
+          "For artists weighing the approach, the clearest point to check is whether they can edit the parts they care about independently. OpenAI’s examples center on that creative control, not simply on generating a finished film."
+        ]
+      }
+    ],
+    "sources": [
+      "https://openai.com/index/animating-worlds/"
+    ],
+    "originalTitle": "Animating worlds"
   }
 ]
