@@ -1,0 +1,227 @@
+.glare,
+.night,
+.night > *,
+.gull,
+.distant,
+.dust {
+  position: absolute;
+  pointer-events: none;
+}
+.glare,
+.night {
+  inset: 0;
+  --sun-x: 93.6%;
+  --sun-y: 30.4%;
+}
+.glare {
+  background:
+    radial-gradient(
+      ellipse 14% 21% at var(--sun-x) var(--sun-y),
+      #ffebae8c,
+      transparent
+    ),
+    radial-gradient(
+      ellipse 4% 0.35% at var(--sun-x) var(--sun-y),
+      #ffeba889,
+      transparent
+    );
+  mix-blend-mode: screen;
+}
+.glare::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(circle at 81% 38%, #ffb96432, transparent 4%),
+    radial-gradient(circle at 77% 41%, #ffe4a836, transparent 1.4%),
+    radial-gradient(circle at 69% 46%, #ffc24920, transparent 5%);
+  translate: calc(var(--look-x, 0) * -2%) calc(var(--look-y, 0) * -2.4%);
+}
+.night {
+  opacity: 0;
+}
+main[data-night] .night {
+  opacity: 1;
+}
+main[data-night] .glare {
+  opacity: 0;
+}
+.stars {
+  inset: 0;
+  mask-image: linear-gradient(black, transparent 31%);
+}
+.moon {
+  left: var(--sun-x);
+  top: var(--sun-y);
+  translate: -50% -50%;
+  width: clamp(20px, 2.1vw, 52px);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: radial-gradient(circle at 67% 30%, #fff5cd, #fffbe9 65%, #ffe7bc);
+  box-shadow:
+    0 0 15px #fff3ccad,
+    0 0 60px 20px #ffcddd77;
+}
+.windows,
+.bridge {
+  filter: drop-shadow(0 0 1.5px #ffae49) drop-shadow(0 0 5px #ff9a425a);
+}
+.windows {
+  left: 28%;
+  top: 31.7%;
+  width: 32.4%;
+  height: 8.1%;
+}
+.bridge {
+  left: 57.5%;
+  top: 28.6%;
+  width: 34.2%;
+  height: 18.6%;
+}
+@media (max-aspect-ratio: 3/2) {
+  .glare,
+  .night {
+    --sun-x: 92.8%;
+    --sun-y: 27.9%;
+  }
+  .windows {
+    left: 22.3%;
+    top: 28.3%;
+    width: 37%;
+    height: 7%;
+  }
+  .bridge {
+    left: 57%;
+    top: 26%;
+    width: 34.5%;
+    height: 18%;
+  }
+}
+@media (max-aspect-ratio: 4/5) {
+  .glare,
+  .night {
+    --sun-x: 90.5%;
+    --sun-y: 30.7%;
+  }
+  .windows {
+    left: 2%;
+    top: 32.7%;
+    width: 36.4%;
+    height: 3.6%;
+  }
+  .bridge {
+    left: 48%;
+    top: 27.7%;
+    width: 40.6%;
+    height: 11%;
+  }
+}
+.gull,
+.distant {
+  width: clamp(21px, 2.6vw, 48px);
+  top: 19%;
+  left: 28%;
+  color: #412f2e;
+  opacity: 0.72;
+}
+.distant {
+  top: 22%;
+  left: 24%;
+  width: clamp(14px, 1.8vw, 33px);
+  opacity: 0.5;
+}
+.dust {
+  width: 3px;
+  height: 3px;
+  background: #ffe594;
+  border-radius: 50%;
+  left: 9%;
+  top: 43%;
+  box-shadow:
+    6vw 3vh 2px #ffce72,
+    8vw 6vh 0 #fff0a0,
+    15vw 8vh 2px #ffcb82,
+    21vw 16vh 1px #ffdb77,
+    31vw 20vh 2px #ffe6a3,
+    36vw 28vh 1px #fff3a8,
+    42vw 32vh 2px #ffc077,
+    52vw 41vh 0 #ffe790,
+    25vw 29vh 2px #ffe391,
+    3vw 38vh 1px #ffcb82,
+    32vw 38vh 0 #ffe193,
+    49vw 39vh 1px #ffdc72,
+    -4vw -2vh 0 #ffce83;
+  opacity: 0;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .night,
+  .glare {
+    transition: opacity 1.45s ease;
+  }
+  .glare::after {
+    transition: translate 0.5s ease-out;
+  }
+  [data-parallax="true"] .gull,
+  [data-parallax="true"] .distant {
+    animation: pass 41s linear infinite -11s;
+  }
+  [data-parallax="true"] .distant {
+    animation-duration: 44s;
+    animation-delay: -10s;
+  }
+  [data-parallax="true"] .gull path,
+  [data-parallax="true"] .distant path {
+    transform-origin: 50% 70%;
+    animation: wings 4.7s ease-in-out infinite;
+  }
+  [data-parallax="true"] .distant path {
+    animation-delay: -1s;
+  }
+  [data-parallax="true"] .dust {
+    animation: float 10s ease-in-out infinite -4s;
+  }
+  @keyframes pass {
+    0% {
+      transform: translate(-28vw, 6vh) rotate(-8deg);
+      opacity: 0;
+    }
+    12%,
+    73% {
+      opacity: 0.68;
+    }
+    54% {
+      transform: translate(31vw, -4vh) rotate(6deg);
+    }
+    100% {
+      transform: translate(76vw, 3vh) rotate(-6deg);
+      opacity: 0;
+    }
+  }
+  @keyframes wings {
+    0%,
+    72%,
+    86%,
+    100% {
+      scale: 1 1;
+    }
+    80%,
+    93% {
+      scale: 1 -0.35;
+    }
+  }
+  @keyframes float {
+    0%,
+    100% {
+      opacity: 0;
+      translate: -2vw 4vh;
+    }
+    35%,
+    70% {
+      opacity: 0.68;
+    }
+    95%,
+    100% {
+      translate: 3vw -5vh;
+    }
+  }
+}

@@ -1,0 +1,353 @@
+[
+  {
+    "slug": "chatgpt-s-intelligent-ui-aims-to-move-beyond-text-replies-283c380f",
+    "topic": "ai",
+    "date": "2026-12-19T23:17:06Z",
+    "modified": "2026-12-19T23:41:19Z",
+    "title": "Why ChatGPT lets you click before it’s done typing",
+    "summary": "OpenAI’s Intelligent UI can put a working button halfway through a ChatGPT reply. The trick is deciding when to send the code behind it.",
+    "paragraphs": [
+      "Imagine asking ChatGPT for a JavaScript quiz. The first question appears, you spot the answer and you tap it. How long should you have to wait to find out if you got it right?",
+      "With Intelligent UI, that first question can work while ChatGPT is still writing the rest of the quiz. OpenAI explains how it pulled this off in an engineering post about the way ChatGPT builds interactive answers."
+    ],
+    "sections": [
+      {
+        "heading": "What went wrong with inline HTML?",
+        "paragraphs": [
+          "An early version let ChatGPT write a small web page inside a reply. That gave it room to improvise. It also meant the model could spend a good chunk of your wait describing where things should go, how they should look and what should happen when you tap them.",
+          "On phones, each page ran in an embedded browser called a WebView. OpenAI says having several open at once sometimes crashed the app.",
+          "Then there’s the order of the code. Put the JavaScript at the bottom of the page and you can end up staring at a perfectly good button that doesn’t do anything yet. In our quiz, you’d be waiting for the last question before you could answer the first."
+        ]
+      },
+      {
+        "heading": "How the first button gets a head start",
+        "paragraphs": [
+          "ChatGPT can now send a small piece of JavaScript just before the control that needs it. For the quiz, that could be enough code to remember your choice and reveal an explanation. The next question can arrive later.",
+          "The format will look familiar if you’ve used MDX. ChatGPT mixes Markdown with JSX and picks from OpenAI’s own library of components. A compiler on the server closes unfinished tags as the answer streams in, so the app can draw what it already has. Each platform handles the rendering with its own native components.",
+          "There’s a useful test here for anyone building a streaming interface. Stop the response halfway through and try the first thing that looks clickable. If it needs code you haven’t sent yet, that’s where your user is still waiting."
+        ]
+      }
+    ],
+    "related": "debugging-react-performance-hydration-with-ai",
+    "sources": [
+      "https://openai.com/index/how-we-built-intelligent-ui/"
+    ],
+    "originalTitle": "How we built Intelligent UI in ChatGPT"
+  },
+  {
+    "slug": "gta-6-guide-points-to-dealership-for-baller-st-d-59ecc16e",
+    "topic": "gta-6",
+    "date": "2026-12-19T23:17:06Z",
+    "modified": "2026-12-19T23:41:19Z",
+    "title": "GTA 6 Baller ST-D location and the $10,000 question",
+    "summary": "The Gallivanter dealership in Vice City has a row of SUVs to choose from. What you do with a Baller ST-D depends on whether Randy already has one.",
+    "paragraphs": [
+      "Head to the southeast edge of Southside in Vice City and check the cars outside the Gallivanter dealership. Video Games Chronicle recommends this spot for the Baller ST-D, especially if you’re ticking off vehicles on Randy’s Wish List."
+    ],
+    "sections": [
+      {
+        "heading": "Where to look when you get to Southside",
+        "paragraphs": [
+          "Start in the dealership lot. VGC regularly found enough cars parked there to pick a color. If you’re after a particular finish for your collection, take a look along the row before you drive off in the first one you see.",
+          "The guide suggests bringing a Key Cloner. Once you’ve picked a car, you can drive it straight to Randy or head to the nearby Pay ’n’ Spray."
+        ]
+      },
+      {
+        "heading": "Is the Baller ST-D worth registering?",
+        "paragraphs": [
+          "Registration costs $10,000. Once you’ve delivered a Baller ST-D to Randy for his list, VGC puts the resale price of each additional one at $2,700.",
+          "That’s a little over a quarter of the registration fee. If you’re tempted to register a spare just to sell it, the sale won’t cover what you spent. Save the registration money for the color you actually want to keep."
+        ]
+      }
+    ],
+    "sources": [
+      "https://www.videogameschronicle.com/guide/gta-6-gallivanter-baller-st-d-vehicle-location/"
+    ],
+    "originalTitle": "GTA 6: Gallivanter Baller ST-D vehicle location"
+  },
+  {
+    "slug": "github-copilot-retires-kimi-k3-and-mai-code-1-1-flash-81d5c3ca",
+    "topic": "tech",
+    "date": "2026-12-19T23:17:06Z",
+    "modified": "2026-12-19T23:41:19Z",
+    "title": "Kimi K3 disappeared from GitHub Copilot. What replaces it?",
+    "summary": "GitHub retired Kimi K3 and MAI-Code-1.1-Flash on December 18. A team setting can keep their replacements out of your VS Code model picker.",
+    "paragraphs": [
+      "If you used Kimi K3, GitHub recommends switching to Kimi K3.1 Pro. If you used MAI-Code-1.1-Flash, look for MAI Code 2 Flash. You can leave the old entries alone. Copilot handles their removal.",
+      "GitHub’s December 18, 2026 change covers code completions and inline edits as well as Copilot Chat, including ask and agent modes. That makes it worth checking the parts of your workflow you use outside the chat window."
+    ],
+    "sections": [
+      {
+        "heading": "Why the new model might be missing in VS Code",
+        "paragraphs": [
+          "On Copilot Business or Enterprise, your organization controls which models you can use. An administrator may need to enable the specific replacement in Copilot’s model policies. If you’re asking a teammate to check, send them the full model name. Kimi K3 and Kimi K3.1 Pro are easy to mix up in a quick message.",
+          "GitHub directs admins to check availability in their individual Copilot settings and confirm the policy for the model. Once it’s enabled, open the model picker in Copilot Chat. You should see the replacement in both VS Code and the web version of GitHub."
+        ]
+      },
+      {
+        "heading": "A quick way to check a workflow after the switch",
+        "paragraphs": [
+          "Pick a small task you’ve already reviewed. For example, take a bug fix with a regression test, start from the version just before the fix and give the replacement model the original bug report.",
+          "Run the test against the proposed patch, then read the diff. Did it change a public function signature? Did it edit the test itself? Those are concrete things you can compare with the fix you accepted.",
+          "If the original task used agent mode, run the check there too. A chat answer can explain the bug perfectly and still leave you guessing which files the agent would touch."
+        ]
+      }
+    ],
+    "related": "essential-vscode-extensions",
+    "sources": [
+      "https://blog.github.com/changelog/2026-12-18-github-copilot-models-deprecated-on-december-18-2026/"
+    ],
+    "originalTitle": "GitHub Copilot models deprecated on December 18, 2026"
+  },
+  {
+    "slug": "gta-6s-1010-mural-mission-can-become-unavailable-as-you-progress-e90421cb",
+    "topic": "gta-6",
+    "date": "2026-12-20T10:54:36Z",
+    "title": "GTA 6’s 1010 mural mission can become unavailable as you progress",
+    "summary": "The five-mural hunt rewards players with a custom ’95 Grotti Cheetah and extra garage storage—but the mission has a story-progress cutoff.",
+    "paragraphs": [
+      "Video Games Chronicle reports that GTA 6’s secret 1010 Murals mission can be missed if players advance too far in the story before finding its Snapmatic post. The quest starts after passing a locked garage near Slator Towing Inc’s Illegal Operation in southern Salton; the post is from artist 1010 and mentions a Grotti collaboration.",
+      "If you’re unsure whether the mission is active, VGC’s guide suggests visiting one of the mural sites. Without a message confirming you’ve found a mural, the quest is unavailable on that save, according to the guide. It says the mission may remain locked until Rockstar patches the game."
+    ],
+    "sections": [
+      {
+        "heading": "Check the Snapmatic post before hunting murals",
+        "paragraphs": [
+          "The trigger is passing the garage near Slator Towing Inc’s Illegal Operation in the southern part of Vice City’s Salton district. After that, look for 1010’s Snapmatic post about the Grotti collaboration. The murals can be photographed in any order once the quest has started.",
+          "VGC says the mural hunt won’t begin if you’ve already passed a certain point in the story without seeing the post. The guide doesn’t identify that story milestone, so checking for the post early is the clearest precaution it offers."
+        ]
+      },
+      {
+        "heading": "Five murals, spread across four districts",
+        "paragraphs": [
+          "Two murals are in Downtown, with one each in Rockridge, Crosstown and Ocean Beach. The Downtown sites are rooftops: one is reached through white double doors near Mama Cita’s Cafe, then by elevator and antenna ladder at Piker Financial; the other is on New Quay Plaza, entered through the lobby elevators behind Flavors Bar.",
+          "In Rockridge, head to the roof of Parlor Apartments, south of Shortfront bank and Salon Belle. Crosstown’s mural is on a specially painted train that stops at Mule City Line station, so you may need to wait for the right train. At Ocean Beach’s northwest tip, photograph the painted corner of the square Hit ’n’ Run VC building from the right angle. Look for each site’s black-and-white 1010 icon."
+        ]
+      },
+      {
+        "heading": "The reward is a car and more storage",
+        "paragraphs": [
+          "Send 1010 photos of all five murals to receive the garage code, 1010. Opening the garage gives you a customized ’95 Grotti Cheetah with a 1010 livery, and the garage itself becomes yours, increasing your vehicle storage limit."
+        ]
+      }
+    ],
+    "sources": [
+      "https://www.videogameschronicle.com/guide/gta-6-all-1010-mural-locations-secret-mission-walkthrough/"
+    ],
+    "originalTitle": "GTA 6: All 1010 Mural locations, secret mission walkthrough"
+  },
+  {
+    "slug": "googles-gemini-2026-lineup-spans-agents-robotics-and-creative-too-5deaeedc",
+    "topic": "ai",
+    "date": "2026-12-21T13:09:24Z",
+    "title": "Google’s Gemini 2026 lineup spans agents, robotics and creative tools",
+    "summary": "Google’s year-end review describes a broad Gemini portfolio, from high-volume workloads to image editing and robotics, but offers few user-level details.",
+    "paragraphs": [
+      "Google’s 2026 research review describes a shift toward specialized AI models rather than one model for every task. The company says its latest Gemini lineup ranges from fast execution to autonomous engineering and scientific work, with new tools aimed at creative tasks and robotics.",
+      "The review, published on Google’s blog, also covers custom chips, open models and safety research. It presents the year’s work as part of an “agentic era,” though the article excerpt doesn’t provide product access details or independent performance comparisons."
+    ],
+    "sections": [
+      {
+        "heading": "Which Gemini models target different workloads?",
+        "paragraphs": [
+          "Google says Gemini Helium is designed for speed and efficiency in high-volume workloads, parallel subagents and complex everyday tasks. It sits alongside models the company associates with long-horizon engineering, science and cyber defense, as well as Hydrogen for fast, efficient execution.",
+          "That range could let developers match a model to a particular job instead of using the same system for every request. But the review doesn’t include benchmarks, pricing or guidance for choosing among the models, so its descriptions alone don’t establish which option will suit a specific workload."
+        ]
+      },
+      {
+        "heading": "What can developers and creators build with the other tools?",
+        "paragraphs": [
+          "Google says its Gemma 4 open models are available under an Apache 2.0 license and support advanced reasoning and agentic workflows. EmbeddingGemma 2 is described as enabling on-device search across text, code, images and audio.",
+          "For creative work, Google highlights Nano Banana 3 for image editing and Lyria 4 for reworking audio and building tracks from recordings. It also says Gemini Robotics 2.5 expands robots’ dexterity, reliability and safety. These are examples of different capabilities, not a single all-purpose tool; the review doesn’t spell out practical setup requirements."
+        ]
+      },
+      {
+        "heading": "What changed in Google’s AI hardware?",
+        "paragraphs": [
+          "Google says its eighth-generation TPUs, launched in April, split training and inference across TPU 8t and TPU 8i. Later, TPU 8i Max was designed for large context windows and compute density, while TPU 8tx was built for secure and confidential computing.",
+          "The company frames that specialization as infrastructure for agentic AI. For developers, the useful detail is that Google is separating hardware by workload, but the review doesn’t provide deployment instructions or comparative results. It also describes Gemini Titanium, a cybersecurity model for defenders, as rolling out to select partners through Fairwind Beacon."
+        ]
+      }
+    ],
+    "sources": [
+      "https://blog.google/innovation-and-ai/technology/ai/2026-google-year-in-review/"
+    ],
+    "originalTitle": "Google’s 2026 year in review: Research breakthroughs for the agentic era"
+  },
+  {
+    "slug": "gta-6s-walkthrough-hub-flags-a-point-of-no-return-in-chapter-1-c669a220",
+    "topic": "gta-6",
+    "date": "2026-12-21T13:09:29Z",
+    "title": "GTA 6’s walkthrough hub flags a point of no return in Chapter 1",
+    "summary": "VGC’s expanding GTA 6 guide collects spoiler-free mission walkthroughs and beginner tips, with a warning to check before advancing into Chapter 1.",
+    "paragraphs": [
+      "Video Games Chronicle has published a growing guide hub for Grand Theft Auto 6, bringing its beginner advice, mission walkthroughs and side-mission coverage together in one place. One detail stands out for players progressing through the story: VGC specifically warns that Chapter 1 includes a point of no return.",
+      "The hub says its mission guides are spoiler-free and will be updated as players work through the game. It also lists help on navigation, fast travel, character switching, money and other early questions."
+    ],
+    "sections": [
+      {
+        "heading": "Check the Chapter 1 warning before moving on",
+        "paragraphs": [
+          "VGC’s guide calls out a Chapter 1 point of no return and advises readers to check its warning before continuing. The source doesn’t explain what becomes unavailable, so players should consult that specific walkthrough if they want to understand the decision before proceeding.",
+          "That alert is especially useful if you’re trying to complete optional activities or collect items as you go. Treat it as a prompt to pause and review the guide, rather than assuming every earlier opportunity will remain available."
+        ]
+      },
+      {
+        "heading": "Use the hub to find help without a full-story recap",
+        "paragraphs": [
+          "The mission list runs from the Prologue through The End of the Road, and VGC says its walkthroughs highlight choices and collectibles while avoiding spoilers. The hub also groups introductory guides on topics such as changing clothes, replaying missions, radio stations and cheats.",
+          "For example, if a mission leaves you unsure what to do next, you can look up that mission’s walkthrough instead of reading a broad plot summary. The article also distinguishes traditional side missions, started by reaching a letter on the map, from smaller incidents that can appear while exploring Leonida."
+        ]
+      },
+      {
+        "heading": "Expect the guide to keep changing",
+        "paragraphs": [
+          "VGC describes the page as an evolving resource and says it plans to add and update guides as players get further into GTA 6. Its listed coverage includes side missions, secrets, easter eggs and vehicle locations, alongside the main-story walkthroughs.",
+          "Because the hub is updated regularly, check the relevant entry for the specific activity you’re doing; the page’s long mission list alone doesn’t provide the steps or outcomes."
+        ]
+      }
+    ],
+    "sources": [
+      "https://www.videogameschronicle.com/guide/grand-theft-auto-6-complete-walkthrough-hub/"
+    ],
+    "originalTitle": "Grand Theft Auto 6 complete walkthrough hub"
+  },
+  {
+    "slug": "geminis-2026-tips-show-how-far-ai-can-go-beyond-chat-71e961dc",
+    "topic": "ai",
+    "date": "2026-12-22T12:47:28Z",
+    "title": "Gemini’s 2026 tips show how far AI can go beyond chat",
+    "summary": "Google’s roundup spans resume edits, spreadsheet research, trip planning and app prototypes—but each tip depends on the tool and task.",
+    "paragraphs": [
+      "Google published a collection of 70 tips and prompts for Gemini, Search and other Google tools, covering work, research and everyday planning. The ideas range from polishing resume bullets with a target job description to using Gemini Live’s camera to ask about something in view.",
+      "The roundup is a practical menu rather than one new feature: it shows what people can try across Google’s products, while making clear that the right workflow depends on the job at hand."
+    ],
+    "sections": [
+      {
+        "heading": "What can you actually do with the prompts?",
+        "paragraphs": [
+          "For a resume, Google suggests sharing raw accomplishments and a target role, then asking Gemini to turn the notes into four concise, action-led bullets. In Sheets, Fill with Gemini and the =AI function can populate, categorize or research up to 3,000 cells per request, with web citations attached at cell level.",
+          "For a hypothetical trip, the roundup points to Gemini notebooks as a way to keep chats, PDFs, notes and custom instructions together in one project space. That can preserve context as plans evolve; it doesn’t mean every task needs a notebook, or that the AI’s answers need no checking."
+        ]
+      },
+      {
+        "heading": "Where does the collection fall short?",
+        "paragraphs": [
+          "These are examples of workflows, not a single assistant that handles everything in the same way. Some features live in particular products: saved Skills run in Gemini in Chrome on desktop, while Gmail summaries are available to personal Gmail accounts. The roundup also describes Meet translation across 63 languages and Sheets research with citations, but users still need to review the output for their own needs.",
+          "A useful first step is to match the task to the tool: use a prompt for drafting, a notebook for ongoing project context, or citations when checking spreadsheet research. Google’s post gathers the tips in one place, but readers should check the relevant product’s feature details before relying on a capability."
+        ]
+      }
+    ],
+    "sources": [
+      "https://blog.google/innovation-and-ai/technology/ai/google-ai-tips-2026/"
+    ],
+    "originalTitle": "70 of our most helpful tips and prompts of 2026"
+  },
+  {
+    "slug": "gta-6-ties-its-ending-to-the-effort-players-put-into-jason-and-lu-4a059c86",
+    "topic": "gta-6",
+    "date": "2026-12-22T12:47:35Z",
+    "title": "GTA 6 ties its ending to the effort players put into Jason and Lucia",
+    "summary": "Rockstar says checking in with Jason and Lucia can shape GTA 6’s ending, but the game avoids spelling out exactly which choices decide it.",
+    "paragraphs": [
+      "In an interview with Video Games Chronicle, Rockstar North co-studio head Rob Nelson explained why GTA 6 links its ending to the relationship between Jason and Lucia: the developers want players to feel that their investment matters, without turning the story into a checklist.",
+      "That connection takes work during the game. After the pair are separated, players can spend days apart, but Nelson says they should keep texting and make an effort to return to their safe house."
+    ],
+    "sections": [
+      {
+        "heading": "Why the game separates Jason and Lucia",
+        "paragraphs": [
+          "Nelson said the split is intentional. Rockstar wanted players to notice the absence of the couple after a chapter in which they spend more time together. As he put it, the team wanted players to ask themselves whether they missed them.",
+          "Reconnecting means going home to see each other, rather than simply continuing through missions. Nelson said the developers tried to make that effort feel meaningful without making the relationship feel imposed. Players can go a few days without meeting, as long as they respond to messages."
+        ]
+      },
+      {
+        "heading": "The relationship can affect the ending",
+        "paragraphs": [
+          "The relationship is more than a side activity: Nelson confirmed that player investment affects GTA 6’s ending. The game points to some milestones, including $2 million in the family BuckMe account, but Rockstar was cautious about making the ending’s requirements too explicit.",
+          "Nelson said the team wanted players to face the finale without knowing exactly which actions determine the outcome. That uncertainty is part of the intended tension, rather than a puzzle with a fully explained set of requirements."
+        ]
+      },
+      {
+        "heading": "Rockstar drew a lesson from Red Dead Redemption 2",
+        "paragraphs": [
+          "Nelson connected the system to Rockstar’s work on Red Dead Redemption 2. The team had found that forcing moral choices onto Arthur Morgan’s main story could feel annoying, so some choices—such as whether to help Mary’s brother—were kept off the mandatory path.",
+          "The same thinking informs Jason and Lucia’s relationship: players can choose how much effort to put in, and that choice may shape how invested they feel in the story. Rockstar’s approach leaves a trade-off for players: engage with the couple’s day-to-day connection, or accept that the game may not deliver every possible outcome."
+        ]
+      }
+    ],
+    "sources": [
+      "https://www.videogameschronicle.com/features/rockstar-explains-gta-6-ending/"
+    ],
+    "originalTitle": "The GTA 6 Spoiler Interview Pt. 2: Rockstar explains GTA 6’s ending, GTA 4 influences, and more"
+  },
+  {
+    "slug": "gta-6-wins-vgcs-game-of-the-year-for-more-than-its-scale-29441653",
+    "topic": "gta-6",
+    "date": "2026-12-23T12:26:14Z",
+    "title": "GTA 6 wins VGC’s Game of the Year for more than its scale",
+    "summary": "VGC says GTA 6’s lasting appeal comes from reactive systems, creative freedom and the chemistry between its two leads—not just its sales and awards.",
+    "paragraphs": [
+      "Video Games Chronicle named Grand Theft Auto 6 its Game of the Year for 2026, arguing that Rockstar’s achievement goes beyond the attention and accolades that seemed inevitable for a new GTA. The review points to a world that feels alive, gameplay that rewards improvisation and a central relationship that gives the story its emotional core.",
+      "One early drive captures the game’s approach: after dropping off Cal in Key Lento, Jason turns toward Vice City as traffic, flickering billboards and music fill the road. For VGC, the ordinary trip is a showcase of how much detail Rockstar packs into moments between missions."
+    ],
+    "sections": [
+      {
+        "heading": "How GTA 6 rewards players who improvise",
+        "paragraphs": [
+          "VGC praises the way missions establish rules and then let players bend or break them. Its example of a player robbing a fast-food restaurant with an alligator for backup illustrates the kind of unscripted-seeming chaos the game can accommodate.",
+          "That freedom comes with a trade-off: a single playthrough may leave plenty unseen. The review says players can miss alternate mission conclusions, interactions and even missions, and that the game retains a sense of mystery despite the internet’s habit of quickly dissecting new releases."
+        ]
+      },
+      {
+        "heading": "Why Lucia and Jason’s relationship matters",
+        "paragraphs": [
+          "The review singles out Manni L. Perez as Lucia and Dylan Rourke as Jason, crediting their performances and chemistry with making the couple central to the story. Their relationship also shapes the game’s plot, rather than sitting apart from it as a side story.",
+          "VGC highlights both emotional scenes and lighter exchanges, including Lucia’s rant at an AI insurance voice and the pair’s banter on the road. For players, that means the connection between the leads is part of the moment-to-moment experience, not just a reason to follow the next mission."
+        ]
+      },
+      {
+        "heading": "What the award says about GTA 6",
+        "paragraphs": [
+          "VGC’s case rests on more than technical spectacle. It describes a game that combines striking world design with systems that support unexpected player choices, while performances give the story a distinct emotional center.",
+          "The article also names The Legend of Zelda: Ocarina of Time and Pokémon Pokopia among its other standout games of 2026. Their inclusion puts GTA 6’s win in context: VGC’s praise is specifically for the way Rockstar’s open-world scale, flexible missions and character work come together."
+        ]
+      }
+    ],
+    "sources": [
+      "https://www.videogameschronicle.com/features/this-is-why-grand-theft-auto-6-is-vgcs-game-of-the-year-2026/"
+    ],
+    "originalTitle": "This is why Grand Theft Auto 6 is VGC’s Game of the Year 2026"
+  },
+  {
+    "slug": "github-now-blocks-confluent-cloud-api-secrets-by-default-95a94cb2",
+    "topic": "tech",
+    "date": "2026-12-23T12:26:17Z",
+    "title": "GitHub now blocks Confluent Cloud API secrets by default",
+    "summary": "GitHub Secret Scanning can detect Confluent Cloud API secrets and block commits containing them, including in free public repositories.",
+    "paragraphs": [
+      "GitHub says Secret Scanning now detects Confluent Cloud API secrets in repositories. Push protection also blocks commits containing this secret by default when secret scanning is enabled.",
+      "That means a commit containing the detected credential can be stopped before it lands in a repository, rather than only prompting an alert afterward."
+    ],
+    "sections": [
+      {
+        "heading": "What happens when GitHub finds a secret",
+        "paragraphs": [
+          "The detector covers the secret type named confluent_cloud_api_secret. GitHub says it can send user alerts when a secret is found in a repository. Through its secret scanning partnership program, it can also notify the issuer when a secret appears in a public repository.",
+          "With push protection enabled, GitHub blocks a commit containing this secret by default. For example, if a developer accidentally adds one to a commit in a repository with secret scanning enabled, the push is blocked."
+        ]
+      },
+      {
+        "heading": "Who gets the protection",
+        "paragraphs": [
+          "The change applies to repositories with secret scanning enabled, including free public repositories. Organization-owned private and internal repositories can use the updates with GitHub Secret Protection.",
+          "GitHub says the updates are free for public repositories. The post also points users to its documentation for secret scanning and the complete list of supported secrets."
+        ]
+      }
+    ],
+    "sources": [
+      "https://blog.github.com/changelog/2026-12-22-secret-scanning-adds-a-detector-for-confluent/"
+    ],
+    "originalTitle": "Secret scanning adds a detector for Confluent"
+  }
+]

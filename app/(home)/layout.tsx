@@ -1,0 +1,85 @@
+import type { Metadata } from "next";
+import SiteFrame from "@components/shared/SiteFrame";
+import { Toaster } from "@/components/ui/sonner";
+import Footer from "../big-sur/Footer";
+
+export const metadata: Metadata = {
+  title: "Hubert Grzesiak - Software Engineer | React, Next.js",
+  description:
+    "I'm Hubert Grzesiak, a passionate Software Engineer specializing in React.js, Tailwind CSS, Next.js, and Web Performance. Check out my portfolio and case studies.",
+  keywords: [
+    "Hubert Grzesiak",
+    "Software Engineer",
+    "Web Developer",
+    "React",
+    "Tailwind CSS",
+    "Next.js",
+    "TypeScript",
+    "Core Web Vitals",
+    "web development portfolio",
+  ],
+  twitter: {
+    card: "summary_large_image",
+    site: "@HubertGrzesiak",
+  },
+  // Pages without their own openGraph inherit this object as is, so title and
+  // description are left out (Next fills them from the page's metadata) and
+  // "./" resolves against each page's pathname.
+  openGraph: {
+    type: "website",
+    locale: "en_US",
+    url: "./",
+    siteName: "Hubert Grzesiak",
+    images: "https://hubertgrzesiak.com/opengraph-image.png",
+  },
+  icons: {
+    icon: "/favicon.ico",
+    apple: "/apple-touch-icon.png",
+  },
+};
+
+const jsonLd = {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Person",
+      "@id": "https://hubertgrzesiak.com/#person",
+      name: "Hubert Grzesiak",
+      url: "https://hubertgrzesiak.com",
+      jobTitle: "Software Engineer",
+      sameAs: [
+        "https://github.com/hubert-grzesiak",
+        "https://www.linkedin.com/in/hubertgrzesiakjs/",
+      ],
+      description:
+        "Software Engineer specializing in React, Next.js, Web Performance, and practical AI integrations.",
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://hubertgrzesiak.com/#website",
+      url: "https://hubertgrzesiak.com",
+      name: "Hubert Grzesiak Portfolio",
+      description:
+        "Portfolio and technical blog of Hubert Grzesiak, Software Engineer.",
+      publisher: {
+        "@id": "https://hubertgrzesiak.com/#person",
+      },
+      inLanguage: "en-US",
+    },
+  ],
+};
+
+const HomeLayout = ({ children }: { children: React.ReactNode }) => {
+  return (
+    <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+      />
+      <SiteFrame footer={<Footer />}>{children}</SiteFrame>
+      <Toaster />
+    </>
+  );
+};
+
+export default HomeLayout;
