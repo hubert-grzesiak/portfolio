@@ -1,6 +1,12 @@
 [
   {
     "topic": "tech",
+    "date": "2026-12-24T19:35:18Z",
+    "title": "Automations cron trigger and more in Copilot for JetBrains",
+    "url": "https://blog.github.com/changelog/2026-12-24-automations-cron-trigger-and-more-in-copilot-for-jetbrains/"
+  },
+  {
+    "topic": "tech",
     "date": "2026-12-23T18:35:45Z",
     "title": "Secret scanning adds CrowdStrike and GoDaddy detectors",
     "url": "https://blog.github.com/changelog/2026-12-23-secret-scanning-adds-crowdstrike-and-godaddy-detectors/"
@@ -16,12 +22,6 @@
     "date": "2026-12-22T19:00:00Z",
     "title": "The new ChatGPT for Financial Services gets smarter with GPT-6.3 Astra",
     "url": "https://openai.com/index/chatgpt-financial-services-updates/"
-  },
-  {
-    "topic": "tech",
-    "date": "2026-12-22T17:03:34Z",
-    "title": "Public monitoring adds alerts for generic patterns",
-    "url": "https://blog.github.com/changelog/2026-12-22-public-monitoring-adds-alerts-for-generic-patterns/"
   },
   {
     "topic": "gta-6",
