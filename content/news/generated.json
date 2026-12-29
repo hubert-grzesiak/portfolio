@@ -425,5 +425,43 @@
       "https://openai.com/index/surprising-agent-behavior-in-eim1/"
     ],
     "originalTitle": "A Sonnet for Another Machine"
+  },
+  {
+    "slug": "google-searchs-2027-resolution-tools-reach-beyond-the-search-box-bb655b04",
+    "topic": "ai",
+    "date": "2026-12-29T13:39:40Z",
+    "title": "Google Search’s 2027 resolution tools reach beyond the search box",
+    "summary": "Google outlines six ways Search and AI Mode can help plan workouts, meals, travel and spending—with some features requiring connected apps.",
+    "paragraphs": [
+      "Google says Search and AI Mode can turn common New Year’s resolutions into plans, from building a workout schedule to tracking flight prices. The six suggestions mix AI Mode features with tools in Google Translate, Google Flights and the Google app.",
+      "The practical catch is that some options depend on linking other services or are limited by location. Google Wallet connections to Personal Intelligence in AI Mode, for example, are offered to people in the U.S. who opt in."
+    ],
+    "sections": [
+      {
+        "heading": "Plans can draw on connected Google tools",
+        "paragraphs": [
+          "For spending goals, Google says U.S. users can connect Google Wallet to Personal Intelligence in AI Mode, with optional account linking through Plaid. They can use it to map financial milestones, review subscriptions and look for unnecessary spending or ways to use credit card rewards. The source doesn’t describe this as automatic budgeting or financial advice.",
+          "For exercise, Canvas in AI Mode can create a custom training schedule, while connecting YouTube Music can help generate a workout playlist. People looking to spend less time at home can ask AI Mode to find nearby classes, then connect Google Calendar through Personal Intelligence to add one to their schedule. AI Mode can also help find and book tickets for nearby concerts or games."
+        ]
+      },
+      {
+        "heading": "Travel and language practice have separate tools",
+        "paragraphs": [
+          "Travelers can use AI-powered Flight Deals in Google Flights to explore more affordable destinations, or Canvas in AI Mode to turn a rough idea into an itinerary. Google says users can ask AI Mode to track flight prices, check real-time points and miles rates across supported airlines and hotels, and book hotels in AI Mode with checkout through Google Pay.",
+          "For language study, the company points to Google Translate on iOS and Android. Tapping “practice” lets users set a skill level and goals to generate listening and speaking scenarios. That’s a dedicated Translate feature, rather than a practice session inside Search."
+        ]
+      },
+      {
+        "heading": "Meal planning can include a grocery list",
+        "paragraphs": [
+          "AI Mode can draft a weekly meal plan; Google’s example prompt asks for three days of healthy, budget-friendly lunches and a grocery list sorted by shopping aisle. For help while cooking, Search Live in the Google app can use the phone’s camera alongside spoken questions to provide real-time kitchen guidance.",
+          "A useful first check is which app or connection each goal needs: meal planning and workouts use AI Mode and Canvas, language practice uses Translate, and live kitchen help uses Search Live in the Google app. Google presents these as ways to organize resolutions, not a guarantee that a goal will stick."
+        ]
+      }
+    ],
+    "sources": [
+      "https://blog.google/products-and-platforms/products/search/new-years-resolutions-tips-2027/"
+    ],
+    "originalTitle": "6 ways to stick to your 2027 resolutions with Search"
   }
 ]
