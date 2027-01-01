@@ -1,0 +1,291 @@
+[
+  {
+    "slug": "gta-6-wasm-browser",
+    "topic": "gta-6",
+    "date": "2026-12-19",
+    "title": "GTA 6 in a browser? One tiny file can fool you",
+    "summary": "A .wasm request looks like a smoking gun. Here’s what you’d actually need to see before calling a clip a browser port.",
+    "paragraphs": [
+      "Imagine a video of someone driving around Vice City with a Chrome address bar at the top. They open DevTools, point at a WebAssembly file and call it proof. A video decoder could explain that same file.",
+      "WebAssembly lets a browser run compiled code. WebGPU can draw a complex scene. Neither API tells you where the game world lives. A cloud gaming client can send your steering inputs to another computer and receive video frames in return.",
+      "Ask for a recording of the Network and Performance panels during a drive. Look for an incoming media stream, then check what the main thread and workers do between frames. Even local 3D rendering could be a small fan demo. For a claim about Rockstar’s engine, you still need evidence of what code is running."
+    ],
+    "sources": [
+      "https://developer.mozilla.org/en-US/docs/WebAssembly",
+      "https://developer.mozilla.org/en-US/docs/Web/API/WebGPU_API"
+    ],
+    "related": "gta-vi-website-frontend-teardown"
+  },
+  {
+    "slug": "codex-decisions-oversight",
+    "topic": "ai",
+    "date": "2026-12-19",
+    "title": "OpenAI quizzed its own researchers about Codex. They scored 51%",
+    "summary": "When the choice mattered most, how often could researchers tell what their agent had actually done?",
+    "paragraphs": [
+      "OpenAI asked researchers to answer multiple-choice questions about decisions Codex had made during a recent work session. For the decisions they considered most important to get right, they picked the right answer 51% of the time. Random guessing would score about 33%.",
+      "That result measures what people knew about a session. It says nothing directly about how many of the agent’s choices were wrong. An agent could pick a sensible default and leave the reviewer completely unaware that there was a choice.",
+      "Take a retry loop. A summary might say the agent fixed a timeout. The question you want answered before merging is whether a failed payment can now be submitted twice. Ask the agent to list the decisions that change behavior and point to the tests for each one."
+    ],
+    "sources": [
+      "https://openai.com/index/human-oversight-of-ai-research/"
+    ],
+    "related": "when-not-to-use-ai-in-web-development"
+  },
+  {
+    "slug": "beautify-extension-vscode-html",
+    "topic": "tech",
+    "date": "2026-12-19",
+    "title": "Looking for a Beautify extension? VS Code already has the good bit",
+    "summary": "For a messy HTML file, try one built-in command before installing anything.",
+    "paragraphs": [
+      "Open an HTML document in VS Code, bring up the Command Palette and run Format Document. The built-in HTML formatter uses js-beautify. To clean up one pasted block without touching the rest of the file, highlight it and run Format Selection.",
+      "If the command seems to do nothing, check the language in the bottom-right corner. A blank untitled buffer often starts as plain text. Switch it to HTML and try the command again. If several tools claim the file, use Format Document With… to see which one is doing the work.",
+      "Working in a shared project? Check the existing formatter setup before enabling format on save. A small bug fix is much easier to review when it doesn’t reindent the entire template."
+    ],
+    "sources": [
+      "https://code.visualstudio.com/docs/languages/html",
+      "https://code.visualstudio.com/docs/editing/codebasics"
+    ],
+    "related": "essential-vscode-extensions"
+  },
+  {
+    "slug": "gta-6-december-update-xbox-resume",
+    "topic": "gta-6",
+    "date": "2026-12-19",
+    "title": "GTA 6 felt slower after you resumed? Rockstar found a bug",
+    "summary": "The December patch notes have an easy-to-miss line for Xbox players comparing frame rates.",
+    "paragraphs": [
+      "Rockstar lists a frame rate problem on Xbox Series X and S after resuming GTA VI. The fix appears near the bottom of the December 8 notes for update 930.087.001. That detail matters if the game felt fine last night and looked choppy the next time you picked up the controller.",
+      "To compare runs, load the same save twice on the updated version. Start with a fresh launch, then repeat after resuming. Keep the route and camera angle as close as you can. A crowded intersection and a quiet stretch of beach make a poor pair of test scenes.",
+      "The notes give no target frame rate or estimate of the improvement. If you see a clip claiming a performance boost, check whether the person tested both ways of starting the game."
+    ],
+    "sources": [
+      "https://support.rockstargames.com/articles/2Xfk96a8GyQSMKFrogTzNL/gtavi-title-update-930-087-001-notes-ps5-xbox-series-x-or-s"
+    ],
+    "related": "gta-vi-delays-software-estimates"
+  },
+  {
+    "slug": "claude-code-agents-md-import",
+    "topic": "ai",
+    "date": "2026-12-19",
+    "title": "Claude Code ignoring AGENTS.md? Check the folder above it",
+    "summary": "A forgotten CLAUDE.md can explain why two teammates get different results from the same repo.",
+    "paragraphs": [
+      "Claude Code can read AGENTS.md directly. The catch is which instruction file wins when several exist. Under the default fallback behavior, a CLAUDE.md in a parent directory can take precedence over the AGENTS.md you keep editing.",
+      "Run /memory in the same session where you noticed the problem. Look for the full file path. Check /config for the Project instructions setting and compare claude --version with your teammate’s version. Older clients may lack direct support or leave the file out of the list.",
+      "If you maintain one shared AGENTS.md and need a Claude-specific addition, put @AGENTS.md on its own line in the adjacent CLAUDE.md and add your extra instructions below. Check for an existing import first so the same instructions don’t end up in the context twice."
+    ],
+    "sources": [
+      "https://code.claude.com/docs/en/memory"
+    ],
+    "related": "terminal-ai-claude-code-workflow"
+  },
+  {
+    "slug": "blog-lag-webgl",
+    "topic": "tech",
+    "date": "2026-12-19",
+    "title": "The posts appeared in 56 ms. Why did this blog still feel slow?",
+    "summary": "The posts were on screen while the browser was starting up a glass ball with 16,000 particles.",
+    "paragraphs": [
+      "In a local Chromium test, the article list appeared about 56 milliseconds after clicking Blog. A few hundred milliseconds later, the main thread was busy again. A decorative WebGL effect in the header had to start up just as a reader might try to scroll.",
+      "The fix was to keep one frame of the glass ball as a compressed WebP and give it a brief CSS entrance. On the repeat run at a 1440-pixel viewport and double pixel density, the trace showed no task over 50 milliseconds during the transition.",
+      "Those timings belong to one machine. To catch the same issue on your site, start recording before clicking the link and keep recording through your first scroll. If you stop the trace when the text appears, you can miss the whole problem."
+    ],
+    "sources": [
+      "https://web.dev/articles/optimize-long-tasks"
+    ],
+    "related": "debugging-react-performance-hydration-with-ai"
+  },
+  {
+    "slug": "gta-6-html-code",
+    "topic": "gta-6",
+    "date": "2026-12-19",
+    "title": "Why does the GTA 6 website need 1.47 MB of HTML?",
+    "summary": "A single document from Rockstar’s homepage unpacked to the size of a decent photograph. The transfer looked much smaller.",
+    "paragraphs": [
+      "In a November 21 capture of the GTA VI site, Chrome downloaded about 124 KB for the initial document. Once the browser unpacked it, the HTML weighed 1.47 MB. Both numbers describe the same request.",
+      "Open the Network panel, reload the page and select the document. Compare the transferred and resource sizes. Then search the response for self.__next_f. Those chunks carry data that Next.js uses to build the page in the browser. Counting only the tags you see in the Elements panel misses that payload.",
+      "The capture also turned up 37 referenced JavaScript chunks. If you’re learning how the scroll effects work, start with the video elements and their playback position. Reading every script in order is a long way to get there."
+    ],
+    "sources": [
+      "https://www.rockstargames.com/VI"
+    ],
+    "related": "gta-vi-website-frontend-teardown"
+  },
+  {
+    "slug": "gemini-helium-token-cost",
+    "topic": "ai",
+    "date": "2026-12-19",
+    "title": "Gemini Helium uses over 40% fewer output tokens. Will your bill follow?",
+    "summary": "Google’s launch figure leaves out a big part of the cost of a coding session.",
+    "paragraphs": [
+      "Google says Gemini Helium produces over 40% fewer output tokens than Gemini Hydrogen in its comparison. A developer sending a large codebase to a model for a two-line answer has an obvious question. How much of the bill came from that answer in the first place?",
+      "Consider a hypothetical job that costs a dollar, with 20 cents going toward output. Cutting output by 40% would save eight cents if rates and everything else stayed fixed. Give the same model a long report to write and the arithmetic changes.",
+      "To compare models on a real task, use the same starting commit and acceptance test. Record the input and output charges for every attempt, including the ones needed to fix a failed test. Compare the total cost of getting a passing change."
+    ],
+    "sources": [
+      "https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-helium/"
+    ],
+    "related": "my-daily-ai-developer-stack"
+  },
+  {
+    "slug": "vscode-debug-session-chat",
+    "topic": "tech",
+    "date": "2026-12-19",
+    "title": "VS Code can save the moment your code breaks. Here’s how",
+    "summary": "A paused debugger holds clues that vanish when you hit Continue. You can attach them to chat in VS Code 1.150.",
+    "paragraphs": [
+      "Pause on the line where an order total turns into NaN. In the Variables pane, right-click the suspicious value and select Add to Chat. If you need the surrounding call stack too, choose Add Context in Chat and then Debug Session.",
+      "A full attachment can include recent console output, loaded variables and watch expressions. That’s a lot of information to share over a single broken calculation. Look at what’s in scope before attaching the session, especially when working with customer data.",
+      "The attachment captures a moment in time. It stays there even after the session ends. If you restart the program with a different input and want help comparing the two runs, attach a fresh snapshot and label each one."
+    ],
+    "sources": [
+      "https://code.visualstudio.com/updates/v1_150/"
+    ],
+    "related": "essential-vscode-extensions"
+  },
+  {
+    "slug": "gta-6-box-disc",
+    "topic": "gta-6",
+    "date": "2026-12-19",
+    "title": "What’s actually inside the GTA 6 box?",
+    "summary": "If you’re buying a used copy, the condition of the case tells you very little.",
+    "paragraphs": [
+      "Rockstar’s guide to GTA VI editions says the physical box contains a download code. There’s no game disc to slide into the console. That changes the question to ask when someone offers you a secondhand copy.",
+      "A photograph of a pristine case tells you nothing about whether the original buyer redeemed the code. And a seller who posts a legible photo of the code has just shared it with everyone reading the listing. Keep that part private.",
+      "For a gift, check the platform on the box against the recipient’s console. Leave time for the download, too. If you’re comparing a boxed Standard Edition with an upgrade, Rockstar’s guide explains how the upgrade works after redemption."
+    ],
+    "sources": [
+      "https://support.rockstargames.com/articles/4QfG4FmZCf5W1gS8jy4UVT/grand-theft-auto-vi-platform-editions-and-versions"
+    ]
+  },
+  {
+    "slug": "vscode-agent-host-sleep",
+    "topic": "ai",
+    "date": "2026-12-19",
+    "title": "VS Code can run agents after you close the editor. There’s a catch",
+    "summary": "An overnight automation can still miss its shift when you close your laptop.",
+    "paragraphs": [
+      "With VS Code 1.151, the preview setting chat.automations.runInBackground lets a background agent host run scheduled work after the last client disconnects. That host still needs a working, awake computer. Closing an editor window and putting a laptop to sleep have very different consequences.",
+      "Before scheduling a morning report, try a small job a few minutes ahead. Have it list the most recently changed files in a test folder. Close the client, leave the machine awake and check the session history when you return.",
+      "If your computer usually spends the night in a backpack, choose a host that stays online. For a job that only needs the repository at a given time, a scheduled CI workflow may already do everything you need."
+    ],
+    "sources": [
+      "https://code.visualstudio.com/updates/v1_151"
+    ],
+    "related": "terminal-ai-claude-code-workflow"
+  },
+  {
+    "slug": "jpg-url-avif",
+    "topic": "tech",
+    "date": "2026-12-19",
+    "title": "All 35 images were AVIF. The URLs said JPG and PNG",
+    "summary": "The file extension is a surprisingly unreliable way to audit the images on a website.",
+    "paragraphs": [
+      "On a November visit to Rockstar’s GTA VI site, the image addresses in the HTML ended in .jpg or .png. Chrome received AVIF for every one of the 35 first-party raster images in the capture. The browser had told the server which formats it could handle.",
+      "To check a site yourself, open Network, filter by images and reload. Pick a photograph. Under Request Headers, look for Accept. Then compare it with Content-Type in the response. That second field tells you which format the server says it sent.",
+      "This changes how you investigate a slow hero image. Before spending an afternoon converting files, check the actual response and its dimensions. Your image service may already convert the format while still delivering a desktop-sized image to a phone."
+    ],
+    "sources": [
+      "https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/Accept"
+    ],
+    "related": "gta-vi-website-frontend-teardown"
+  },
+  {
+    "slug": "gta-6-printable-map-leonida",
+    "topic": "gta-6",
+    "date": "2026-12-19",
+    "title": "Where to get Rockstar’s printable GTA 6 map of Leonida",
+    "summary": "There’s a much better way to put Leonida on your wall than enlarging a screenshot.",
+    "paragraphs": [
+      "Rockstar’s November 19 launch announcement points to printable artwork on the GTA VI site, including a map of Leonida. The same collection includes cover art and a poster. It’s worth opening the original download before you start stitching together captures of the in-game map.",
+      "For a paper copy, zoom in on one of the denser street grids first. Print just that section at the scale you want for the wall. If two neighboring street names blur together, you’ve saved yourself a full set of ink cartridges.",
+      "A second copy makes a handy travel log. Mark one interesting detour each time you play and leave the rest blank. You can compare notes with a friend without filling the map with spoilers."
+    ],
+    "sources": [
+      "https://www.rockstargames.com/newswire/article/39akk424a9oo53/grand-theft-auto-vi-now-available"
+    ]
+  },
+  {
+    "slug": "gpt-6-3-astra-code-migration",
+    "topic": "ai",
+    "date": "2026-12-19",
+    "title": "GPT-6.3 Astra scored 89.6% on code migration. Try this before you port anything",
+    "summary": "A surprisingly good test for a new implementation starts with the ugliest input the old one accepts.",
+    "paragraphs": [
+      "OpenAI reports an 89.6% result for GPT-6.3 Astra on Vals AI’s Code Migration benchmark. The task involves translating programs between languages while preserving behavior. Turning that score into a probability that your particular migration will succeed would be a stretch.",
+      "Start with a tiny real contract. Suppose a parser accepts an empty string, preserves leading zeros in account numbers and rounds fractional amounts in a peculiar way. Save the original outputs for those cases before the agent sees the migration task.",
+      "Run the new parser against the same examples. If the results disagree, decide which quirks clients depend on. A deliberate behavior change deserves a separate patch. Otherwise you’ll be debugging a port and a product decision in the same diff."
+    ],
+    "sources": [
+      "https://openai.com/index/introducing-gpt-6-3-astra/"
+    ],
+    "related": "when-not-to-use-ai-in-web-development"
+  },
+  {
+    "slug": "chrome-css-wrapped-2026",
+    "topic": "tech",
+    "date": "2026-12-19",
+    "title": "Chrome picked 33 web features for 2026. Which one would you ship?",
+    "summary": "A good starting point for CSS Wrapped is the component with the most awkward JavaScript in your project.",
+    "paragraphs": [
+      "Chrome’s December roundup groups 33 features into five sections, with interactive examples and code to try. If you maintain a site full of scroll handlers, head straight for Dynamic Interactions. If most of your bugs involve overlays, start with the UI components section.",
+      "Pick a single interaction you can test in isolation. For a reading progress indicator, try the scroll-driven approach alongside your current implementation. Make the article twice as long, resize the window halfway through and jump to a heading using the keyboard.",
+      "One more test before shipping it. Open the page in the oldest browser you support. If the progress bar disappears, the story should still be readable from the first line to the last."
+    ],
+    "sources": [
+      "https://developer.chrome.com/blog/css-wrapped-2026?hl=en",
+      "https://chrome.dev/css-wrapped-2026/"
+    ],
+    "related": "liquid-glass-css-dark-ui"
+  },
+  {
+    "slug": "gta-6-autosave-warning",
+    "topic": "gta-6",
+    "date": "2026-12-19",
+    "title": "That GTA 6 autosave warning had two possible explanations",
+    "summary": "Rockstar’s patch notes split an alarming message from the problem it was supposed to report.",
+    "paragraphs": [
+      "Imagine finishing a long mission, seeing an autosave warning and wondering how much progress you’ve lost. In GTA VI, even the warning itself could go wrong. Rockstar’s December update mentions fixes for cases where the message appeared incorrectly. A separate entry covers problems with autosaves themselves.",
+      "That distinction makes it risky to dismiss the next warning you see. Before quitting, check the time on the latest save and keep a separate manual save when the game allows it. Avoid overwriting your only known good slot while investigating.",
+      "If you report the issue, include the mission, the update number and the last timestamp you can see. A screenshot records what the interface said. The timestamp gives support a clue about what reached storage."
+    ],
+    "sources": [
+      "https://support.rockstargames.com/articles/2Xfk96a8GyQSMKFrogTzNL/gtavi-title-update-930-087-001-notes-ps5-xbox-series-x-or-s",
+      "https://support.rockstargames.com/articles/sN5pEdFYZdlvijKXd6xpJ/grand-theft-auto-vi-launch-updates-ps5-xbox-series-x-or-s"
+    ]
+  },
+  {
+    "slug": "chrome-devtools-agent-comments",
+    "topic": "ai",
+    "date": "2026-12-19",
+    "title": "You can now point at a broken button and send it to your coding agent",
+    "summary": "Chrome DevTools can attach a comment to the exact element, network request or performance trace you’re looking at.",
+    "paragraphs": [
+      "Try describing the second Save button in a dialog that opens on top of another dialog. Half the bug report goes into explaining which button you meant. Chrome’s agent context comments let you select that exact node in Elements and attach your note there.",
+      "Chrome’s team points to version 159 or later and the /inspect-in-devtools command in a supported coding agent with the official plugin. You can also try a CSS change in the Styles pane and send the queued edit along with your comment.",
+      "Use the comment for information the DOM leaves out. For example, the button disappears only after the onscreen keyboard opens in landscape. Ask the agent to repeat those steps after the fix. A desktop screenshot alone won’t settle that one."
+    ],
+    "sources": [
+      "https://developer.chrome.com/blog/chrome-devtools-agentic-era-2026"
+    ],
+    "related": "debugging-react-performance-hydration-with-ai"
+  },
+  {
+    "slug": "responsive-images-sizes",
+    "topic": "tech",
+    "date": "2026-12-19",
+    "title": "Your 360-pixel card could be downloading a desktop image",
+    "summary": "One missing hint can make a carefully prepared set of responsive images go to waste.",
+    "paragraphs": [
+      "Picture a three-column grid on a 1440-pixel display. Each thumbnail takes about 360 CSS pixels. If an image offers width-based srcset candidates and the browser has no sizes hint, it can assume the image will fill the viewport. That estimate is four times the width of the slot.",
+      "Select the image in DevTools and compare $0.clientWidth with $0.currentSrc in the console. If your image service puts the requested width in the URL, you can read the choice right there. Remember that a high-density screen needs more pixels for the same space.",
+      "Set sizes to reflect how wide the card actually gets at each breakpoint. Reload with the cache disabled and compare the transferred bytes at phone and desktop widths. Keep the larger candidate available for the layout that needs it."
+    ],
+    "sources": [
+      "https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/img"
+    ],
+    "related": "gta-vi-website-frontend-teardown"
+  }
+]

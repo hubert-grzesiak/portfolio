@@ -1,0 +1,130 @@
+---
+title: "Scaffolding Next.js Components with v0 Without the Typical Mess"
+description: "How to use generative UI tools for rapid layout prototyping, and the essential cleanup checklist to turn raw generated code into production React components."
+date: 2026-09-17
+tags: ["nextjs", "react", "tailwind", "ai", "ui"]
+published: true
+---
+
+<Callout>
+  Generative UI tools can produce a functional visual layout in twenty seconds. The problem begins when developers copy that code straight into production without cleaning up the architecture.
+</Callout>
+
+Tools like v0 by Vercel have transformed the early stages of frontend development. When starting a fresh dashboard view, a pricing table, or an account settings page, you no longer need to spend an afternoon writing boilerplate layout divs and guessing Tailwind class combinations.
+
+You describe what you want, adjust visual details through iterative prompts, and export React code with Tailwind CSS and Radix primitives ready to paste.
+
+The danger is treating the generated output as finished engineering. Generative models aim for visual completeness inside a single isolated preview. That creates specific problems in real production applications: monolithic files, unnecessary client-side re-renders, and missing accessibility considerations.
+
+Here is the system I use to get the speed benefits of v0 while keeping codebases clean and maintainable.
+
+## Writing prompts that reduce downstream refactoring
+
+The cleaner your initial prompt, the less time you spend restructuring code later. When prompting for a new component in v0, I always specify four constraints:
+
+1. **Target stack**: Next.js App Router, Tailwind CSS, Lucide React icons, and Radix UI primitives.
+2. **State boundaries**: Explicitly state which elements require user interaction and which are purely presentational.
+3. **Responsive requirements**: State mobile and desktop breakpoints upfront (such as a single-column layout on mobile that transitions to a three-column grid on desktop).
+4. **Semantics**: Ask for semantic HTML tags (`section`, `article`, `header`, `nav`) rather than nested generic divs.
+
+Here is a prompt example for a property review card:
+
+```text
+Build a property review list for a vacation rental site in Next.js.
+Use Tailwind CSS and semantic HTML.
+Include:
+- User avatar, name, review date, and a five-star rating display.
+- Review text with a "read more" toggle for long descriptions.
+- Helpful votes counter with a thumbs-up button.
+- Make the card responsive with subtle borders and clean dark mode classes.
+Do not put state on the entire card; only the toggle and vote button need client interactivity.
+```
+
+Adding that final sentence prevents the model from slapping `'use client'` across the entire parent component.
+
+## The production cleanup checklist
+
+Once the layout looks right in v0, I copy the code into my local repository. Before that file gets committed, it goes through three cleanup stages.
+
+### 1. Separate server and client boundaries
+
+By default, generative UI code often bundles everything into a single file with `'use client'` at the top because of one button or modal.
+
+In modern Next.js, that is inefficient. You want the main layout, static text, images, and data presentation to render on the server as Server Components. Only the interactive triggers need to be Client Components.
+
+```tsx
+// components/reviews/ReviewCard.tsx (Server Component)
+import { ReviewVoteButton } from "./ReviewVoteButton";
+import { StarRating } from "./StarRating";
+import type { Review } from "@/types/review";
+
+export function ReviewCard({ review }: { review: Review }) {
+  return (
+    <article className="rounded-xl border border-border p-6 bg-card">
+      <div className="flex items-center justify-between">
+        <div>
+          <h4 className="font-semibold text-foreground">{review.authorName}</h4>
+          <time className="text-xs text-muted-foreground">{review.date}</time>
+        </div>
+        <StarRating rating={review.rating} />
+      </div>
+
+      <p className="mt-4 text-sm text-foreground/90">{review.content}</p>
+
+      <div className="mt-4 flex items-center gap-2">
+        <ReviewVoteButton reviewId={review.id} initialVotes={review.helpfulVotes} />
+      </div>
+    </article>
+  );
+}
+```
+
+The review card itself renders on the server with zero client JavaScript overhead. Only the `ReviewVoteButton` receives `'use client'`.
+
+### 2. Break down monolithic files
+
+A typical v0 export contains 300 to 500 lines of code in a single file. Internal dropdowns, icons, formatters, and mock data arrays are all declared together.
+
+I break that file down immediately:
+
+- Extract reusable sub-elements into independent component files.
+- Replace inline SVG code with standard icons from `lucide-react`.
+- Move mock data out of the component file and into dedicated mock fixtures or test files.
+- Replace arbitrary hardcoded spacing values with standard design system tokens.
+
+A component file in production should rarely exceed 150 lines. If it does, it is usually doing two distinct jobs.
+
+### 3. Audit accessibility and keyboard states
+
+Generative models often focus on visual appearance at the expense of keyboard accessibility. A button might look perfect on click, but fail completely when navigated with a keyboard.
+
+I run a quick manual check on every imported layout:
+
+- Check that interactive elements use native `<button>` or `<a>` elements rather than `<div onClick=...>`.
+- Verify that custom modals and menus include `aria-expanded` and `aria-haspopup` attributes.
+- Ensure all color pairings meet WCAG AA contrast standards, particularly in dark mode where subtle gray text can become unreadable.
+- Add visible focus rings (`focus-visible:ring-2 focus-visible:ring-offset-2`) so keyboard users can see where they are on the page.
+
+### 4. Replace mock props with real database types
+
+The exported code will have loosely typed props, often using `any` or temporary inline types.
+
+Before wiring the component to your page, replace the mock types with your application types, such as schemas generated by Prisma, Drizzle, or Zod.
+
+```tsx
+// Connect directly to your application schemas
+import type { PropertyListing } from "@/db/schema";
+
+interface PropertyCardProps {
+  listing: PropertyListing;
+  priorityImage?: boolean;
+}
+```
+
+This guarantees that if your database schema changes in the future, TypeScript will immediately flag any broken properties in the component.
+
+## Finding the balance
+
+Generative UI is an effective accelerator for frontend developers. It removes the friction of building repetitive layouts from zero.
+
+The trick is remembering what the tool does. It provides an initial visual scaffold. Taking that scaffold, organizing the components cleanly, optimizing server rendering, and verifying accessibility is where real software engineering begins.

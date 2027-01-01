@@ -1,0 +1,254 @@
+.paneTitle label,
+.paneTitle h2,
+.tool button,
+.bottom p,
+.options label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.tool {
+  color-scheme: dark;
+  color: #fff8ef;
+  --dim: #d5ced0;
+  --accent: #ffce95;
+  --edge: #ffffff24;
+  position: relative;
+  border: 1px solid #ffffff30;
+  border-radius: 26px;
+  background: linear-gradient(125deg, #414049, #2d2c33 64%, #34323e);
+  box-shadow:
+    0 20px 70px #0005,
+    inset 0 1px #ffffff12;
+  font-size: 13px;
+}
+.toolbar,
+.bottom,
+.paneTitle,
+.actions,
+.languages,
+.options {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+.toolbar {
+  padding: 16px 21px;
+  flex-wrap: wrap;
+}
+.languages {
+  gap: 3px;
+  flex-wrap: wrap;
+}
+.tool button,
+.tool select {
+  color: #c6cada;
+  font-weight: 550;
+  padding: 9px 11px;
+  line-height: 1.25;
+  border-radius: 10px;
+  transition:
+    background-color 0.15s,
+    color 0.15s;
+}
+.tool :is(button, select):hover:not(:disabled) {
+  background-color: #ffffff12;
+  color: white;
+}
+.tool button[aria-pressed="true"] {
+  background: #ffffff18;
+  color: white;
+  box-shadow: inset 0 0 0 1px var(--edge);
+}
+.tool button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+.tool :focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+.tool select {
+  cursor: pointer;
+  background: #05060966;
+  border: 1px solid var(--edge);
+  padding: 8px;
+}
+.options label {
+  color: var(--dim);
+  font-size: 12px;
+}
+.options {
+  gap: 18px;
+}
+.editors {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  border-block: 1px solid var(--edge);
+  background: #1c1c22ed;
+}
+.pane {
+  min-width: 0;
+}
+.pane + .pane {
+  border-left: 1px solid var(--edge);
+  background: #11172b55;
+}
+.paneTitle {
+  padding: 10px 12px 10px 22px;
+  min-height: 60px;
+  border-bottom: 1px solid #ffffff12;
+}
+.paneTitle h2,
+.paneTitle label {
+  font-size: 14px;
+  font-weight: 600;
+}
+.paneTitle h2 svg,
+.paneTitle label svg {
+  color: var(--accent);
+}
+.actions {
+  gap: 2px;
+}
+.tool .copy {
+  background: #fff5d5;
+  color: #111832;
+  padding-inline: 14px;
+}
+.tool .copy:hover:not(:disabled) {
+  background: #ffce95;
+  color: #0b0c16;
+}
+.tool textarea,
+.tool pre {
+  padding: 20px 22px;
+  font:
+    14px/1.75 ui-monospace,
+    SFMono-Regular,
+    Consolas,
+    monospace;
+  width: 100%;
+  height: clamp(245px, 31vh, 400px);
+  background: none;
+  color: #e1e4ee;
+  resize: none;
+  overflow: auto;
+  display: block;
+  tab-size: 2;
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+  border-radius: 0;
+}
+.tool textarea:focus-visible,
+.tool pre:focus-visible {
+  outline-offset: -2px;
+  outline-color: #a1b6ff88;
+}
+.tool textarea::placeholder {
+  color: #989fb6;
+}
+.tool pre {
+  color: #d8e1ff;
+}
+.tool pre.error {
+  color: #ffb1b1;
+}
+.tool code {
+  font: inherit;
+}
+.string {
+  color: #89e4cb;
+}
+.token {
+  color: #c1a6ff;
+}
+.status {
+  padding: 9px 22px 14px;
+  font:
+    12px/1.5 ui-monospace,
+    monospace;
+  color: #9da6c0;
+}
+.bottom {
+  padding: 10px 12px 10px 22px;
+  color: var(--dim);
+  flex-wrap: wrap;
+}
+.bottom svg {
+  color: var(--accent);
+}
+@media (max-width: 820px) {
+  .editors {
+    grid-template-columns: 1fr;
+  }
+  .pane + .pane {
+    border: 0;
+    border-top: 1px solid var(--edge);
+  }
+
+  .toolbar {
+    gap: 14px;
+    padding: 13px 10px;
+  }
+  .languages {
+    width: 100%;
+    justify-content: flex-start;
+  }
+  .options {
+    padding-inline: 5px;
+    flex-wrap: wrap;
+  }
+  .tool textarea,
+  .tool pre {
+    padding: 14px 16px;
+    height: 200px;
+    font-size: 13px;
+  }
+  .tool textarea {
+    font-size: 16px;
+    height: 158px;
+  }
+  .status {
+    padding: 6px 16px 10px;
+  }
+  .paneTitle,
+  .bottom {
+    padding: 8px 10px 8px 16px;
+  }
+  .bottom {
+    gap: 0;
+    padding-block: 12px;
+  }
+  .bottom button {
+    padding-left: 0;
+  }
+}
+@media (max-width: 480px) {
+  .tool {
+    font-size: 12px;
+    border-radius: 20px;
+  }
+  .languages button {
+    padding: 10px 6px;
+  }
+  .languages {
+    gap: 0;
+    justify-content: space-between;
+  }
+  .options {
+    gap: 10px;
+    width: 100%;
+  }
+
+  .tool select {
+    padding: 7px 4px;
+  }
+}
+@media (max-width: 370px) {
+  .languages button {
+    font-size: 11px;
+    padding-inline: 3px;
+  }
+}

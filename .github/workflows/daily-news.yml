@@ -1,0 +1,41 @@
+name: Daily portfolio news
+
+on:
+  schedule:
+    - cron: "17 5 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency: daily-portfolio-news
+
+jobs:
+  update:
+    if: github.ref_name == github.event.repository.default_branch
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+      - name: Test news importer
+        run: python3 -B -m unittest discover -s scripts -p 'test_news.py'
+      - name: Refresh headlines and optional AI briefs
+        env:
+          NEWS_TEXT_MODEL: ${{ vars.NEWS_TEXT_MODEL }}
+          OPENAI_API_KEY: ${{ vars.NEWS_TEXT_MODEL == 'gpt-6-luna' && secrets.OPENAI_API_KEY || '' }}
+          OPEN_ROUTER_API_KEY: ${{ (!vars.NEWS_TEXT_MODEL || vars.NEWS_TEXT_MODEL == 'openai/gpt-6-luna') && secrets.OPEN_ROUTER_API_KEY || '' }}
+          GOOGLE_API_KEY: ${{ startsWith(vars.NEWS_TEXT_MODEL, 'gemini-') && secrets.GOOGLE_API_KEY || '' }}
+        run: |
+          if [ -n "$NEWS_TEXT_MODEL" ] || [ -n "$OPEN_ROUTER_API_KEY" ]; then
+            python3 scripts/news.py --briefs
+          else
+            python3 scripts/news.py
+          fi
+      - name: Save updated news
+        run: |
+          git add content/news/links.json content/news/generated.json
+          if git diff --cached --quiet; then exit 0; fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "content: refresh portfolio news"
+          git push
