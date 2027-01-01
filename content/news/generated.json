@@ -463,5 +463,43 @@
       "https://blog.google/products-and-platforms/products/search/new-years-resolutions-tips-2027/"
     ],
     "originalTitle": "6 ways to stick to your 2027 resolutions with Search"
+  },
+  {
+    "slug": "github-now-blocks-anthropic-oauth-secrets-by-default-with-push-pr-f7c9cba0",
+    "topic": "tech",
+    "date": "2027-01-01T13:45:50Z",
+    "title": "GitHub now blocks Anthropic OAuth secrets by default with push protection",
+    "summary": "GitHub added detectors for Anthropic, Baseten, LogicMonitor and Stone Pagamentos secrets; Anthropic OAuth tokens are also blocked by default when push protection is enabled.",
+    "paragraphs": [
+      "GitHub says Secret Scanning now detects five new secret types, including Anthropic OAuth access, client and refresh tokens. The practical change for developers is that, with push protection enabled, commits containing those Anthropic credentials are blocked by default.",
+      "The update also adds detection for Baseten API keys, LogicMonitor SCIM tokens and Stone Pagamentos Transactional PRD API keys."
+    ],
+    "sections": [
+      {
+        "heading": "What push protection now blocks",
+        "paragraphs": [
+          "Push protection’s default coverage now includes Anthropic OAuth access tokens, client secrets and refresh tokens. If a commit contains one of those credential types, GitHub blocks the push when the feature is enabled.",
+          "That’s a preventive check, not just a warning after a secret reaches a repository. Developers should check whether push protection is enabled for the repository or organization where they work."
+        ]
+      },
+      {
+        "heading": "How Baseten keys are handled",
+        "paragraphs": [
+          "GitHub added a Baseten API key detector and says it reports keys found in public repositories to Baseten through its secret scanning partnership program, so the issuer can revoke or rotate them. GitHub distinguishes these partner alerts from user alerts, which notify you when a secret is found in your repository.",
+          "For example, if a Baseten key is detected in a public repository, the partnership can alert Baseten; the update doesn’t say that this report itself removes the key or changes repository access."
+        ]
+      },
+      {
+        "heading": "Who gets the new detection coverage",
+        "paragraphs": [
+          "GitHub says the updates are free for public repositories. They’re also available for organization-owned private and internal repositories with GitHub Secret Protection. The added detectors cover Anthropic OAuth credentials, Baseten API keys, LogicMonitor SCIM tokens and Stone Pagamentos Transactional PRD API keys.",
+          "The key distinction is coverage versus blocking: secret scanning can alert on the newly supported types, while the listed Anthropic OAuth types are specifically included in push protection’s default blocking rules."
+        ]
+      }
+    ],
+    "sources": [
+      "https://blog.github.com/changelog/2026-12-26-secret-scanning-adds-anthropic-and-baseten-detectors/"
+    ],
+    "originalTitle": "Secret scanning adds Anthropic and Baseten detectors"
   }
 ]

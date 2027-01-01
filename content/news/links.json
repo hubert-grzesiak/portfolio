@@ -13,12 +13,6 @@
   },
   {
     "topic": "tech",
-    "date": "2026-12-26T20:43:11Z",
-    "title": "Secret scanning adds Anthropic and Baseten detectors",
-    "url": "https://blog.github.com/changelog/2026-12-26-secret-scanning-adds-anthropic-and-baseten-detectors/"
-  },
-  {
-    "topic": "tech",
     "date": "2026-12-24T19:35:18Z",
     "title": "Automations cron trigger and more in Copilot for JetBrains",
     "url": "https://blog.github.com/changelog/2026-12-24-automations-cron-trigger-and-more-in-copilot-for-jetbrains/"
